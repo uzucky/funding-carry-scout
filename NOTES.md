@@ -3,11 +3,11 @@
 ## 決定（12/10 Dai、公式の提出規定を読んだうえで）
 1. 判定基準: 年率15%・流動性100万ドルのまま。設定で変えられるようにする
 2. 費用: DEX 0.25%・先物0.05%。入りと出の往復で計算し、結果の横に前提を表示する
-3. Claude API: 既定では呼ばない。ANTHROPIC_API_KEYがあるときだけ使う任意機能。キーなしでREADMEどおりに動くこと
-4. 公開: 12/14夜。その前に履歴全体にキーが残っていないか確かめる。公開はDaiが行う（pushしない）
-5. 部門: Trading & Financial Markets。審査は「数字が正しく、リスクが見えること」。利益を示す必要はない
+3. Claude API: 既定では呼ばない。ANTHROPIC_API_KEYがあるときだけ使う任意機能にする。キーなしでREADMEどおりに動くこと
+4. 公開: 12/14夜。その前に履歴全体にキーが残っていないかを確かめる。公開そのものはDaiが行う（pushしない）
+5. 部門: Trading & Financial Markets。審査の観点は「数字が正しく、リスクが見えること」。利益を示す必要はない
 
-提出物（規定）: 公開GitHubリポジトリ／3分以内のデモ動画／README（使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚）／CoinGeckoのデータを出す所すべてに出典表示。キーのコミットと結果のでっち上げは失格
+提出物（規定）: 公開GitHubリポジトリ／3分以内のデモ動画／README（使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚）／CoinGeckoのデータを出す所すべてに出典表示。キーのコミットと結果のでっち上げは失格。締切は12/16 8:59 JST。
 
 ## 朝に読む要点（2026-12-10 8時台の毎時の回の後）
 
