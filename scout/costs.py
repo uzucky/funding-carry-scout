@@ -1,22 +1,50 @@
-"""費用のざっくりの見込み（仮の値。朝に確かめてほしいこと）。売買はしない、計算だけ。
-- DEX の滑り：一番大きいプールを「x*y=k の形」と見なし、買う額 N に対して 価格の動き ≈ N / (流動性/2)。
-  集中流動性（CLMM）のプールでは実際は違う【推測】。
-- 手数料：DEX のスワップ 0.25%、取引所の先物の成行 0.05%（どちらも仮の値。プールや取引所で違う）。
-- 往復（入って出る）で、DEX 2回・先物 2回。"""
+"""費用のざっくりの見込み。売買はしない、計算だけ。
+- 往復（入って出る）で、DEX 2回・先物 2回。
+- 先物の手数料（成行＝taker、一番下の段の口座）：取引所ごと。出典は docs/src/fee-*.md。
+  確かめられた物：Bybit 0.055%（無期限、VIP 0）、Hyperliquid 0.045%（Perps の Base rate、tier 0）。
+  Binance は公開ページが読めず（2026-12-10）、仮の 0.05% のまま【未確認】。
+  Bybit の「Innovation Zone」の無期限は taker 0.11%（同じページ）。小さめの銘柄がそこに入るかは見ていない【未確認】。
+- DEX の手数料：プールごとに違うが、GeckoTerminal のプールの値に手数料の欄が無い。仮の 0.25%。
+- DEX の滑り：x*y=k の形と見なし、買う額 N に対して 価格の動き ≈ N / (流動性/2)。
+  集中流動性（CLMM・DLMM）のプールでは、同じ流動性でも今の値の近くに厚く置かれていれば滑りはもっと小さく、
+  値が置かれた幅の外へ出れば大きい。向きも大きさも x*y=k からは分からないので、そう印を付けて出す。"""
 
 DEX_FEE = 0.0025
-CEX_TAKER = 0.0005
+CEX_TAKER = 0.0005  # 取引所が分からないときの仮の値
+CEX_TAKER_BY_VENUE = {
+    "bybit": 0.00055,        # docs/src/fee-bybit.md
+    "hyperliquid": 0.00045,  # docs/src/fee-hyperliquid.md
+    # "binance": 未確認。仮の CEX_TAKER を使う
+}
+
+# GeckoTerminal の DEX の id（/networks/solana/dexes で 2026-12-10 に確かめた id）→ プールの形
+CONCENTRATED = {"raydium-clmm", "pancakeswap-v3-solana", "saros-dlmm", "meteora-dlmm-pro"}  # 名前に CLMM・V3・DLMM が入る
+# "raydium"（AMM v4・CPMM の見込み）、"orca"（Whirlpool＝集中流動性の見込み）、"meteora"（DLMM の見込み）などは
+# id の名前だけでは形が分からない【推測】ので「分からない」に入れる
 
 
-def round_trip_cost_frac(notional_usd, top_pool_liq_usd):
+def pool_kind(dex_id):
+    if dex_id in CONCENTRATED:
+        return "集中流動性"
+    return "分からない"
+
+
+def cex_taker(venue=None):
+    """(率, 公開ページで確かめたか)"""
+    if venue in CEX_TAKER_BY_VENUE:
+        return CEX_TAKER_BY_VENUE[venue], True
+    return CEX_TAKER, False
+
+
+def round_trip_cost_frac(notional_usd, top_pool_liq_usd, venue=None):
     if not top_pool_liq_usd:
         return None
     impact = notional_usd / (top_pool_liq_usd / 2)
-    return 2 * (impact + DEX_FEE) + 2 * CEX_TAKER
+    return 2 * (impact + DEX_FEE) + 2 * cex_taker(venue)[0]
 
 
-def breakeven_days(notional_usd, top_pool_liq_usd, apr_pct):
-    c = round_trip_cost_frac(notional_usd, top_pool_liq_usd)
+def breakeven_days(notional_usd, top_pool_liq_usd, apr_pct, venue=None):
+    c = round_trip_cost_frac(notional_usd, top_pool_liq_usd, venue)
     if c is None or not apr_pct or apr_pct <= 0:
         return None
     return c / (apr_pct / 100 / 365)

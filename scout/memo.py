@@ -13,18 +13,35 @@ ORDER = {"候補": 0, "様子見": 1, "除外": 2}
 
 
 def _cost_line(it, why):
-    """候補・様子見の銘柄に、往復の費用と、元が取れるまでの日数の見込みを書く（仮の値。scout/costs.py）。"""
-    hv = [v for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None]
-    apr = max((v["apr_pct"] for v in hv), default=None)
-    liq = (it.get("onchain") or {}).get("liquidity_top_pool_usd")
-    if apr is None or not liq:
+    """候補・様子見の銘柄に、往復の費用と、元が取れるまでの日数の見込みを書く（scout/costs.py）。
+    12/10：一番良い取引所の手数料（公開ページで確かめた物）と、一番大きいプールの形を入れた。"""
+    hv = {k: v for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None}
+    o = it.get("onchain") or {}
+    liq = o.get("liquidity_top_pool_usd")
+    if not hv or not liq:
         return "- 費用の見込み：年率の履歴か流動性が無く、出していない"
+    venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
+    apr = best["apr_pct"]
+    fee, checked = costs.cex_taker(venue)
     parts = []
     for n in (1_000, 10_000):
-        c = costs.round_trip_cost_frac(n, liq)
-        d = costs.breakeven_days(n, liq, apr)
+        c = costs.round_trip_cost_frac(n, liq, venue)
+        d = costs.breakeven_days(n, liq, apr, venue)
         parts.append(f"${n:,}：往復 {c*100:.2f}%・元が取れるまで約 {d:.0f} 日" if d else f"${n:,}：往復 {c*100:.2f}%")
-    return f"- 費用の見込み（仮の値、一番良い取引所の過去7日の年率 {apr:+.1f}% が続くと仮定）：" + "／".join(parts)
+    notes = [f"先物の手数料 {fee*100:.3f}%（{venue}、" + ("公開ページで確かめた" if checked else "仮の値・未確認") + "）"]
+    iv = best.get("interval_h_observed")
+    if iv:
+        notes.append(f"払いの間隔は履歴で {iv} 時間ごと")
+    dex = o.get("top_pool_dex")
+    kind = costs.pool_kind(dex) if dex else None
+    if kind == "集中流動性":
+        notes.append(f"一番大きいプール（{dex}）は集中流動性で、滑りは x*y=k の見込みから外れる（向きも分からない）")
+    elif dex:
+        notes.append(f"一番大きいプール（{dex}）の形は確かめておらず、滑りは x*y=k と見なした")
+    else:
+        notes.append("プールの形は分からず（古いデータ）、滑りは x*y=k と見なした")
+    return (f"- 費用の見込み（{venue} の過去7日の年率 {apr:+.1f}% が続くと仮定）：" + "／".join(parts) +
+            "。" + "。".join(notes))
 
 
 def main():

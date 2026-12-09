@@ -93,6 +93,8 @@ def onchain(addr):
     pools = sources.onchain(f"/networks/solana/tokens/{addr}/pools", {"page": 1})["data"]
     nap(2.2)
     p = [x["attributes"] for x in pools]
+    # 12/10：一番大きいプールの DEX の id も残す（費用の見込みで、プールの形を見分けるため）
+    big = max(pools, key=lambda x: float(x["attributes"].get("reserve_in_usd") or 0)) if pools else None
     liq = sorted((float(x.get("reserve_in_usd") or 0) for x in p), reverse=True)
     vol = sum(float((x.get("volume_usd") or {}).get("h24") or 0) for x in p)
     h = info.get("holders") or {}
@@ -103,7 +105,8 @@ def onchain(addr):
             "top10_pct": float((h.get("distribution_percentage") or {}).get("top_10") or 0) or None,
             "n_pools": len(p), "liquidity_top_pool_usd": liq[0] if liq else 0, "liquidity_top3_usd": sum(liq[:3]),
             "dex_volume_24h_usd": vol,
-            "top_pool": (p[0].get("name") if p else None)}
+            "top_pool": (big["attributes"].get("name") if big else None),
+            "top_pool_dex": (((big.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id") if big else None}
 
 
 def main(limit=250, max_onchain=60):
