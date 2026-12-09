@@ -30,13 +30,13 @@
 
 ### 一番大きな学び：年率は取引所ごとの間隔で直さないと半分に出る
 - CoinGecko の `funding_rate` は「その取引所の1回分の率（%）」。Hyperliquid の FARTCOIN は公式 API で 0.0000125/時、CoinGecko で 0.00125（%）と一致した。Hyperliquid は1時間ごと（公式の文書）。
-- **Binance は 842 銘柄のうち 466 銘柄が4時間ごと**（fundingInfo。8時間 371・1時間 5）。BTC・ETH・SOL は8時間だが、Solana の小さめの銘柄（FARTCOIN・WIF・JUP・PUMP・TRUMP など）は4時間だった。
+- **Binance の fundingInfo に載る 842 銘柄のうち 466 銘柄が4時間ごと**（8時間 371・1時間 5。fundingInfo が全銘柄を載せるかは未確認）。BTC・ETH・SOL は8時間だが、Solana の小さめの銘柄（FARTCOIN・WIF・JUP・PUMP・TRUMP など）は4時間だった。
 - 最初は全部8時間と見なしていたため、多くの銘柄の中央値がちょうど +0.0050%（年 5.5%）にそろって見えた。4時間で直すと年 10.95%＝「金利の部分」の既定値（0.01%/8h 相当）にそろう。つまり**多くの銘柄は既定値どおりで、上乗せが無い**。
 - 間隔が取れる市場：Binance・Bybit・Gate（一覧）、OKX・MEXC（銘柄ごと）、Hyperliquid（1時間）。ほかの市場（OrangeX・Tapbit など）は間隔が分からないので年率から外し、「間隔が分かった建玉の割合」をメモに出す。30% 未満なら様子見。
 
 ### 第2〜4段でできた物
 - scout/step2_universe.py：CoinGecko の Solana の銘柄（時価総額上位250 → 住所あり・安定通貨を除いて202）× /derivatives（2629行、無期限がある銘柄 102）→ 建玉の大きい60銘柄で、CoinGecko onchain の token info・top pools を取る。
-- scout/judge.py：除外（mint・freeze の権限、honeypot、DEX 流動性10万ドル未満、GT 点数50未満）→ 様子見（年率15%未満、流動性100万ドル未満、取引所3か所未満、上位10の保有90%超、間隔の分かる建玉30%未満）→ 候補。しきい値は仮。tests/test_judge.py（11本、通った）。
+- scout/judge.py：除外（mint・freeze の権限、honeypot、DEX 流動性10万ドル未満、GT 点数50未満）→ 様子見（年率15%未満、流動性100万ドル未満、取引所3か所未満、上位10の保有90%超、間隔の分かる建玉30%未満）→ 候補。しきい値は仮。tests/test_judge.py（12本、通った）。
 - scout/memo.py → out/memo-2026-12-09T222911.md：60銘柄で候補1（ZEREBRO、控えめな年率 +27.2%）・様子見27・除外32。
 
 ### 分かった弱点（次に直す）

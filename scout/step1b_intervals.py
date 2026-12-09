@@ -19,7 +19,7 @@ def get(url, data=None):
 
 def binance():
     adj = {x["symbol"]: x["fundingIntervalHours"] for x in get("https://fapi.binance.com/fapi/v1/fundingInfo")}
-    # fundingInfo は間隔を変えた銘柄だけを返す。載っていない銘柄は既定の 8 時間（Binance の説明）
+    # fundingInfo に載っていない銘柄は 8 時間と見なす【未確認：Binance の文書で確かめていない】
     return {s: (adj.get(f"{s}USDT", 8), "fundingInfo に" + ("あり" if f"{s}USDT" in adj else "無し→既定8h")) for s in SYMS}
 
 

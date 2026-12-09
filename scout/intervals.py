@@ -40,7 +40,7 @@ class Intervals:
 
     def hours(self, market, symbol):
         if market.startswith("Binance (Futures)"):
-            return self.binance.get(symbol, 8)  # fundingInfo に無い銘柄は既定の8時間
+            return self.binance.get(symbol, 8)  # fundingInfo に無い銘柄は8時間と見なす【未確認】
         if market.startswith("Bybit"):
             return self.bybit.get(symbol)
         if market.startswith("Gate"):
