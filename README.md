@@ -12,13 +12,17 @@ cp .env.example .env   # COINGECKO_API_KEY を入れる（コミットしない�
 set -a; . ./.env; set +a
 python3 scout/step1_funding.py     # BTC・ETH・SOL の資金調達率（CoinGecko）と MEXC の比べ
 python3 scout/step1b_intervals.py  # 取引所ごとの支払いの間隔
+python3 scout/step2_universe.py    # Solana の銘柄 × 無期限 × DEX の流動性・安全性（Pro の鍵で約3分）
+python3 scout/memo.py              # 判定して out/memo-*.md を書く
+python3 -m unittest tests.test_judge
 ```
 
-鍵が無い・形が合わないときは、CoinGecko の鍵なし（Keyless）の公開 API で動く。標準ライブラリだけを使う。
+鍵が無い・形が合わないときは、CoinGecko の鍵なし（Keyless）の公開 API と GeckoTerminal の公開 API で動く（遅い）。鍵があれば Pro か Demo かを /ping で見分ける。標準ライブラリだけを使う。
 
 ## 段
 
 1. 資金調達率を取る・単位と間隔を確かめる（済み。NOTES.md）
-2. Solana 側：DEX の流動性・安全性（未着手）
-3. 判定（候補／様子見／除外）とテスト（未着手）
-4. 出典つきのメモの出力（未着手）
+2. Solana 側：DEX の流動性・安全性（済み・試作）
+3. 判定（候補／様子見／除外）とテスト（済み・試作。tests/test_judge.py）
+4. 出典つきのメモの出力（済み・試作。out/）
+5. 残り：エージェントとしての形（Claude が memo を読んで説明を書く等）、動画、公開リポジトリ
