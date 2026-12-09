@@ -7,8 +7,24 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scout.judge import annualized_pct, judge  # noqa: E402
+from scout import costs  # noqa: E402
 
 ORDER = {"候補": 0, "様子見": 1, "除外": 2}
+
+
+def _cost_line(it, why):
+    """候補・様子見の銘柄に、往復の費用と、元が取れるまでの日数の見込みを書く（仮の値。scout/costs.py）。"""
+    hv = [v for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None]
+    apr = max((v["apr_pct"] for v in hv), default=None)
+    liq = (it.get("onchain") or {}).get("liquidity_top_pool_usd")
+    if apr is None or not liq:
+        return "- 費用の見込み：年率の履歴か流動性が無く、出していない"
+    parts = []
+    for n in (1_000, 10_000):
+        c = costs.round_trip_cost_frac(n, liq)
+        d = costs.breakeven_days(n, liq, apr)
+        parts.append(f"${n:,}：往復 {c*100:.2f}%・元が取れるまで約 {d:.0f} 日" if d else f"${n:,}：往復 {c*100:.2f}%")
+    return f"- 費用の見込み（仮の値、一番良い取引所の過去7日の年率 {apr:+.1f}% が続くと仮定）：" + "／".join(parts)
 
 
 def main():
@@ -46,6 +62,7 @@ def main():
               f"- Solana の住所：{it['solana_address']}（{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info）",
               f"- 一番大きいプール：{o.get('top_pool')}／プール数 {o.get('n_pools')}／DEX の24時間出来高 ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
               "- 過去7日の年率（実際に払われた率）：" + ("・".join(f"{k} {v['apr_pct']:+.1f}%（{v['n']}回、正 {v['positive_share']:.0%}）" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "見ていない"),
+              _cost_line(it, why),
               f"- 安全性：mint {o.get('mint_authority')}・freeze {o.get('freeze_authority')}・honeypot {o.get('is_honeypot')}・上位10の保有 {o.get('top10_pct')}%", ""]
     os.makedirs("out", exist_ok=True)
     out = "out/memo-" + os.path.basename(path).replace("step2-", "").replace(".json", ".md")
