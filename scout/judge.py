@@ -9,6 +9,7 @@ INTERVAL_H_DEFAULT = 8  # 12/9 に主な5取引所で8時間と確かめた。�
 MIN_CARRY_PCT_PER_8H = 0.01   # 0.01%/8h ≒ 年 10.95%
 MIN_APR_PCT = 15.0            # 年率の下限。0.01%/8h（年 10.95%）は多くの取引所の「金利の部分」の既定値で、
                               # 12/9 は多くの銘柄がちょうどこの値だった。既定値を超える分を見るため、上に余白を取った（仮の値）
+MIN_POSITIVE_SHARE = 0.7      # 過去7日で、正だった回の割合の下限
 MIN_COVERAGE = 0.3            # 間隔の分かる市場が建玉に占める割合の下限
 MIN_LIQ_TOP3_USD = 1_000_000  # DEX の上位3プールの流動性の合計
 HARD_MIN_LIQ_USD = 100_000
@@ -31,7 +32,8 @@ def judge(item):
     if not o or "error" in o:
         return "様子見", ["Solana 側のデータが取れなかった"]
     # 除外：安全性
-    if o.get("mint_authority") == "yes":
+    bridged = bool(item.get("other_chains"))
+    if o.get("mint_authority") == "yes" and not bridged:
         reasons.append("発行の権限（mint authority）が残っている")
     if o.get("freeze_authority") == "yes":
         reasons.append("凍結の権限（freeze authority）が残っている")
@@ -39,20 +41,30 @@ def judge(item):
         reasons.append("売れない罠（honeypot）の判定")
     if (o.get("liquidity_top3_usd") or 0) < HARD_MIN_LIQ_USD:
         reasons.append(f"DEX の流動性が ${HARD_MIN_LIQ_USD:,} 未満")
-    if o.get("gt_score") is not None and o["gt_score"] < MIN_GT_SCORE:
+    if o.get("gt_score") is not None and o["gt_score"] < MIN_GT_SCORE and not bridged:
         reasons.append(f"GeckoTerminal の点数が {MIN_GT_SCORE} 未満")
     if reasons:
         return "除外", reasons
     # 12/9 の取得で、中央値が多くの銘柄でちょうど +0.0050% にそろっていた。Binance などが4時間ごとに
     # 払う銘柄で、8時間と見なすと年率が半分に出ていた（NOTES.md）
     soft = []
-    if "apr_oi_weighted_known_pct" in f:
-        # 12/9 夜の直し：取引所ごとの間隔で年率に直し、建玉加重と中央値の小さい方（控えめな方）で判定する
+    rate, apr, venue = None, None, None
+    hist = item.get("history") or {}
+    hv = {k: v for k, v in hist.items() if k != "days" and isinstance(v, dict) and v.get("apr_pct") is not None}
+    if hv:
+        # 12/9 夜の直し2：取引所ごとに払われる率が大きく違った（ZEREBRO の過去7日：Binance +29.9%・Bybit +11.0%）。
+        # 組み立ては1か所で行うので、一番良い取引所の「過去7日に実際に払われた率」で判定する
+        venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
+        apr = best["apr_pct"]
+        if apr < MIN_APR_PCT:
+            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT}% 未満")
+        elif (best.get("positive_share") or 0) < MIN_POSITIVE_SHARE:
+            soft.append(f"{venue} の過去{hist.get('days')}日で、正だった回が {best['positive_share']:.0%}（{MIN_POSITIVE_SHARE:.0%} 未満）")
+    elif "apr_oi_weighted_known_pct" in f:
+        # 履歴が無いとき：取引所ごとの間隔で年率に直し、建玉加重と中央値の小さい方（控えめな方）で判定する
         a1, a2 = f.get("apr_oi_weighted_known_pct"), f.get("apr_median_known_pct")
-        rate = None
         if a1 is None or a2 is None or f.get("apr_coverage_oi_share", 0) < MIN_COVERAGE:
             soft.append(f"間隔の分かる市場が建玉の {MIN_COVERAGE:.0%} 未満（{f.get('apr_coverage_oi_share', 0):.0%}）で年率を出せない")
-            apr = None
         else:
             apr = min(a1, a2)
             if apr < MIN_APR_PCT:
@@ -69,9 +81,12 @@ def judge(item):
         soft.append(f"無期限のある取引所が {MIN_EXCHANGES} か所未満")
     if o.get("top10_pct") and o["top10_pct"] > MAX_TOP10_PCT:
         soft.append(f"上位10の保有が {MAX_TOP10_PCT}% 超")
+    if bridged and (o.get("mint_authority") == "yes" or (o.get("gt_score") or 100) < MIN_GT_SCORE):
+        soft.append(f"橋渡しの銘柄（ほかに {', '.join(item['other_chains'][:3])} にも住所）。発行の権限・点数は橋の仕組みの物として除外にしない")
     if soft:
         return "様子見", soft
-    head = (f"年率（取引所ごとの間隔で直した、建玉加重と中央値の小さい方）{apr:+.1f}%" if rate is None
+    head = (f"{venue} の過去{hist.get('days')}日の年率 {apr:+.1f}%（実際に払われた率、正の回 {hv[venue]['positive_share']:.0%}）" if venue
+            else f"年率（取引所ごとの間隔で直した、建玉加重と中央値の小さい方）{apr:+.1f}%" if rate is None
             else f"資金調達率（中央値と建玉加重の小さい方）{rate:+.4f}%/8h（年 {apr:+.1f}%、8時間ごとと仮定）")
     return "候補", [head,
                    f"DEX 流動性（上位3）${o['liquidity_top3_usd']/1e6:.1f}M", f"取引所 {f['n_exchanges']} か所"]

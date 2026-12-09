@@ -28,6 +28,13 @@ class JudgeTest(unittest.TestCase):
     def test_mint_authority_excluded(self):
         self.assertEqual(judge(item(mint_authority="yes"))[0], "除外")
 
+    def test_bridged_mint_authority_is_watch(self):
+        it = item(mint_authority="yes")
+        it["other_chains"] = ["ethereum"]
+        k, why = judge(it)
+        self.assertEqual(k, "様子見")
+        self.assertIn("橋渡し", why[-1])
+
     def test_low_liquidity_excluded(self):
         self.assertEqual(judge(item(liquidity_top3_usd=50_000))[0], "除外")
 
@@ -52,6 +59,26 @@ class JudgeTest(unittest.TestCase):
     def test_baseline_rate_is_not_candidate(self):
         it = item()
         it["funding"].update({"apr_oi_weighted_known_pct": 10.95, "apr_median_known_pct": 10.95, "apr_coverage_oi_share": 0.6})
+        self.assertEqual(judge(it)[0], "様子見")
+
+    def test_low_history_is_watch(self):
+        it = item()
+        it["funding"].update({"apr_oi_weighted_known_pct": 30.0, "apr_median_known_pct": 30.0, "apr_coverage_oi_share": 0.6})
+        it["history"] = {"days": 7, "binance": {"apr_pct": 8.0, "n": 42, "positive_share": 0.9}}
+        self.assertEqual(judge(it)[0], "様子見")
+
+    def test_best_venue_history_is_candidate(self):
+        it = item()
+        it["funding"].update({"apr_oi_weighted_known_pct": 12.0, "apr_median_known_pct": 11.0, "apr_coverage_oi_share": 0.6})
+        it["history"] = {"days": 7, "binance": {"apr_pct": 30.0, "n": 42, "positive_share": 0.95},
+                         "bybit": {"apr_pct": 11.0, "n": 42, "positive_share": 1.0}}
+        k, why = judge(it)
+        self.assertEqual(k, "候補")
+        self.assertIn("binance", why[0])
+
+    def test_flipping_sign_is_watch(self):
+        it = item()
+        it["history"] = {"days": 7, "binance": {"apr_pct": 30.0, "n": 42, "positive_share": 0.5}}
         self.assertEqual(judge(it)[0], "様子見")
 
     def test_low_interval_coverage_watch(self):

@@ -45,6 +45,7 @@ def main():
               f"- 資金調達率：CoinGecko /derivatives?coin_ids={it['coin_id']}。建玉が最大の {f['top_oi_market']} {f['top_oi_symbol']} は {f['top_oi_rate_pct']:+.4f}%",
               f"- Solana の住所：{it['solana_address']}（{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info）",
               f"- 一番大きいプール：{o.get('top_pool')}／プール数 {o.get('n_pools')}／DEX の24時間出来高 ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
+              "- 過去7日の年率（実際に払われた率）：" + ("・".join(f"{k} {v['apr_pct']:+.1f}%（{v['n']}回、正 {v['positive_share']:.0%}）" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "見ていない"),
               f"- 安全性：mint {o.get('mint_authority')}・freeze {o.get('freeze_authority')}・honeypot {o.get('is_honeypot')}・上位10の保有 {o.get('top10_pct')}%", ""]
     os.makedirs("out", exist_ok=True)
     out = "out/memo-" + os.path.basename(path).replace("step2-", "").replace(".json", ".md")

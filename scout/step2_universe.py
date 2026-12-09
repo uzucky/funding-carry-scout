@@ -17,6 +17,7 @@ def nap(sec):
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scout import sources  # noqa: E402
 from scout.intervals import Intervals  # noqa: E402
+from scout import history  # noqa: E402
 
 STABLE_WORDS = ("usd", "dollar", "eur", "gold", "treasury", "yield", "fund")
 OUTLIER_ABS_PCT = 0.3  # |funding_rate| がこの % 以上の行は外れ値として除く（12/9 に Globe が -0.333% を出していた）
@@ -26,8 +27,8 @@ def solana_candidates(limit=250):
     mk = sources.coingecko("/coins/markets", {"vs_currency": "usd", "category": "solana-ecosystem",
                                               "order": "market_cap_desc", "per_page": limit, "page": 1})
     nap(3)
-    plat = {x["id"]: (x.get("platforms") or {}).get("solana")
-            for x in sources.coingecko("/coins/list", {"include_platform": "true"})}
+    allp = {x["id"]: (x.get("platforms") or {}) for x in sources.coingecko("/coins/list", {"include_platform": "true"})}
+    plat = {k: v.get("solana") for k, v in allp.items()}
     out = []
     for x in mk:
         addr = plat.get(x["id"])
@@ -35,7 +36,9 @@ def solana_candidates(limit=250):
         if not addr or any(w in name for w in STABLE_WORDS):
             continue
         out.append({"coin_id": x["id"], "symbol": x["symbol"].upper(), "name": x["name"], "solana_address": addr,
-                    "market_cap": x.get("market_cap"), "price": x.get("current_price")})
+                    "market_cap": x.get("market_cap"), "price": x.get("current_price"),
+                    # Solana のほかにも住所がある＝橋渡しで来た銘柄の見込み（発行の権限は橋の仕組みが持つ）
+                    "other_chains": sorted(k for k, v in allp.get(x["id"], {}).items() if v and k != "solana")})
     return out
 
 
@@ -127,6 +130,10 @@ def main(limit=250, max_onchain=60):
             it["onchain"] = onchain(it["solana_address"])
         except Exception as e:
             it["onchain"] = {"error": repr(e)[:200]}
+        f = it["funding"]
+        a1, a2 = f.get("apr_oi_weighted_known_pct"), f.get("apr_median_known_pct")
+        if a1 is not None and a2 is not None and max(a1, a2) >= 10:  # 年率が高めの物だけ履歴を見る
+            it["history"] = history.for_item(it, iv)
         print(f"  {it['symbol']:8} funding中央 {it['funding']['median_pct']:+.4f}% 取引所 {it['funding']['n_exchanges']:3}"
               f" DEX流動性上位3 ${it['onchain'].get('liquidity_top3_usd', 0)/1e6:8.2f}M gt_score {it['onchain'].get('gt_score')}")
     os.makedirs("data", exist_ok=True)

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T22:29:11+0900",
+ "fetched_at": "2026-12-09T22:32:32+0900",
  "key": "あり（pro）",
  "outlier_abs_pct": 0.3,
  "sources": {
@@ -13,10 +13,30 @@
    "symbol": "ENA",
    "name": "Ethena",
    "solana_address": "72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1",
-   "market_cap": 1434512784,
-   "price": 0.105524,
+   "market_cap": 1436644271,
+   "price": 0.105684,
+   "other_chains": [
+    "arbitrum-one",
+    "avalanche",
+    "base",
+    "blast",
+    "ethereum",
+    "fraxtal",
+    "kava",
+    "manta-pacific",
+    "mantle",
+    "metis-andromeda",
+    "mode",
+    "morph-l2",
+    "optimistic-ethereum",
+    "scroll",
+    "swellchain",
+    "the-open-network",
+    "zircuit",
+    "zksync"
+   ],
    "funding": {
-    "n_tickers": 85,
+    "n_tickers": 84,
     "n_exchanges": 75,
     "dropped_outliers": 0,
     "median_pct": 0.00125,
@@ -696,21 +716,13 @@
       "_interval_h": null,
       "open_interest": null,
       "volume_24h": 891363.6929184363
-     },
-     {
-      "market": "Storm Trade",
-      "symbol": "ENA-NOT-PERP",
-      "funding_rate": 0.0,
-      "_interval_h": null,
-      "open_interest": 0.0,
-      "volume_24h": 3.1300556521173317
      }
     ],
     "top_oi_market": "OrangeX Futures",
     "top_oi_symbol": "ENA-USDT-PERPETUAL",
     "top_oi_rate_pct": 0.01,
     "total_oi_usd": 355375462.03,
-    "volume_24h_usd": 2194048130.8937907
+    "volume_24h_usd": 2194048127.7637353
    },
    "onchain": {
     "gt_score": 35.53363636363636,
@@ -722,8 +734,8 @@
     "top10_pct": 32.1212,
     "n_pools": 20,
     "liquidity_top_pool_usd": 117454.122,
-    "liquidity_top3_usd": 178943.1779,
-    "dex_volume_24h_usd": 78796.0346005288,
+    "liquidity_top3_usd": 179094.0593,
+    "dex_volume_24h_usd": 78800.6531595757,
     "top_pool": "ENA / USDC"
    }
   },
@@ -732,8 +744,98 @@
    "symbol": "LINK",
    "name": "Chainlink",
    "solana_address": "LinkhB3afbBKb2EQQu7s7umdZceV3wcvAUJhQAfQ23L",
-   "market_cap": 5736333003,
-   "price": 7.48,
+   "market_cap": 5746763075,
+   "price": 7.49,
+   "other_chains": [
+    "abstract",
+    "adi-chain",
+    "apechain",
+    "arbitrum-one",
+    "arc",
+    "astar",
+    "avalanche",
+    "base",
+    "berachain",
+    "binance-smart-chain",
+    "bitlayer",
+    "bittensor",
+    "bittensor-evm",
+    "blast",
+    "bob-network",
+    "botanix",
+    "bsquared-network",
+    "celo",
+    "core",
+    "corn",
+    "cronos",
+    "cronos-zkevm",
+    "energi",
+    "ethereum",
+    "etherlink",
+    "fantom",
+    "fraxtal",
+    "harmony-shard-0",
+    "hashkey-chain",
+    "hedera-hashgraph",
+    "hemi",
+    "henesys",
+    "huobi-token",
+    "hydration",
+    "hyperevm",
+    "ink",
+    "katana",
+    "klay-token",
+    "kroma",
+    "lens",
+    "linea",
+    "lisk",
+    "mantle",
+    "megaeth",
+    "merlin-chain",
+    "metal-l2",
+    "metis-andromeda",
+    "milkomeda-cardano",
+    "mint",
+    "mode",
+    "monad",
+    "moonbeam",
+    "moonriver",
+    "morph-l2",
+    "near-protocol",
+    "neo",
+    "opbnb",
+    "optimistic-ethereum",
+    "osmosis",
+    "pharos",
+    "plasma",
+    "plume-network",
+    "polygon-pos",
+    "polygon-zkevm",
+    "robinhood",
+    "ronin",
+    "rootstock",
+    "scroll",
+    "sei-v2",
+    "shibarium",
+    "soneium",
+    "sonic",
+    "sora",
+    "stable",
+    "starknet",
+    "superseed",
+    "tac",
+    "taiko",
+    "tempo",
+    "unichain",
+    "wemix-network",
+    "world-chain",
+    "x-layer",
+    "xdai",
+    "xdc-network",
+    "zircuit",
+    "zksync",
+    "zora-network"
+   ],
    "funding": {
     "n_tickers": 101,
     "n_exchanges": 78,
@@ -1568,9 +1670,9 @@
     "holders_count": 6738,
     "top10_pct": 42.0631,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 35384.5694,
-    "liquidity_top3_usd": 77954.2259,
-    "dex_volume_24h_usd": 22127.2450981621,
+    "liquidity_top_pool_usd": 35408.5937,
+    "liquidity_top3_usd": 78083.5221,
+    "dex_volume_24h_usd": 22175.2733547269,
     "top_pool": "LINK / SOL"
    }
   },
@@ -1579,8 +1681,24 @@
    "symbol": "AAVE",
    "name": "Aave",
    "solana_address": "AavE1kKKnesPw4MuRJmJ9jZs9QzEE8CPxQ3ViczUDfc1",
-   "market_cap": 1396056844,
-   "price": 90.34,
+   "market_cap": 1400778562,
+   "price": 90.69,
+   "other_chains": [
+    "arbitrum-one",
+    "avalanche",
+    "base",
+    "binance-smart-chain",
+    "energi",
+    "ethereum",
+    "fantom",
+    "harmony-shard-0",
+    "huobi-token",
+    "hydration",
+    "near-protocol",
+    "optimistic-ethereum",
+    "polygon-pos",
+    "sora"
+   ],
    "funding": {
     "n_tickers": 89,
     "n_exchanges": 73,
@@ -2319,9 +2437,9 @@
     "holders_count": 4301,
     "top10_pct": 44.1722,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 43463.4914,
-    "liquidity_top3_usd": 72815.0993,
-    "dex_volume_24h_usd": 106186.1717130804,
+    "liquidity_top_pool_usd": 43099.7274,
+    "liquidity_top3_usd": 72528.79400000001,
+    "dex_volume_24h_usd": 106117.8496826776,
     "top_pool": "AAVE / USDC"
    }
   },
@@ -2330,8 +2448,12 @@
    "symbol": "STRK",
    "name": "Starknet",
    "solana_address": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
-   "market_cap": 332688697,
-   "price": 0.04206989,
+   "market_cap": 342899863,
+   "price": 0.04337295,
+   "other_chains": [
+    "ethereum",
+    "starknet"
+   ],
    "funding": {
     "n_tickers": 55,
     "n_exchanges": 50,
@@ -2798,9 +2920,9 @@
     "holders_count": 14800,
     "top10_pct": 59.6408,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 210912.1221,
-    "liquidity_top3_usd": 378903.7231,
-    "dex_volume_24h_usd": 1246752.9917622241,
+    "liquidity_top_pool_usd": 217387.6248,
+    "liquidity_top3_usd": 389973.4643,
+    "dex_volume_24h_usd": 1248192.7946403539,
     "top_pool": "STRK / USDC"
    }
   },
@@ -2809,8 +2931,11 @@
    "symbol": "FIGHT",
    "name": "FIGHT",
    "solana_address": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
-   "market_cap": 52113376,
-   "price": 0.02542238,
+   "market_cap": 52142842,
+   "price": 0.02543553,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 21,
     "n_exchanges": 21,
@@ -3005,10 +3130,23 @@
     "holders_count": 5290,
     "top10_pct": 83.2168,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 125447.0061,
-    "liquidity_top3_usd": 149061.102,
-    "dex_volume_24h_usd": 356244.5770271756,
+    "liquidity_top_pool_usd": 125419.2158,
+    "liquidity_top3_usd": 149033.31170000002,
+    "dex_volume_24h_usd": 357084.3169367566,
     "top_pool": "FIGHT / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 206.3199,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 57.05148142857143,
+     "positive_share": 0.9761904761904762
+    }
    }
   },
   {
@@ -3016,8 +3154,16 @@
    "symbol": "INJ",
    "name": "Injective",
    "solana_address": "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz",
-   "market_cap": 514886844,
-   "price": 5.15,
+   "market_cap": 516259390,
+   "price": 5.16,
+   "other_chains": [
+    "binance-smart-chain",
+    "cosmos",
+    "ethereum",
+    "injective",
+    "osmosis",
+    "secret"
+   ],
    "funding": {
     "n_tickers": 55,
     "n_exchanges": 53,
@@ -3484,9 +3630,9 @@
     "holders_count": 6966,
     "top10_pct": 55.8433,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 174871.7286,
-    "liquidity_top3_usd": 256858.7779,
-    "dex_volume_24h_usd": 51300.4850042049,
+    "liquidity_top_pool_usd": 173118.9091,
+    "liquidity_top3_usd": 255105.95839999997,
+    "dex_volume_24h_usd": 51403.5920807992,
     "top_pool": "INJ / USDC"
    }
   },
@@ -3495,8 +3641,9 @@
    "symbol": "TRUMP",
    "name": "Official Trump",
    "solana_address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
-   "market_cap": 227869672,
-   "price": 0.749732,
+   "market_cap": 228918058,
+   "price": 0.753347,
+   "other_chains": [],
    "funding": {
     "n_tickers": 66,
     "n_exchanges": 58,
@@ -4051,9 +4198,9 @@
     "holders_count": 694197,
     "top10_pct": 87.6832,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 3301860.88,
-    "liquidity_top3_usd": 4333965.4299,
-    "dex_volume_24h_usd": 1605104.8168588341,
+    "liquidity_top_pool_usd": 3304964.4984,
+    "liquidity_top3_usd": 4337518.8586,
+    "dex_volume_24h_usd": 1606482.9698542058,
     "top_pool": "TRUMP / USDC"
    }
   },
@@ -4062,8 +4209,9 @@
    "symbol": "PUMP",
    "name": "Pump.fun",
    "solana_address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-   "market_cap": 858947973,
-   "price": 0.00245364,
+   "market_cap": 863494885,
+   "price": 0.00246614,
+   "other_chains": [],
    "funding": {
     "n_tickers": 66,
     "n_exchanges": 62,
@@ -4618,9 +4766,9 @@
     "holders_count": 470336,
     "top10_pct": 59.7006,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 17931288.9884,
-    "liquidity_top3_usd": 20954468.0317,
-    "dex_volume_24h_usd": 9733405.846823879,
+    "liquidity_top_pool_usd": 17955059.061,
+    "liquidity_top3_usd": 20984917.6318,
+    "dex_volume_24h_usd": 9669034.879669787,
     "top_pool": "PUMP / USDC"
    }
   },
@@ -4629,8 +4777,12 @@
    "symbol": "WLFI",
    "name": "World Liberty Financial",
    "solana_address": "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
-   "market_cap": 199132948,
-   "price": 0.00746397,
+   "market_cap": 199489236,
+   "price": 0.00747904,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 63,
     "n_exchanges": 54,
@@ -5161,9 +5313,9 @@
     "holders_count": 31220,
     "top10_pct": 83.386,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 30999.6778,
-    "liquidity_top3_usd": 49375.8378,
-    "dex_volume_24h_usd": 8745.644365382184,
+    "liquidity_top_pool_usd": 31059.9966,
+    "liquidity_top3_usd": 49442.5012,
+    "dex_volume_24h_usd": 8745.535936322083,
     "top_pool": "WLFI / SOL"
    }
   },
@@ -5172,8 +5324,11 @@
    "symbol": "BLESS",
    "name": "Bless",
    "solana_address": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
-   "market_cap": 31419608,
-   "price": 0.01706104,
+   "market_cap": 31450422,
+   "price": 0.01707715,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 25,
     "n_exchanges": 25,
@@ -5404,6 +5559,19 @@
     "liquidity_top3_usd": 9260.8422,
     "dex_volume_24h_usd": 2524.5167045215,
     "top_pool": "BLESS / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 20.898492142857148,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 20.24211785714286,
+     "positive_share": 0.8095238095238095
+    }
    }
   },
   {
@@ -5411,8 +5579,16 @@
    "symbol": "PENGU",
    "name": "Pudgy Penguins",
    "solana_address": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
-   "market_cap": 210600913,
-   "price": 0.00335024,
+   "market_cap": 212202031,
+   "price": 0.00337577,
+   "other_chains": [
+    "abstract",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "hyperliquid",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 60,
     "n_exchanges": 56,
@@ -5919,9 +6095,9 @@
     "holders_count": 562264,
     "top10_pct": 42.9827,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1862941.1332,
-    "liquidity_top3_usd": 3961902.9438,
-    "dex_volume_24h_usd": 317489.6738243909,
+    "liquidity_top_pool_usd": 1869527.2518,
+    "liquidity_top3_usd": 3977883.9492,
+    "dex_volume_24h_usd": 317928.7527289264,
     "top_pool": "PENGU / SOL"
    }
   },
@@ -5930,8 +6106,11 @@
    "symbol": "JUP",
    "name": "Jupiter",
    "solana_address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-   "market_cap": 680733312,
-   "price": 0.20512,
+   "market_cap": 686243887,
+   "price": 0.206739,
+   "other_chains": [
+    "unichain"
+   ],
    "funding": {
     "n_tickers": 57,
     "n_exchanges": 57,
@@ -6414,9 +6593,9 @@
     "holders_count": 824766,
     "top10_pct": 64.6986,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1420988.6579,
-    "liquidity_top3_usd": 2163261.8515,
-    "dex_volume_24h_usd": 2024452.9017491844,
+    "liquidity_top_pool_usd": 1433528.0304,
+    "liquidity_top3_usd": 2179978.8146,
+    "dex_volume_24h_usd": 2052521.4833143253,
     "top_pool": "JUP / SOL"
    }
   },
@@ -6425,8 +6604,17 @@
    "symbol": "APE",
    "name": "ApeCoin",
    "solana_address": "C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f",
-   "market_cap": 43930243,
-   "price": 0.04390475,
+   "market_cap": 43599999,
+   "price": 0.04359995,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "monad",
+    "polygon-pos",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 38,
     "n_exchanges": 38,
@@ -6758,8 +6946,8 @@
     "top10_pct": 68.9928,
     "n_pools": 20,
     "liquidity_top_pool_usd": 45708.6951,
-    "liquidity_top3_usd": 103209.7039,
-    "dex_volume_24h_usd": 23535.241566997,
+    "liquidity_top3_usd": 103254.9194,
+    "dex_volume_24h_usd": 23576.7946253466,
     "top_pool": "APE / SOL"
    }
   },
@@ -6768,8 +6956,9 @@
    "symbol": "FARTCOIN",
    "name": "Fartcoin",
    "solana_address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
-   "market_cap": 57373703,
-   "price": 0.057366,
+   "market_cap": 57550673,
+   "price": 0.057555,
+   "other_chains": [],
    "funding": {
     "n_tickers": 56,
     "n_exchanges": 52,
@@ -7241,13 +7430,26 @@
     "mint_authority": "no",
     "freeze_authority": "no",
     "is_honeypot": "unknown",
-    "holders_count": 187925,
-    "top10_pct": 31.0431,
+    "holders_count": 187920,
+    "top10_pct": 31.0957,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 3692480.0908,
-    "liquidity_top3_usd": 4200821.4731,
-    "dex_volume_24h_usd": 368339.1138361223,
+    "liquidity_top_pool_usd": 3700373.9256,
+    "liquidity_top3_usd": 4209682.3307,
+    "dex_volume_24h_usd": 368070.3457740862,
     "top_pool": "Fartcoin / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 6.519890714285715,
+     "positive_share": 0.9285714285714286
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 5.515984285714286,
+     "positive_share": 0.8571428571428571
+    }
    }
   },
   {
@@ -7255,8 +7457,11 @@
    "symbol": "WIF",
    "name": "dogwifhat",
    "solana_address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "market_cap": 116417683,
-   "price": 0.116532,
+   "market_cap": 116690308,
+   "price": 0.116816,
+   "other_chains": [
+    "unichain"
+   ],
    "funding": {
     "n_tickers": 58,
     "n_exchanges": 52,
@@ -7748,9 +7953,22 @@
     "top10_pct": 45.0361,
     "n_pools": 20,
     "liquidity_top_pool_usd": 3402155.8695,
-    "liquidity_top3_usd": 3506186.7871,
-    "dex_volume_24h_usd": 286451.7046003746,
+    "liquidity_top3_usd": 3506220.6087,
+    "dex_volume_24h_usd": 286061.5525380944,
     "top_pool": "$WIF / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 4.2799378571428575,
+     "positive_share": 0.6904761904761905
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 6.2934342857142855,
+     "positive_share": 0.8571428571428571
+    }
    }
   },
   {
@@ -7758,8 +7976,11 @@
    "symbol": "RENDER",
    "name": "Render",
    "solana_address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
-   "market_cap": 605785287,
-   "price": 1.088,
+   "market_cap": 607627923,
+   "price": 1.091,
+   "other_chains": [
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 43,
     "n_exchanges": 42,
@@ -8130,9 +8351,9 @@
     "holders_count": 131889,
     "top10_pct": 46.309,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 234015.0923,
-    "liquidity_top3_usd": 430594.1625,
-    "dex_volume_24h_usd": 200231.42298082061,
+    "liquidity_top_pool_usd": 235091.2187,
+    "liquidity_top3_usd": 431670.2889,
+    "dex_volume_24h_usd": 198918.5505818483,
     "top_pool": "RENDER / SOL 0.25%"
    }
   },
@@ -8141,8 +8362,11 @@
    "symbol": "USELESS",
    "name": "Useless Coin",
    "solana_address": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
-   "market_cap": 82701885,
-   "price": 0.082709,
+   "market_cap": 82670532,
+   "price": 0.082675,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 43,
     "n_exchanges": 43,
@@ -8513,10 +8737,23 @@
     "holders_count": 71536,
     "top10_pct": 39.4504,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2349925.8195,
-    "liquidity_top3_usd": 2984283.7449000003,
-    "dex_volume_24h_usd": 1131529.1128995302,
+    "liquidity_top_pool_usd": 2363448.7288,
+    "liquidity_top3_usd": 2997309.7592,
+    "dex_volume_24h_usd": 1132593.4992785046,
     "top_pool": "USELESS / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 11.545992857142858,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 10.950000000000003,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -8524,8 +8761,9 @@
    "symbol": "GRASS",
    "name": "Grass",
    "solana_address": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
-   "market_cap": 206272231,
-   "price": 0.281136,
+   "market_cap": 207152746,
+   "price": 0.282255,
+   "other_chains": [],
    "funding": {
     "n_tickers": 38,
     "n_exchanges": 38,
@@ -8856,10 +9094,23 @@
     "holders_count": 318543,
     "top10_pct": 50.1518,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 220163.8071,
-    "liquidity_top3_usd": 312919.2927,
-    "dex_volume_24h_usd": 48294.811060970686,
+    "liquidity_top_pool_usd": 221270.7148,
+    "liquidity_top3_usd": 314410.4875,
+    "dex_volume_24h_usd": 47335.86316704828,
     "top_pool": "GRASS / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 10.950000000000003,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 9.670675,
+     "positive_share": 0.9523809523809523
+    }
    }
   },
   {
@@ -8867,8 +9118,14 @@
    "symbol": "SOON",
    "name": "SOON",
    "solana_address": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
-   "market_cap": 145906636,
-   "price": 0.224271,
+   "market_cap": 145906516,
+   "price": 0.224267,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "hyperevm",
+    "hyperliquid"
+   ],
    "funding": {
     "n_tickers": 23,
     "n_exchanges": 23,
@@ -9083,6 +9340,19 @@
     "liquidity_top3_usd": 455484.31440000003,
     "dex_volume_24h_usd": 319.3309982442,
     "top_pool": "SOON / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 34.407924285714294,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 31.326177142857144,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -9090,8 +9360,9 @@
    "symbol": "BAN",
    "name": "Comedian",
    "solana_address": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
-   "market_cap": 53357742,
-   "price": 0.053307,
+   "market_cap": 53668387,
+   "price": 0.053672,
+   "other_chains": [],
    "funding": {
     "n_tickers": 20,
     "n_exchanges": 20,
@@ -9276,12 +9547,25 @@
     "freeze_authority": "no",
     "is_honeypot": "unknown",
     "holders_count": 25915,
-    "top10_pct": 61.0084,
+    "top10_pct": 61.0095,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2005547.2595,
-    "liquidity_top3_usd": 2080777.9936,
-    "dex_volume_24h_usd": 2543701.300265381,
+    "liquidity_top_pool_usd": 2021022.1453,
+    "liquidity_top3_usd": 2096252.8794,
+    "dex_volume_24h_usd": 2487838.350509128,
     "top_pool": "Ban / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 25.987113571428566,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 10.789139285714286,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -9289,8 +9573,14 @@
    "symbol": "VIRTUAL",
    "name": "Virtuals Protocol",
    "solana_address": "3iQL8BFS2vE7mww4ehAqQHAsbmRNCrPxizWAT2Zfyr9y",
-   "market_cap": 175768023,
-   "price": 0.266961,
+   "market_cap": 176728168,
+   "price": 0.268426,
+   "other_chains": [
+    "arc",
+    "base",
+    "ethereum",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 52,
     "n_exchanges": 51,
@@ -9734,8 +10024,8 @@
     "top10_pct": 80.7089,
     "n_pools": 20,
     "liquidity_top_pool_usd": 99182802.1003,
-    "liquidity_top3_usd": 100004763.62629999,
-    "dex_volume_24h_usd": 13616.71020837168,
+    "liquidity_top3_usd": 100007681.43879999,
+    "dex_volume_24h_usd": 13848.22974630128,
     "top_pool": "VIRTUAL / SOL"
    }
   },
@@ -9744,8 +10034,12 @@
    "symbol": "PORTAL",
    "name": "Portal",
    "solana_address": "FMQjDvT1GztVxdvYgMBEde4L54fftFGx9m5GmbqeJGM5",
-   "market_cap": 15501093,
-   "price": 0.01741732,
+   "market_cap": 15612138,
+   "price": 0.0175211,
+   "other_chains": [
+    "base",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 22,
     "n_exchanges": 22,
@@ -9959,8 +10253,12 @@
    "symbol": "PYTH",
    "name": "Pyth Network",
    "solana_address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-   "market_cap": 330137053,
-   "price": 0.04195111,
+   "market_cap": 331648508,
+   "price": 0.04211432,
+   "other_chains": [
+    "manta-pacific",
+    "neon-evm"
+   ],
    "funding": {
     "n_tickers": 43,
     "n_exchanges": 43,
@@ -10331,10 +10629,23 @@
     "holders_count": 297406,
     "top10_pct": 45.6051,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 255583.606,
-    "liquidity_top3_usd": 341389.52,
-    "dex_volume_24h_usd": 334231.4947222642,
+    "liquidity_top_pool_usd": 256501.2295,
+    "liquidity_top3_usd": 342484.304,
+    "dex_volume_24h_usd": 333668.03115943127,
     "top_pool": "PYTH / SOL 0.25%"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 3.246883571428572,
+     "positive_share": 0.6904761904761905
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 6.688312142857144,
+     "positive_share": 0.8333333333333334
+    }
    }
   },
   {
@@ -10342,8 +10653,11 @@
    "symbol": "ORDI",
    "name": "ORDI",
    "solana_address": "u9nmK5sQovm6ACVCQbbq8xUMpFqdPSYxdxVwXUX4sjY",
-   "market_cap": 47492477,
-   "price": 2.26,
+   "market_cap": 47614984,
+   "price": 2.27,
+   "other_chains": [
+    "ordinals"
+   ],
    "funding": {
     "n_tickers": 46,
     "n_exchanges": 41,
@@ -10738,10 +11052,23 @@
     "holders_count": 344,
     "top10_pct": 78.2467,
     "n_pools": 5,
-    "liquidity_top_pool_usd": 1772.6707,
-    "liquidity_top3_usd": 1808.2894,
+    "liquidity_top_pool_usd": 1775.919,
+    "liquidity_top3_usd": 1811.5377,
     "dex_volume_24h_usd": 38.5950646881,
     "top_pool": "ORDI / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": -0.39774571428571404,
+     "positive_share": 0.5714285714285714
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 6.65958142857143,
+     "positive_share": 0.8333333333333334
+    }
    }
   },
   {
@@ -10749,8 +11076,19 @@
    "symbol": "CAKE",
    "name": "PancakeSwap",
    "solana_address": "4qQeZ5LwSz6HuupUu8jCtgXyW1mYQcNbFAW1sWZp89HL",
-   "market_cap": 428514517,
+   "market_cap": 429132040,
    "price": 1.35,
+   "other_chains": [
+    "aptos",
+    "arbitrum-one",
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "linea",
+    "opbnb",
+    "polygon-zkevm",
+    "zksync"
+   ],
    "funding": {
     "n_tickers": 36,
     "n_exchanges": 36,
@@ -11063,12 +11401,25 @@
     "freeze_authority": null,
     "is_honeypot": "unknown",
     "holders_count": 4286,
-    "top10_pct": 56.649,
+    "top10_pct": 56.6375,
     "n_pools": 20,
     "liquidity_top_pool_usd": 3598584.4554,
-    "liquidity_top3_usd": 3695151.1113,
-    "dex_volume_24h_usd": 10056.01572948781,
+    "liquidity_top3_usd": 3694785.3248,
+    "dex_volume_24h_usd": 10090.08898326205,
     "top_pool": "Cake / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 2.5552085714285715,
+     "positive_share": 0.6904761904761905
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 1.9272,
+     "positive_share": 0.5952380952380952
+    }
    }
   },
   {
@@ -11076,8 +11427,21 @@
    "symbol": "WOO",
    "name": "WOO",
    "solana_address": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX",
-   "market_cap": 17591119,
-   "price": 0.00947354,
+   "market_cap": 17540221,
+   "price": 0.00944855,
+   "other_chains": [
+    "arbitrum-one",
+    "avalanche",
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "fantom",
+    "linea",
+    "mantle",
+    "near-protocol",
+    "polygon-pos",
+    "zksync"
+   ],
    "funding": {
     "n_tickers": 28,
     "n_exchanges": 28,
@@ -11339,8 +11703,11 @@
    "symbol": "STAR",
    "name": "Starpower",
    "solana_address": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
-   "market_cap": 13049159,
-   "price": 0.03235854,
+   "market_cap": 13099351,
+   "price": 0.03247728,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 17,
     "n_exchanges": 17,
@@ -11507,6 +11874,15 @@
     "liquidity_top3_usd": 2950.0351,
     "dex_volume_24h_usd": 9.2699540714,
     "top_pool": "STAR / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 39.70600357142857,
+     "positive_share": 0.9761904761904762
+    },
+    "bybit": null
    }
   },
   {
@@ -11514,8 +11890,14 @@
    "symbol": "NVDAON",
    "name": "NVIDIA (Ondo Tokenized Stock)",
    "solana_address": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
-   "market_cap": 33272733,
-   "price": 132.29,
+   "market_cap": 33283082,
+   "price": 132.32,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -11554,6 +11936,15 @@
     "liquidity_top3_usd": 11022.8005,
     "dex_volume_24h_usd": 0.0,
     "top_pool": "NVDAon / NVDAx"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 0,
+     "apr_pct": null,
+     "positive_share": null
+    },
+    "bybit": null
    }
   },
   {
@@ -11561,8 +11952,11 @@
    "symbol": "ARX",
    "name": "Arcium",
    "solana_address": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
-   "market_cap": 37030029,
-   "price": 0.177307,
+   "market_cap": 36995909,
+   "price": 0.177157,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 27,
     "n_exchanges": 27,
@@ -11805,10 +12199,23 @@
     "holders_count": 4011,
     "top10_pct": 92.3056,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 356116.9964,
-    "liquidity_top3_usd": 386173.1546,
-    "dex_volume_24h_usd": 22658.4185481225,
+    "liquidity_top_pool_usd": 356592.4531,
+    "liquidity_top3_usd": 386621.8628,
+    "dex_volume_24h_usd": 22157.3890249242,
     "top_pool": "ARX / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 54.33186642857143,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 11.222602857142858,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -11816,8 +12223,13 @@
    "symbol": "ZAMA",
    "name": "Zama",
    "solana_address": "4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
-   "market_cap": 102693306,
-   "price": 0.0418515,
+   "market_cap": 103100728,
+   "price": 0.04202265,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum",
+    "zama-gateway-mainnet"
+   ],
    "funding": {
     "n_tickers": 30,
     "n_exchanges": 30,
@@ -12088,6 +12500,19 @@
     "liquidity_top3_usd": 437694.7573,
     "dex_volume_24h_usd": 3416.3924651746997,
     "top_pool": "ZAMA / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 8.20905857142857,
+     "positive_share": 0.9047619047619048
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": -3.7187242857142855,
+     "positive_share": 0.47619047619047616
+    }
    }
   },
   {
@@ -12095,8 +12520,9 @@
    "symbol": "JELLYJELLY",
    "name": "Jelly-My-Jelly",
    "solana_address": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
-   "market_cap": 41467784,
-   "price": 0.04146704,
+   "market_cap": 41455976,
+   "price": 0.04145601,
+   "other_chains": [],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -12315,10 +12741,23 @@
     "holders_count": 33741,
     "top10_pct": 74.0413,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 3375115.9116,
-    "liquidity_top3_usd": 3563848.6421000003,
-    "dex_volume_24h_usd": 401313.13755918783,
+    "liquidity_top_pool_usd": 3393410.2056,
+    "liquidity_top3_usd": 3582142.9361,
+    "dex_volume_24h_usd": 402185.2332128778,
     "top_pool": "jellyjelly / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 21.42299714285714,
+     "positive_share": 0.9761904761904762
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 14.25481428571429,
+     "positive_share": 0.9761904761904762
+    }
    }
   },
   {
@@ -12326,8 +12765,9 @@
    "symbol": "JTO",
    "name": "Jito",
    "solana_address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-   "market_cap": 85392939,
-   "price": 0.154582,
+   "market_cap": 85753348,
+   "price": 0.155264,
+   "other_chains": [],
    "funding": {
     "n_tickers": 41,
     "n_exchanges": 41,
@@ -12682,10 +13122,23 @@
     "holders_count": 89467,
     "top10_pct": 53.5039,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 471166.1,
-    "liquidity_top3_usd": 628352.8567,
-    "dex_volume_24h_usd": 160278.54276342108,
+    "liquidity_top_pool_usd": 472926.1638,
+    "liquidity_top3_usd": 631102.6986,
+    "dex_volume_24h_usd": 159888.5154584169,
     "top_pool": "JTO / JitoSOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 5.4352149999999995,
+     "positive_share": 0.8333333333333334
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 4.109691428571429,
+     "positive_share": 0.7380952380952381
+    }
    }
   },
   {
@@ -12693,8 +13146,9 @@
    "symbol": "2Z",
    "name": "DoubleZero",
    "solana_address": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
-   "market_cap": 74662886,
-   "price": 0.01377132,
+   "market_cap": 74672596,
+   "price": 0.01377366,
+   "other_chains": [],
    "funding": {
     "n_tickers": 32,
     "n_exchanges": 32,
@@ -12977,10 +13431,23 @@
     "holders_count": 9720,
     "top10_pct": 43.4917,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 468153.1115,
-    "liquidity_top3_usd": 917749.1539,
-    "dex_volume_24h_usd": 231746.8140632333,
+    "liquidity_top_pool_usd": 466667.9985,
+    "liquidity_top3_usd": 915883.4563,
+    "dex_volume_24h_usd": 231830.4234286103,
     "top_pool": "2Z / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 6.354493571428571,
+     "positive_share": 0.8809523809523809
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 5.770285000000001,
+     "positive_share": 0.8333333333333334
+    }
    }
   },
   {
@@ -12988,8 +13455,12 @@
    "symbol": "GALA",
    "name": "GALA",
    "solana_address": "eEUiUs4JWYZrp72djAGF1A8PhpR6rHphGeGN7GbVLp6",
-   "market_cap": 60951518,
-   "price": 0.00117321,
+   "market_cap": 61185411,
+   "price": 0.00117776,
+   "other_chains": [
+    "ethereum",
+    "galachain"
+   ],
    "funding": {
     "n_tickers": 33,
     "n_exchanges": 33,
@@ -13291,8 +13762,13 @@
    "symbol": "SPX",
    "name": "SPX6900",
    "solana_address": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
-   "market_cap": 241173662,
-   "price": 0.259049,
+   "market_cap": 241716766,
+   "price": 0.259635,
+   "other_chains": [
+    "avalanche",
+    "base",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 37,
     "n_exchanges": 36,
@@ -13616,8 +14092,8 @@
     "top10_pct": 17.1028,
     "n_pools": 20,
     "liquidity_top_pool_usd": 1375972.066,
-    "liquidity_top3_usd": 1651038.4758000001,
-    "dex_volume_24h_usd": 284635.0839558327,
+    "liquidity_top3_usd": 1651460.0751,
+    "dex_volume_24h_usd": 283117.2785902598,
     "top_pool": "SPX / SOL"
    }
   },
@@ -13626,8 +14102,9 @@
    "symbol": "KMNO",
    "name": "Kamino",
    "solana_address": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "market_cap": 117175034,
-   "price": 0.01896022,
+   "market_cap": 117223707,
+   "price": 0.01896782,
+   "other_chains": [],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -13846,10 +14323,23 @@
     "holders_count": 55743,
     "top10_pct": 52.3919,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1191746.2074,
-    "liquidity_top3_usd": 1372382.176,
-    "dex_volume_24h_usd": 2047749.6839203981,
+    "liquidity_top_pool_usd": 1191919.2203,
+    "liquidity_top3_usd": 1372568.1317999999,
+    "dex_volume_24h_usd": 2049807.6948843766,
     "top_pool": "KMNO / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": -9.519512857142857,
+     "positive_share": 0.4523809523809524
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 5.844223571428572,
+     "positive_share": 0.9047619047619048
+    }
    }
   },
   {
@@ -13857,8 +14347,17 @@
    "symbol": "BONK",
    "name": "Bonk",
    "solana_address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-   "market_cap": 168009971,
+   "market_cap": 168472786,
    "price": 1.91e-06,
+   "other_chains": [
+    "aptos",
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "neon-evm",
+    "polygon-pos",
+    "unichain"
+   ],
    "funding": {
     "n_tickers": 21,
     "n_exchanges": 21,
@@ -14053,9 +14552,9 @@
     "holders_count": 1015376,
     "top10_pct": 40.9651,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 188296.4743,
-    "liquidity_top3_usd": 457593.4085,
-    "dex_volume_24h_usd": 361666.5014999484,
+    "liquidity_top_pool_usd": 188605.8719,
+    "liquidity_top3_usd": 458384.5993,
+    "dex_volume_24h_usd": 314353.0217908294,
     "top_pool": "Bonk / SOL"
    }
   },
@@ -14064,8 +14563,9 @@
    "symbol": "BOME",
    "name": "BOOK OF MEME",
    "solana_address": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
-   "market_cap": 28766383,
-   "price": 0.00041687,
+   "market_cap": 28814288,
+   "price": 0.0004176,
+   "other_chains": [],
    "funding": {
     "n_tickers": 43,
     "n_exchanges": 39,
@@ -14438,7 +14938,7 @@
     "n_pools": 20,
     "liquidity_top_pool_usd": 8466630.6175,
     "liquidity_top3_usd": 8500282.9475,
-    "dex_volume_24h_usd": 443693.87759677507,
+    "dex_volume_24h_usd": 443693.83048795105,
     "top_pool": "BOME / SOL"
    }
   },
@@ -14447,8 +14947,9 @@
    "symbol": "ARC",
    "name": "AI Rig Complex",
    "solana_address": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
-   "market_cap": 28722892,
-   "price": 0.02873262,
+   "market_cap": 28774006,
+   "price": 0.02877453,
+   "other_chains": [],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -14667,10 +15168,23 @@
     "holders_count": 47380,
     "top10_pct": 82.9468,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2388400.3517,
-    "liquidity_top3_usd": 2430522.8494,
-    "dex_volume_24h_usd": 325563.45044460293,
+    "liquidity_top_pool_usd": 2403110.0797,
+    "liquidity_top3_usd": 2445341.0500000003,
+    "dex_volume_24h_usd": 322253.86256870406,
     "top_pool": "arc / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 12.757062857142857,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 37.34341071428571,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -14678,8 +15192,16 @@
    "symbol": "BAT",
    "name": "Basic Attention",
    "solana_address": "EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz",
-   "market_cap": 86479311,
-   "price": 0.057809,
+   "market_cap": 86937597,
+   "price": 0.05812,
+   "other_chains": [
+    "avalanche",
+    "energi",
+    "ethereum",
+    "harmony-shard-0",
+    "near-protocol",
+    "polygon-pos"
+   ],
    "funding": {
     "n_tickers": 31,
     "n_exchanges": 31,
@@ -14954,8 +15476,8 @@
     "holders_count": 99789,
     "top10_pct": 57.213,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 10071.0267,
-    "liquidity_top3_usd": 25733.593,
+    "liquidity_top_pool_usd": 10108.9692,
+    "liquidity_top3_usd": 25806.738,
     "dex_volume_24h_usd": 431.91933332706003,
     "top_pool": "BAT / SOL"
    }
@@ -14965,8 +15487,9 @@
    "symbol": "RAY",
    "name": "Raydium",
    "solana_address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-   "market_cap": 325571990,
+   "market_cap": 327243497,
    "price": 1.21,
+   "other_chains": [],
    "funding": {
     "n_tickers": 30,
     "n_exchanges": 30,
@@ -15230,12 +15753,12 @@
     "mint_authority": "no",
     "freeze_authority": "no",
     "is_honeypot": "unknown",
-    "holders_count": 214339,
-    "top10_pct": 82.9348,
+    "holders_count": 214336,
+    "top10_pct": 82.9339,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 5379987.6156,
-    "liquidity_top3_usd": 9848585.9598,
-    "dex_volume_24h_usd": 1909602.6578890162,
+    "liquidity_top_pool_usd": 5386484.0524,
+    "liquidity_top3_usd": 9866430.5569,
+    "dex_volume_24h_usd": 1914704.1552790462,
     "top_pool": "RAY / USDC"
    }
   },
@@ -15244,8 +15767,12 @@
    "symbol": "CHZ",
    "name": "Chiliz",
    "solana_address": "6eftxVbSAunVEoxUWdGhPdxg5UdsJ8Wkwy5w5YFuxouw",
-   "market_cap": 76444829,
-   "price": 0.00717727,
+   "market_cap": 76389094,
+   "price": 0.007172,
+   "other_chains": [
+    "base",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 39,
     "n_exchanges": 38,
@@ -15595,8 +16122,19 @@
    "symbol": "NVDAX",
    "name": "NVIDIA xStock",
    "solana_address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "market_cap": 125469515,
-   "price": 132.4,
+   "market_cap": 125261624,
+   "price": 132.21,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperliquid",
+    "ink",
+    "mantle",
+    "the-open-network",
+    "tron",
+    "x-layer"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -15639,9 +16177,9 @@
     "holders_count": 236756,
     "top10_pct": 65.6842,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2380334.0606,
-    "liquidity_top3_usd": 3207355.372,
-    "dex_volume_24h_usd": 8771689.419882258,
+    "liquidity_top_pool_usd": 2384516.7348,
+    "liquidity_top3_usd": 3214597.9498,
+    "dex_volume_24h_usd": 8793268.337001026,
     "top_pool": "NVDAx / USDC"
    }
   },
@@ -15650,8 +16188,12 @@
    "symbol": "HOME",
    "name": "HOME",
    "solana_address": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
-   "market_cap": 16478594,
-   "price": 0.00376876,
+   "market_cap": 16455300,
+   "price": 0.00376032,
+   "other_chains": [
+    "base",
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 26,
     "n_exchanges": 26,
@@ -15897,8 +16439,13 @@
    "symbol": "W",
    "name": "Wormhole",
    "solana_address": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
-   "market_cap": 50110971,
-   "price": 0.00728721,
+   "market_cap": 50278320,
+   "price": 0.00730273,
+   "other_chains": [
+    "arbitrum-one",
+    "base",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 38,
     "n_exchanges": 38,
@@ -16229,9 +16776,9 @@
     "holders_count": 99885,
     "top10_pct": 35.7805,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 94155.8325,
-    "liquidity_top3_usd": 158905.2761,
-    "dex_volume_24h_usd": 44314.1081602956,
+    "liquidity_top_pool_usd": 94156.821,
+    "liquidity_top3_usd": 158978.671,
+    "dex_volume_24h_usd": 44272.993551590196,
     "top_pool": "W / SOL"
    }
   },
@@ -16240,8 +16787,9 @@
    "symbol": "ZEREBRO",
    "name": "Zerebro",
    "solana_address": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
-   "market_cap": 23055236,
-   "price": 0.02304757,
+   "market_cap": 23003156,
+   "price": 0.02300454,
+   "other_chains": [],
    "funding": {
     "n_tickers": 21,
     "n_exchanges": 21,
@@ -16433,13 +16981,26 @@
     "mint_authority": "no",
     "freeze_authority": "no",
     "is_honeypot": "unknown",
-    "holders_count": 52292,
-    "top10_pct": 74.954,
+    "holders_count": 52293,
+    "top10_pct": 74.9767,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2103752.0999,
-    "liquidity_top3_usd": 2122510.6626,
-    "dex_volume_24h_usd": 183063.5786994543,
+    "liquidity_top_pool_usd": 2109159.8478,
+    "liquidity_top3_usd": 2127876.9871,
+    "dex_volume_24h_usd": 182844.28434715408,
     "top_pool": "ZEREBRO / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 29.889485,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 10.950000000000003,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -16447,8 +17008,9 @@
    "symbol": "MELANIA",
    "name": "Melania Meme",
    "solana_address": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
-   "market_cap": 43811782,
-   "price": 0.04383519,
+   "market_cap": 43971291,
+   "price": 0.04397151,
+   "other_chains": [],
    "funding": {
     "n_tickers": 29,
     "n_exchanges": 28,
@@ -16708,9 +17270,22 @@
     "top10_pct": 90.4061,
     "n_pools": 20,
     "liquidity_top_pool_usd": 6774237.7241,
-    "liquidity_top3_usd": 6793124.0374,
-    "dex_volume_24h_usd": 2924.5443237391996,
+    "liquidity_top3_usd": 6793210.957400001,
+    "dex_volume_24h_usd": 2924.9507093857997,
     "top_pool": "MELANIA / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 6.852040714285714,
+     "positive_share": 0.9047619047619048
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 9.255357142857145,
+     "positive_share": 0.9523809523809523
+    }
    }
   },
   {
@@ -16718,8 +17293,9 @@
    "symbol": "MET",
    "name": "Meteora",
    "solana_address": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-   "market_cap": 95685125,
-   "price": 0.16716,
+   "market_cap": 95824366,
+   "price": 0.167416,
+   "other_chains": [],
    "funding": {
     "n_tickers": 37,
     "n_exchanges": 37,
@@ -17042,9 +17618,9 @@
     "holders_count": 43480,
     "top10_pct": 80.1678,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2083281.1323,
-    "liquidity_top3_usd": 2736438.4852,
-    "dex_volume_24h_usd": 1028370.2243094058,
+    "liquidity_top_pool_usd": 2083606.7861,
+    "liquidity_top3_usd": 2737253.5674,
+    "dex_volume_24h_usd": 1033040.886265106,
     "top_pool": "MET / USDC"
    }
   },
@@ -17053,8 +17629,9 @@
    "symbol": "PNUT",
    "name": "Peanut the Squirrel",
    "solana_address": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
-   "market_cap": 23972187,
-   "price": 0.02397478,
+   "market_cap": 23989758,
+   "price": 0.02399358,
+   "other_chains": [],
    "funding": {
     "n_tickers": 36,
     "n_exchanges": 32,
@@ -17369,9 +17946,9 @@
     "holders_count": 83404,
     "top10_pct": 72.2932,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1799648.6568,
-    "liquidity_top3_usd": 3344753.3753,
-    "dex_volume_24h_usd": 94059.26262834042,
+    "liquidity_top_pool_usd": 1808842.6848,
+    "liquidity_top3_usd": 3353947.4033,
+    "dex_volume_24h_usd": 92787.4583279168,
     "top_pool": "Pnut / SOL"
    }
   },
@@ -17380,8 +17957,13 @@
    "symbol": "BIO",
    "name": "Bio Protocol",
    "solana_address": "bioJ9JTqW62MLz7UKHU69gtKhPpGi1BQhccj2kmSvUJ",
-   "market_cap": 26415115,
-   "price": 0.01230975,
+   "market_cap": 26371515,
+   "price": 0.01229425,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 34,
     "n_exchanges": 32,
@@ -17681,9 +18263,22 @@
     "top10_pct": 82.577,
     "n_pools": 20,
     "liquidity_top_pool_usd": 202648.8156,
-    "liquidity_top3_usd": 450471.7291,
-    "dex_volume_24h_usd": 3873.4653731162775,
+    "liquidity_top3_usd": 450356.63670000003,
+    "dex_volume_24h_usd": 3927.9083802435775,
     "top_pool": "BIO / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 7.975093571428572,
+     "positive_share": 0.9285714285714286
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 8.244202857142858,
+     "positive_share": 0.8571428571428571
+    }
    }
   },
   {
@@ -17691,8 +18286,9 @@
    "symbol": "POPCAT",
    "name": "Popcat",
    "solana_address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
-   "market_cap": 24512013,
-   "price": 0.02502406,
+   "market_cap": 24556621,
+   "price": 0.02505832,
+   "other_chains": [],
    "funding": {
     "n_tickers": 42,
     "n_exchanges": 39,
@@ -18055,10 +18651,23 @@
     "holders_count": 137143,
     "top10_pct": 41.6231,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 2054372.1308,
-    "liquidity_top3_usd": 2542112.4491,
-    "dex_volume_24h_usd": 242313.9419756816,
+    "liquidity_top_pool_usd": 2064925.2506,
+    "liquidity_top3_usd": 2556134.3655,
+    "dex_volume_24h_usd": 245647.0182966784,
     "top_pool": "POPCAT / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": -8.091893571428571,
+     "positive_share": 0.7142857142857143
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 10.015078571428573,
+     "positive_share": 0.9761904761904762
+    }
    }
   },
   {
@@ -18066,8 +18675,9 @@
    "symbol": "STONK",
    "name": "STONK",
    "solana_address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
-   "market_cap": 47000541,
-   "price": 0.061951,
+   "market_cap": 47084936,
+   "price": 0.062062,
+   "other_chains": [],
    "funding": {
     "n_tickers": 17,
     "n_exchanges": 17,
@@ -18230,10 +18840,23 @@
     "holders_count": 117031,
     "top10_pct": 20.939,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1013869.6311,
-    "liquidity_top3_usd": 2480400.1078,
-    "dex_volume_24h_usd": 3149488.428684063,
+    "liquidity_top_pool_usd": 1006124.4595,
+    "liquidity_top3_usd": 2472058.042,
+    "dex_volume_24h_usd": 3165537.3066498684,
     "top_pool": "STONK / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 0,
+     "apr_pct": null,
+     "positive_share": null
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 22.642097142857143,
+     "positive_share": 0.9523809523809523
+    }
    }
   },
   {
@@ -18241,8 +18864,9 @@
    "symbol": "ORCA",
    "name": "Orca",
    "solana_address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
-   "market_cap": 63593377,
-   "price": 1.046,
+   "market_cap": 63672337,
+   "price": 1.047,
+   "other_chains": [],
    "funding": {
     "n_tickers": 29,
     "n_exchanges": 29,
@@ -18501,10 +19125,23 @@
     "holders_count": 82835,
     "top10_pct": 61.803,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 583417.7052,
-    "liquidity_top3_usd": 1475544.1138,
-    "dex_volume_24h_usd": 321906.1982296385,
+    "liquidity_top_pool_usd": 582082.3918,
+    "liquidity_top3_usd": 1474548.4689,
+    "dex_volume_24h_usd": 323928.5266290903,
     "top_pool": "ORCA / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 3.9285992857142857,
+     "positive_share": 0.7380952380952381
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 8.201967142857145,
+     "positive_share": 0.8571428571428571
+    }
    }
   },
   {
@@ -18512,8 +19149,9 @@
    "symbol": "BIRB",
    "name": "Moonbirds",
    "solana_address": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
-   "market_cap": 16700929,
-   "price": 0.058602,
+   "market_cap": 16687782,
+   "price": 0.058554,
+   "other_chains": [],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -18732,10 +19370,23 @@
     "holders_count": 16329,
     "top10_pct": 88.3831,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1507365.1987,
-    "liquidity_top3_usd": 1548392.8732,
-    "dex_volume_24h_usd": 681141.607611305,
+    "liquidity_top_pool_usd": 1508427.4135,
+    "liquidity_top3_usd": 1549455.088,
+    "dex_volume_24h_usd": 679009.99168605,
     "top_pool": "BIRB / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 11.941027142857143,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 9.82215,
+     "positive_share": 0.9523809523809523
+    }
    }
   },
   {
@@ -18743,8 +19394,9 @@
    "symbol": "MOODENG",
    "name": "Moo Deng",
    "solana_address": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
-   "market_cap": 26281464,
-   "price": 0.02653788,
+   "market_cap": 26301093,
+   "price": 0.02656847,
+   "other_chains": [],
    "funding": {
     "n_tickers": 34,
     "n_exchanges": 33,
@@ -19043,9 +19695,9 @@
     "holders_count": 68143,
     "top10_pct": 59.2374,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1690885.673,
-    "liquidity_top3_usd": 2175965.7118,
-    "dex_volume_24h_usd": 60945.72492968426,
+    "liquidity_top_pool_usd": 1696036.9283,
+    "liquidity_top3_usd": 2181166.514,
+    "dex_volume_24h_usd": 60782.232201810264,
     "top_pool": "MOODENG / SOL"
    }
   },
@@ -19054,8 +19706,24 @@
    "symbol": "SUSHI",
    "name": "Sushi",
    "solana_address": "ChVzxWRmrTeSgwd3Ui3UumcN8KX7VK3WaD4KGeSKpypj",
-   "market_cap": 34882001,
-   "price": 0.121664,
+   "market_cap": 34876548,
+   "price": 0.121627,
+   "other_chains": [
+    "arbitrum-one",
+    "avalanche",
+    "base",
+    "binance-smart-chain",
+    "celo",
+    "energi",
+    "ethereum",
+    "fantom",
+    "harmony-shard-0",
+    "katana",
+    "near-protocol",
+    "polygon-pos",
+    "robinhood",
+    "sora"
+   ],
    "funding": {
     "n_tickers": 34,
     "n_exchanges": 34,
@@ -19358,6 +20026,19 @@
     "liquidity_top3_usd": 4007502.6721,
     "dex_volume_24h_usd": 0.01130589698,
     "top_pool": "SUSHI / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 21,
+     "apr_pct": -3.3647264285714287,
+     "positive_share": 0.5238095238095238
+    },
+    "bybit": {
+     "n": 21,
+     "apr_pct": 5.109322142857144,
+     "positive_share": 0.8571428571428571
+    }
    }
   },
   {
@@ -19365,8 +20046,9 @@
    "symbol": "ME",
    "name": "Magic Eden",
    "solana_address": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
-   "market_cap": 17766477,
-   "price": 0.02789845,
+   "market_cap": 17815704,
+   "price": 0.02797397,
+   "other_chains": [],
    "funding": {
     "n_tickers": 27,
     "n_exchanges": 27,
@@ -19610,9 +20292,22 @@
     "top10_pct": 69.1265,
     "n_pools": 20,
     "liquidity_top_pool_usd": 355011.711,
-    "liquidity_top3_usd": 913853.6179,
-    "dex_volume_24h_usd": 33381.4867977404,
+    "liquidity_top3_usd": 913184.7461,
+    "dex_volume_24h_usd": 33150.6590942755,
     "top_pool": "ME / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": -25.002447857142855,
+     "positive_share": 0.16666666666666666
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": -16.312580000000004,
+     "positive_share": 0.35714285714285715
+    }
    }
   },
   {
@@ -19620,8 +20315,9 @@
    "symbol": "ALCH",
    "name": "Alchemist AI",
    "solana_address": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
-   "market_cap": 21612230,
-   "price": 0.02161698,
+   "market_cap": 21650229,
+   "price": 0.0216515,
+   "other_chains": [],
    "funding": {
     "n_tickers": 22,
     "n_exchanges": 22,
@@ -19824,10 +20520,23 @@
     "holders_count": 26854,
     "top10_pct": 90.6667,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 1707210.7079,
-    "liquidity_top3_usd": 1860688.9801,
-    "dex_volume_24h_usd": 93732.12216209144,
+    "liquidity_top_pool_usd": 1711373.0003,
+    "liquidity_top3_usd": 1864851.2725,
+    "dex_volume_24h_usd": 93952.68865171005,
     "top_pool": "ALCH / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 12.419855,
+     "positive_share": 1.0
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 10.950000000000003,
+     "positive_share": 1.0
+    }
    }
   },
   {
@@ -19835,8 +20544,9 @@
    "symbol": "SKR",
    "name": "Seeker",
    "solana_address": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
-   "market_cap": 66296450,
-   "price": 0.00886892,
+   "market_cap": 66442384,
+   "price": 0.00888695,
+   "other_chains": [],
    "funding": {
     "n_tickers": 31,
     "n_exchanges": 31,
@@ -20111,10 +20821,23 @@
     "holders_count": 46225,
     "top10_pct": 61.4997,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 483581.3138,
-    "liquidity_top3_usd": 887988.4990000001,
-    "dex_volume_24h_usd": 97528.5110235981,
+    "liquidity_top_pool_usd": 482316.7709,
+    "liquidity_top3_usd": 885063.3169,
+    "dex_volume_24h_usd": 98540.8672423028,
     "top_pool": "SKR / USDC"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 42,
+     "apr_pct": 6.679656428571429,
+     "positive_share": 0.8095238095238095
+    },
+    "bybit": {
+     "n": 42,
+     "apr_pct": 8.706188571428573,
+     "positive_share": 0.8809523809523809
+    }
    }
   },
   {
@@ -20122,8 +20845,9 @@
    "symbol": "HNT",
    "name": "Helium",
    "solana_address": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
-   "market_cap": 38806438,
-   "price": 0.187532,
+   "market_cap": 38729761,
+   "price": 0.187141,
+   "other_chains": [],
    "funding": {
     "n_tickers": 12,
     "n_exchanges": 12,
@@ -20246,10 +20970,23 @@
     "holders_count": 536469,
     "top10_pct": 28.5547,
     "n_pools": 20,
-    "liquidity_top_pool_usd": 192825.08,
-    "liquidity_top3_usd": 288364.4468,
-    "dex_volume_24h_usd": 60641.340377635504,
+    "liquidity_top_pool_usd": 193485.5899,
+    "liquidity_top3_usd": 289075.1462,
+    "dex_volume_24h_usd": 60741.875381358695,
     "top_pool": "HNT / SOL"
+   },
+   "history": {
+    "days": 7,
+    "binance": {
+     "n": 0,
+     "apr_pct": null,
+     "positive_share": null
+    },
+    "bybit": {
+     "n": 21,
+     "apr_pct": -22.552724285714284,
+     "positive_share": 0.8095238095238095
+    }
    }
   },
   {
@@ -20257,8 +20994,12 @@
    "symbol": "UP",
    "name": "Unitas",
    "solana_address": "7Zhxshgt7Ft6pHFYMrHE1epWdWre7sJ1Af1GhEUnitas",
-   "market_cap": 37092973,
-   "price": 0.128649,
+   "market_cap": 37308456,
+   "price": 0.129394,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 14,
     "n_exchanges": 14,
@@ -20394,8 +21135,12 @@
    "symbol": "ATH",
    "name": "Aethir",
    "solana_address": "Dm5BxyMetG3Aq5PaG1BrG7rBYqEMtnkjvPNMExfacVk7",
-   "market_cap": 56768416,
-   "price": 0.00282065,
+   "market_cap": 56876011,
+   "price": 0.0028256,
+   "other_chains": [
+    "arbitrum-one",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 25,
     "n_exchanges": 25,
@@ -20619,8 +21364,9 @@
    "symbol": "IO",
    "name": "io.net",
    "solana_address": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
-   "market_cap": 31453417,
-   "price": 0.071177,
+   "market_cap": 31647286,
+   "price": 0.071602,
+   "other_chains": [],
    "funding": {
     "n_tickers": 32,
     "n_exchanges": 32,
@@ -20900,8 +21646,13 @@
    "symbol": "GMT",
    "name": "GMT",
    "solana_address": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
-   "market_cap": 13643156,
-   "price": 0.00438412,
+   "market_cap": 13644983,
+   "price": 0.00438548,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum",
+    "polygon-pos"
+   ],
    "funding": {
     "n_tickers": 29,
     "n_exchanges": 29,
@@ -21157,8 +21908,9 @@
    "symbol": "MEW",
    "name": "cat in a dogs world",
    "solana_address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
-   "market_cap": 23353961,
-   "price": 0.00026277,
+   "market_cap": 23408960,
+   "price": 0.00026335,
+   "other_chains": [],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -21374,8 +22126,14 @@
    "symbol": "TSLAON",
    "name": "Tesla (Ondo Tokenized Stock)",
    "solana_address": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
-   "market_cap": 24607171,
-   "price": 359.29,
+   "market_cap": 24609035,
+   "price": 359.31,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -21407,8 +22165,15 @@
    "symbol": "FLOCK",
    "name": "FLOCK",
    "solana_address": "FmysnoAQ7ifx3La6C7D9cM5tcpoTxEnakbnZPhrC2pJi",
-   "market_cap": 13409439,
-   "price": 0.02520978,
+   "market_cap": 13412213,
+   "price": 0.0252133,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 23,
     "n_exchanges": 23,
@@ -21616,8 +22381,15 @@
    "symbol": "GOOGLX",
    "name": "Alphabet xStock",
    "solana_address": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
-   "market_cap": 65024886,
-   "price": 284.78,
+   "market_cap": 64955502,
+   "price": 284.48,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "mantle",
+    "the-open-network"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -21657,8 +22429,15 @@
    "symbol": "FLUID",
    "name": "Fluid",
    "solana_address": "DuEy8wWrzCUun5ZbbG9hkVqXqqicpTQw8gB7nEAzpCHQ",
-   "market_cap": 91135606,
-   "price": 1.089,
+   "market_cap": 91289143,
+   "price": 1.091,
+   "other_chains": [
+    "arbitrum-one",
+    "base",
+    "ethereum",
+    "plasma",
+    "polygon-pos"
+   ],
    "funding": {
     "n_tickers": 24,
     "n_exchanges": 24,
@@ -21874,8 +22653,14 @@
    "symbol": "BABYDOGE",
    "name": "Baby Doge Coin",
    "solana_address": "7dUKUopcNWW6CcU4eRxCHh1uiMh32zDrmGf6ufqhxann",
-   "market_cap": 40003387,
-   "price": 2.17214e-10,
+   "market_cap": 40052355,
+   "price": 2.17527e-10,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "the-open-network"
+   ],
    "funding": {
     "n_tickers": 13,
     "n_exchanges": 13,
@@ -22003,8 +22788,13 @@
    "symbol": "T",
    "name": "Threshold Network",
    "solana_address": "4Njvi3928U3figEF5tf8xvjLC5GqUN33oe4XTJNe7xXC",
-   "market_cap": 35448940,
-   "price": 0.00317755,
+   "market_cap": 35510250,
+   "price": 0.00318335,
+   "other_chains": [
+    "base",
+    "ethereum",
+    "optimistic-ethereum"
+   ],
    "funding": {
     "n_tickers": 18,
     "n_exchanges": 18,
@@ -22172,8 +22962,15 @@
    "symbol": "AAPLX",
    "name": "Apple xStock",
    "solana_address": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
-   "market_cap": 12784733,
-   "price": 353.99,
+   "market_cap": 12785853,
+   "price": 354.02,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "mantle",
+    "the-open-network"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -22213,8 +23010,9 @@
    "symbol": "ZBCN",
    "name": "Zebec Network",
    "solana_address": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
-   "market_cap": 135771095,
-   "price": 0.00135765,
+   "market_cap": 135841875,
+   "price": 0.00135844,
+   "other_chains": [],
    "funding": {
     "n_tickers": 10,
     "n_exchanges": 10,
@@ -22318,8 +23116,14 @@
    "symbol": "RIF",
    "name": "Rootstock Infrastructure Framework",
    "solana_address": "AAeENcfHbTExuTvs4q7r9Bjax98Dg6BGX3aMph4bTLdK",
-   "market_cap": 36366706,
-   "price": 0.03636926,
+   "market_cap": 36383927,
+   "price": 0.03638393,
+   "other_chains": [
+    "arbitrum-one",
+    "base",
+    "ethereum",
+    "rootstock"
+   ],
    "funding": {
     "n_tickers": 13,
     "n_exchanges": 13,
@@ -22447,8 +23251,11 @@
    "symbol": "HOLO",
    "name": "Holoworld",
    "solana_address": "69RX85eQoEsnZvXGmLNjYcWgVkp9r2JjahVm99KbJETU",
-   "market_cap": 28984039,
-   "price": 0.03343606,
+   "market_cap": 28916804,
+   "price": 0.03336531,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 21,
     "n_exchanges": 21,
@@ -22640,8 +23447,12 @@
    "symbol": "AVA",
    "name": "AVA (Travala)",
    "solana_address": "G8LfyGVsjsLzetJ5RWZVAhMo4H9cb58ET1Z6gEZJQdPM",
-   "market_cap": 13942938,
-   "price": 0.198531,
+   "market_cap": 13950702,
+   "price": 0.198634,
+   "other_chains": [
+    "energi",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 20,
     "n_exchanges": 20,
@@ -22825,8 +23636,20 @@
    "symbol": "FRAX",
    "name": "Frax (prev. FXS)",
    "solana_address": "6LX8BhMQ4Sy2otmAWj7Y5sKd9YTVVUgfMsBzT6B9W7ct",
-   "market_cap": 20112786,
-   "price": 0.173882,
+   "market_cap": 20130582,
+   "price": 0.174036,
+   "other_chains": [
+    "arbitrum-one",
+    "avalanche",
+    "binance-smart-chain",
+    "ethereum",
+    "evmos",
+    "fantom",
+    "harmony-shard-0",
+    "moonriver",
+    "polygon-pos",
+    "polygon-zkevm"
+   ],
    "funding": {
     "n_tickers": 17,
     "n_exchanges": 17,
@@ -22986,8 +23809,14 @@
    "symbol": "CARV",
    "name": "CARV",
    "solana_address": "AFJtnuqGMaj5jAo6Pwxo28r1f7XAXXTSA8q3rG3q8b4A",
-   "market_cap": 15815422,
-   "price": 0.0212083,
+   "market_cap": 15806646,
+   "price": 0.02119917,
+   "other_chains": [
+    "arbitrum-one",
+    "base",
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 18,
     "n_exchanges": 18,
@@ -23155,8 +23984,13 @@
    "symbol": "MSTRX",
    "name": "MicroStrategy xStock",
    "solana_address": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
-   "market_cap": 85430933,
-   "price": 67.7,
+   "market_cap": 85617145,
+   "price": 67.85,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -23196,8 +24030,15 @@
    "symbol": "TSLAX",
    "name": "Tesla xStock",
    "solana_address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
-   "market_cap": 58107038,
-   "price": 359.45,
+   "market_cap": 58100529,
+   "price": 359.39,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "mantle",
+    "the-open-network"
+   ],
    "funding": {
     "n_tickers": 3,
     "n_exchanges": 3,
@@ -23247,6 +24088,9 @@
    "solana_address": "5VzwKkvynPJzcgwhBe7ESEyNgqMbo15yBu7Sehssd9ED",
    "market_cap": 24877411,
    "price": 6.19,
+   "other_chains": [
+    "avalanche"
+   ],
    "funding": {
     "n_tickers": 17,
     "n_exchanges": 17,
@@ -23406,8 +24250,13 @@
    "symbol": "CRCLX",
    "name": "Circle xStock",
    "solana_address": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
-   "market_cap": 105316433,
-   "price": 48.39,
+   "market_cap": 105492328,
+   "price": 48.47,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 4,
     "n_exchanges": 4,
@@ -23463,8 +24312,15 @@
    "symbol": "SPYX",
    "name": "SP500 xStock",
    "solana_address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
-   "market_cap": 81899733,
-   "price": 722.61,
+   "market_cap": 81906350,
+   "price": 722.66,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperliquid",
+    "monad"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -23504,8 +24360,14 @@
    "symbol": "QQQX",
    "name": "Nasdaq xStock",
    "solana_address": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
-   "market_cap": 79083656,
-   "price": 646.99,
+   "market_cap": 79075801,
+   "price": 646.93,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperliquid"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -23545,8 +24407,14 @@
    "symbol": "PEAQ",
    "name": "peaq",
    "solana_address": "PEAQjk7SRS6rXHVFFmpRr7zrC4g5ZuEebpwTxvaLr3b",
-   "market_cap": 54900547,
-   "price": 0.02074995,
+   "market_cap": 54991724,
+   "price": 0.02078149,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "peaq"
+   ],
    "funding": {
     "n_tickers": 7,
     "n_exchanges": 7,
@@ -23626,8 +24494,9 @@
    "symbol": "BP",
    "name": "Backpack",
    "solana_address": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
-   "market_cap": 161407823,
-   "price": 0.644614,
+   "market_cap": 161364651,
+   "price": 0.645463,
+   "other_chains": [],
    "funding": {
     "n_tickers": 7,
     "n_exchanges": 7,
@@ -23707,8 +24576,9 @@
    "symbol": "CLAUDIA",
    "name": "Claudia",
    "solana_address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-   "market_cap": 14242595,
-   "price": 0.01504575,
+   "market_cap": 14249832,
+   "price": 0.01505988,
+   "other_chains": [],
    "funding": {
     "n_tickers": 5,
     "n_exchanges": 5,
@@ -23772,8 +24642,9 @@
    "symbol": "DBR",
    "name": "deBridge",
    "solana_address": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
-   "market_cap": 84142972,
-   "price": 0.01288004,
+   "market_cap": 84074395,
+   "price": 0.01287049,
+   "other_chains": [],
    "funding": {
     "n_tickers": 4,
     "n_exchanges": 4,
@@ -23829,8 +24700,14 @@
    "symbol": "NPC",
    "name": "Non-Playable Coin",
    "solana_address": "BeGY8KqKxboEwRbJd1q9H2K829jS4Rc5dEyNMYXCbV5p",
-   "market_cap": 71363207,
-   "price": 0.00886621,
+   "market_cap": 71410679,
+   "price": 0.00887075,
+   "other_chains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "robinhood"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -23862,8 +24739,9 @@
    "symbol": "SI",
    "name": "Super Inu",
    "solana_address": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
-   "market_cap": 16321249,
-   "price": 0.01642308,
+   "market_cap": 16385031,
+   "price": 0.01648742,
+   "other_chains": [],
    "funding": {
     "n_tickers": 4,
     "n_exchanges": 4,
@@ -23919,8 +24797,15 @@
    "symbol": "ZIG",
    "name": "ZIG Finance",
    "solana_address": "26f12PmBk77wQV1TzLe8XKkNBvMFggbuypxdtMLzNLzz",
-   "market_cap": 40309766,
-   "price": 0.02860997,
+   "market_cap": 40308528,
+   "price": 0.0286091,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum",
+    "injective",
+    "polygon-pos",
+    "zigchain"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -23960,8 +24845,9 @@
    "symbol": "CARDS",
    "name": "Collector Crypt",
    "solana_address": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
-   "market_cap": 123522123,
-   "price": 0.137815,
+   "market_cap": 123380440,
+   "price": 0.137632,
+   "other_chains": [],
    "funding": {
     "n_tickers": 6,
     "n_exchanges": 6,
@@ -24033,8 +24919,13 @@
    "symbol": "INTCX",
    "name": "Intel xStock",
    "solana_address": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
-   "market_cap": 24126691,
+   "market_cap": 24126813,
    "price": 54.55,
+   "other_chains": [
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24066,8 +24957,12 @@
    "symbol": "PYBOBO",
    "name": "Capybobo",
    "solana_address": "D6xWgRCSHoMEB5fqPwk3p6Stxirn5ytm2WwboSTTx4oE",
-   "market_cap": 47475576,
-   "price": 0.00032148,
+   "market_cap": 47488502,
+   "price": 0.00032154,
+   "other_chains": [
+    "klay-token",
+    "the-open-network"
+   ],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -24107,8 +25002,12 @@
    "symbol": "HIMSON",
    "name": "Hims & Hers Health (Ondo Tokenized Stock)",
    "solana_address": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo",
-   "market_cap": 17956411,
+   "market_cap": 17946564,
    "price": 14.17,
+   "other_chains": [
+    "binance-smart-chain",
+    "ethereum"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24140,8 +25039,9 @@
    "symbol": "ZCAT",
    "name": "Anonymous Cat",
    "solana_address": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
-   "market_cap": 14994312,
-   "price": 0.01551654,
+   "market_cap": 15246694,
+   "price": 0.01579952,
+   "other_chains": [],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -24181,8 +25081,16 @@
    "symbol": "REKT",
    "name": "Rekt",
    "solana_address": "vQoYWru2pbUdcVkUrRH74ktQDJgVjRcDvsoDbUzM5n9",
-   "market_cap": 22723236,
-   "price": 5.4144e-08,
+   "market_cap": 22785517,
+   "price": 5.4162e-08,
+   "other_chains": [
+    "abstract",
+    "avalanche",
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24214,8 +25122,9 @@
    "symbol": "ORE",
    "name": "ORE",
    "solana_address": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
-   "market_cap": 42861381,
-   "price": 81.15,
+   "market_cap": 42895708,
+   "price": 81.22,
+   "other_chains": [],
    "funding": {
     "n_tickers": 2,
     "n_exchanges": 2,
@@ -24255,8 +25164,9 @@
    "symbol": "KLED",
    "name": "Kled AI",
    "solana_address": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
-   "market_cap": 13762540,
-   "price": 0.01376544,
+   "market_cap": 13764335,
+   "price": 0.01376724,
+   "other_chains": [],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24288,8 +25198,9 @@
    "symbol": "NEET",
    "name": "Not in Employment, Education, or Training",
    "solana_address": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-   "market_cap": 20408937,
-   "price": 0.02041962,
+   "market_cap": 20433909,
+   "price": 0.02043911,
+   "other_chains": [],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24321,8 +25232,9 @@
    "symbol": "META",
    "name": "MetaDAO",
    "solana_address": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
-   "market_cap": 44421258,
+   "market_cap": 44414594,
    "price": 1.96,
+   "other_chains": [],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
@@ -24354,8 +25266,11 @@
    "symbol": "MPLX",
    "name": "Metaplex",
    "solana_address": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-   "market_cap": 18610968,
-   "price": 0.03954718,
+   "market_cap": 18610991,
+   "price": 0.03954754,
+   "other_chains": [
+    "binance-smart-chain"
+   ],
    "funding": {
     "n_tickers": 1,
     "n_exchanges": 1,
