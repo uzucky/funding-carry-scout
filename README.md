@@ -15,13 +15,13 @@ cp .env.example .env               # optional: put your COINGECKO_API_KEY here (
 set -a; . ./.env; set +a
 python3 scout/step1_funding.py     # BTC / ETH / SOL funding rates (CoinGecko) + unit check against MEXC
 python3 scout/step1b_intervals.py  # funding payment interval per exchange (exchange public APIs)
-python3 scout/step2_universe.py    # Solana tokens x perpetuals x DEX liquidity/safety (about 3 min with a Pro key)
+python3 scout/step2_universe.py    # Solana tokens x perpetuals x DEX liquidity/safety (about 3 min with a Pro key; about 30 min without a key)
 python3 scout/memo.py              # classify and write out/memo-*.md
 python3 scout/agent.py             # write the Claude prompt to out/agent-prompt-*.md (no API call)
 python3 -m unittest discover -s tests
 ```
 
-- **No key:** it falls back to the keyless public CoinGecko API and the public GeckoTerminal API (slower).
+- **No key:** it falls back to the keyless public CoinGecko API and the public GeckoTerminal API (slower: `step2_universe.py` took about 30 minutes in our keyless test on 2026-12-10, printing one line per token as it goes). Everything in Quick start, including the tests, runs without any key.
 - **With a key:** `COINGECKO_PLAN=auto` (default) checks `/ping` on the Pro endpoint and picks Pro or Demo.
 - **Claude API is optional.** `scout/agent.py` only writes a prompt by default. It calls the Anthropic API only when you pass `--run` **and** `ANTHROPIC_API_KEY` is set.
 

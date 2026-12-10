@@ -110,6 +110,8 @@ def onchain(addr):
 
 
 def main(limit=250, max_onchain=60):
+    # 12/10：ファイルやパイプへ出すときも進み具合が1行ずつ見えるように（鍵なしでは10分以上かかり、何も出ないと止まって見えた）
+    sys.stdout.reconfigure(line_buffering=True)
     at = sources.now_iso()
     print(f"取得時刻 {at} / COINGECKO_API_KEY：{sources.key_status()}")
     cands = solana_candidates(limit)

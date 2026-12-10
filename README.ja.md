@@ -14,12 +14,12 @@ cp .env.example .env   # COINGECKO_API_KEY を入れる（コミットしない�
 set -a; . ./.env; set +a
 python3 scout/step1_funding.py     # BTC・ETH・SOL の資金調達率（CoinGecko）と MEXC の比べ
 python3 scout/step1b_intervals.py  # 取引所ごとの支払いの間隔
-python3 scout/step2_universe.py    # Solana の銘柄 × 無期限 × DEX の流動性・安全性（Pro の鍵で約3分）
+python3 scout/step2_universe.py    # Solana の銘柄 × 無期限 × DEX の流動性・安全性（Pro の鍵で約3分、鍵なしで約30分）
 python3 scout/memo.py              # 判定して out/memo-*.md を書く
 python3 -m unittest tests.test_judge
 ```
 
-鍵が無い・形が合わないときは、CoinGecko の鍵なし（Keyless）の公開 API と GeckoTerminal の公開 API で動く（遅い）。鍵があれば Pro か Demo かを /ping で見分ける。標準ライブラリだけを使う。
+鍵が無い・形が合わないときは、CoinGecko の鍵なし（Keyless）の公開 API と GeckoTerminal の公開 API で動く（遅い。2026-12-10 の鍵なしの試しで step2_universe.py は約30分。銘柄ごとに1行ずつ進み具合を出す）。上の手順はテストを含め、鍵なしで全部通る。鍵があれば Pro か Demo かを /ping で見分ける。標準ライブラリだけを使う。
 
 ## 段
 
