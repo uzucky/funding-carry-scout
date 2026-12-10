@@ -1,75 +1,81 @@
 # Funding Carry Scout
 
-A read-only research tool for the **Trading & Financial Markets** track. It combines perpetual-futures funding rates from the CoinGecko API with Solana DEX liquidity and token-safety data (GeckoTerminal, via the CoinGecko API onchain endpoints), and sorts tokens into **candidate / watch / exclude** for a funding-rate carry (buy spot on a Solana DEX, short the perpetual on one exchange). Every number in the output comes with its source and its assumptions.
+A read-only research tool for the **Trading & Financial Markets** track. It combines perpetual-futures funding rates from the CoinGecko API with Solana DEX liquidity and token-safety data (GeckoTerminal, via the CoinGecko API onchain endpoints), and sorts tokens into **candidate / watch / exclude** for a funding-rate carry: buy the token on a Solana DEX and short its perpetual on one exchange, so that price moves roughly cancel out and the funding payments remain. Every number in the output comes with its source and its assumptions.
 
-**What it is not:** it does not trade, place orders, log in to exchanges, or recommend buying or selling. It does not claim profits. Its goal is to show the numbers correctly and make the risks visible (fees, slippage, thin liquidity, unstable funding, unknown payment intervals).
+**What it is not:** it does not trade, place orders, log in to exchanges, or connect a wallet. It does not recommend buying or selling, and it does not claim profits. Its goal is to get the numbers right and make the risks visible: fees, slippage, thin liquidity, unstable or negative funding, and unknown payment intervals. **Nothing here is financial advice.**
 
 日本語の説明：[README.ja.md](README.ja.md)
 
 ## Quick start
 
-Python 3 standard library only (no `pip install`).
+Python 3, standard library only (no `pip install`).
 
 ```
 cp .env.example .env               # optional: put your COINGECKO_API_KEY here (.env is git-ignored)
 set -a; . ./.env; set +a
 python3 scout/step1_funding.py     # BTC / ETH / SOL funding rates (CoinGecko) + unit check against MEXC
 python3 scout/step1b_intervals.py  # funding payment interval per exchange (exchange public APIs)
-python3 scout/step2_universe.py    # Solana tokens x perpetuals x DEX liquidity/safety (about 3 min with a Pro key; about 30 min without a key)
+python3 scout/step2_universe.py    # Solana tokens x perpetuals x DEX liquidity/safety
 python3 scout/memo.py              # classify and write out/memo-*.md
 python3 scout/agent.py             # write the Claude prompt to out/agent-prompt-*.md (no API call)
 python3 -m unittest discover -s tests
 ```
 
-- **No key:** it falls back to the keyless public CoinGecko API and the public GeckoTerminal API (slower: `step2_universe.py` took about 30 minutes in our keyless test on 2026-12-10, printing one line per token as it goes). Everything in Quick start, including the tests, runs without any key.
-- **With a key:** `COINGECKO_PLAN=auto` (default) checks `/ping` on the Pro endpoint and picks Pro or Demo.
+- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our test on 2026-12-10. It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
+- **With a key:** `COINGECKO_PLAN=auto` (default) calls `/ping` on the Pro endpoint and picks Pro or Demo.
 - **Claude API is optional.** `scout/agent.py` only writes a prompt by default. It calls the Anthropic API only when you pass `--run` **and** `ANTHROPIC_API_KEY` is set.
 
-## Configuration (`.env`)
+## Configuration (`.env.example`)
 
-All settings are environment variables. Copy `.env.example` and edit. Values are in percent unless noted.
+All settings are environment variables. Copy `.env.example` to `.env` and edit. In `.env.example` the `SCOUT_*` defaults and the optional Claude lines are commented out; uncomment a line to change it (the memo then lists it under the changed settings). Values are in percent unless noted.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `COINGECKO_API_KEY` | (empty) | CoinGecko API key. Empty = keyless public API |
+| `COINGECKO_API_KEY` | (empty) | CoinGecko API key (Demo or Pro). Empty = keyless public API |
 | `COINGECKO_PLAN` | `auto` | `auto` / `demo` / `pro` |
 | `SCOUT_MIN_APR_PCT` | `15` | Minimum annualized funding (%) to be a candidate |
 | `SCOUT_MIN_LIQ_USD` | `1000000` | Minimum DEX liquidity of the top 3 pools (USD) |
 | `SCOUT_DEX_FEE_PCT` | `0.25` | DEX fee per side (%) |
 | `SCOUT_CEX_TAKER_PCT` | `0.05` | Perp taker fee per side (%), used only when the exchange's fee is unknown |
 | `SCOUT_CEX_TAKER_BY_VENUE` | built-in table | Per-exchange taker fee, e.g. `bybit=0.055,hyperliquid=0.045` |
-| `ANTHROPIC_API_KEY` | (empty) | Optional. Used only by `scout/agent.py --run` |
+| `ANTHROPIC_API_KEY` | (unset) | Optional. Used only by `scout/agent.py --run` |
 | `SCOUT_MODEL` | `claude-sonnet-5-5` | Optional. Model for `--run` |
 
-Built-in taker fees were read from the exchanges' public fee pages (Bybit perpetual 0.055%, Hyperliquid perps 0.045%, lowest tier). The memo prints, next to every cost, which fee was used and where it came from (public page / your override / the 0.05% fallback), and that costs are for a round trip (entry and exit).
+Built-in taker fees were read from the exchanges' public fee pages (Bybit perpetual 0.055%, Hyperliquid perps 0.045%, lowest tier; excerpts in `docs/src/`). Binance's fee page could not be read by our script, so Binance uses the 0.05% fallback. The memo prints, next to every cost, which fee was used and where it came from (public page / your override / the 0.05% fallback), and that costs are for a round trip (entry and exit). Unreadable values (text, negative numbers) fall back to the default with a warning.
 
 ## How it works
 
-1. **Funding rates** — CoinGecko `/derivatives` (one row per exchange and contract).
-2. **Payment interval** — CoinGecko does not give the interval, so it is read from the exchanges' public APIs (Binance, Bybit, Gate, OKX, MEXC; Hyperliquid is hourly). Annualized rate = rate per payment × payments per year. Markets with an unknown interval are left out of the annualized figure, and the memo shows the share of open interest whose interval is known.
-3. **Solana side** — for each token: GeckoTerminal token info (mint/freeze authority, honeypot flag, GT score, holder concentration) and top pools (liquidity, 24h volume, DEX id).
-4. **7-day history** — for tokens that look interesting, the funding actually paid over the past 7 days from the Binance and Bybit public APIs.
-5. **Classify** — exclude (freeze authority; honeypot; DEX liquidity of the top 3 pools under $100k; for native Solana tokens also mint authority or GT score under 50) → watch (best venue's 7-day APR below the threshold, or positive in under 70% of payments; without history, the lower of OI-weighted and median APR below the threshold, or known-interval OI under 30%; liquidity below the threshold; fewer than 3 exchanges; top-10 holders over 90%; bridged tokens with mint authority or a low GT score) → candidate. Negative funding is never a candidate, because the reverse trade needs borrowed spot.
-6. **Costs** — round-trip fees on both legs plus a slippage estimate from pool liquidity (x*y=k; pools on concentrated-liquidity DEXs are flagged because the estimate does not hold there), and days to break even.
-7. **Memo / agent** — `out/memo-*.md` lists every token with reasons and sources. `scout/agent.py` builds a prompt that tells Claude to use only the given numbers, cite a source for each claim, state cost assumptions, and never recommend trades.
+1. **Universe** — CoinGecko `/coins/markets` (`category=solana-ecosystem`, top 250 by market cap), keeping tokens that have a Solana mint address in `/coins/list` and are not stablecoins.
+2. **Funding rates** — CoinGecko `/derivatives` (one row per exchange and contract). Rows with |rate| ≥ 0.3% are dropped as outliers. The 60 tokens with the largest perpetual open interest go to the next steps.
+3. **Payment interval** — CoinGecko does not give the interval, so it is read from the exchanges' public APIs (Binance, Bybit, Gate, OKX, MEXC; Hyperliquid is hourly per its docs). Annualized rate = rate per payment × payments per year. Markets with an unknown interval are left out of the annualized figure, and the memo shows the share of open interest whose interval is known.
+4. **Solana side** — for each token: GeckoTerminal token info (mint/freeze authority, honeypot flag, GT score, top-10 holder share) and top pools (liquidity, 24h volume, DEX id).
+5. **Pool sanity check** — a pool whose price for the token is more than 50% away from the CoinGecko price is dropped from the liquidity total and listed in the memo. (Example: a stale VIRTUAL pool reported $99.18M of liquidity while pricing VIRTUAL at $1.303 against CoinGecko's $0.27.)
+6. **7-day history** — for tokens whose annualized funding is 10% or more, the funding actually paid over the past 7 days, from the Binance and Bybit public APIs. The interval is also checked from the payment timestamps.
+7. **Classify**
+   - *Exclude:* freeze authority; honeypot; DEX liquidity of the top 3 pools under $100k; for native Solana tokens also mint authority or GT score under 50.
+   - *Watch:* best venue's 7-day APR below the threshold, or positive in under 70% of payments; without history, the lower of OI-weighted and median APR below the threshold, or known-interval OI under 30%; liquidity below the threshold; fewer than 3 exchanges; top-10 holders over 90%; bridged tokens (e.g. Wormhole assets) with mint authority or a low GT score.
+   - *Candidate:* everything else.
+   - Negative funding is never a candidate: the perp buyer receives it, and the reverse trade needs borrowed spot, which is not modeled.
+8. **Costs** — round-trip fees on both legs plus a slippage estimate from pool liquidity (x*y=k; pools on concentrated-liquidity DEXs are flagged because the estimate does not hold there), and days to break even if the 7-day rate continued.
+9. **Memo / agent** — `out/memo-*.md` lists every token with reasons and sources. `scout/agent.py` builds a prompt that tells Claude to use only the given numbers, cite a source for each claim, state cost assumptions, and never recommend trades.
 
-## How CoinGecko API is used
+## How Coingecko API is used
 
 | Endpoint | Used for |
 |---|---|
 | `/derivatives` | Funding rate (% per payment), open interest, 24h volume per exchange and contract |
-| `/coins/markets` (`category=solana-ecosystem`) | Token universe (top 250 by market cap) |
+| `/coins/markets` (`category=solana-ecosystem`) | Token universe (top 250 by market cap) and the reference price for the pool sanity check |
 | `/coins/list?include_platform=true` | Solana mint address, and whether the token also lives on other chains (bridged) |
 | `/ping` (Pro endpoint) | Detect whether the key is Pro or Demo |
 | `/onchain/networks/solana/tokens/{address}/info` | GT score, mint/freeze authority, honeypot flag, holder distribution |
-| `/onchain/networks/solana/tokens/{address}/pools` | Pool liquidity (`reserve_in_usd`), 24h volume, DEX id |
+| `/onchain/networks/solana/tokens/{address}/pools` | Pool liquidity (`reserve_in_usd`), 24h volume, DEX id, token price in the pool |
 
 Without a key, the onchain calls go to the public GeckoTerminal API (`api.geckoterminal.com/api/v2`) with the same paths.
 
 Things we checked against the raw data (details in `NOTES.md`):
 - `funding_rate` from `/derivatives` is a **percent per payment**, not a fraction and not per 8 hours. Example: MEXC BTC_USDT was 0.0022 on CoinGecko and 0.000022 on MEXC's own API.
 - Many smaller tokens on Binance pay every 4 hours. Treating them as 8-hourly halves the annualized rate.
-- Values are rounded (a tiny negative rate can show as 0.0), and one market returned an outlier, so rows with |rate| ≥ the outlier limit are dropped.
+- Values are rounded (a tiny negative rate can show as 0.0), and one market returned an outlier (-0.333%), so rows with |rate| ≥ 0.3% are dropped.
 
 ## How Solana is used
 
@@ -82,7 +88,25 @@ The tool only reads data. It does not connect a wallet or send transactions.
 
 ## Example output
 
-The memo starts with the settings used and a summary, then a table, then one section per non-excluded token with its sources and cost estimate. Data attribution printed in the memo (verbatim from `scout/memo.py`):
+Demo run: `out/memo-2026-12-10T180634.md` (fetched 2026-12-10 18:06 JST with a CoinGecko Pro key, default settings). 60 tokens: **5 candidate, 31 watch, 24 exclude.** The memo is written in Japanese; the labels are translated below.
+
+The five candidates, copied from that memo. "Candidate" means "worth a closer look", not "trade this". All five have only about $2–4M of DEX liquidity, and the cost estimate assumes the 7-day rate continues, which it may not.
+
+| Token | Best venue: 7-day paid APR | DEX liquidity (top 3 pools) | $10,000 round trip | Days to break even | Perp fee used |
+|---|---|---|---|---|---|
+| JELLYJELLY | Binance +23.3% | $3.65M | 1.74% | about 27 | 0.050% (fallback) |
+| BAN | Binance +29.2% | $2.05M | 2.62% | about 33 | 0.050% (fallback) |
+| ARC | Bybit +43.0% | $2.36M | 2.33% | about 20 | 0.055% (Bybit public page) |
+| ZEREBRO | Binance +34.3% | $2.08M | 2.54% | about 27 | 0.050% (fallback) |
+| STONK | Bybit +19.9% | $2.43M | 4.63% | about 85 | 0.055% (Bybit public page) |
+
+Data: CoinGecko (funding, open interest), GeckoTerminal via CoinGecko API (DEX liquidity), Binance / Bybit public APIs (7-day paid funding). DEX fee 0.25% per side in every row.
+
+Memo labels: 候補 / 様子見 / 除外 = candidate / watch / exclude; 年率 = annualized; 建玉加重 = OI-weighted; 中央値 = median; 過去7日の年率（実際に払われた率）= 7-day APR actually paid; 費用の見込み = cost estimate; 往復 = round trip; 元が取れるまで = to break even; 前提 = assumptions; 流動性から外したプール = pools dropped from liquidity.
+
+### Data attribution
+
+Printed at the top of the memo, under its table, and at the end (verbatim from `scout/memo.py`):
 
 > Data: CoinGecko（https://www.coingecko.com 。資金調達率・建玉＝CoinGecko API /derivatives、銘柄の一覧＝/coins/markets・/coins/list）／On-chain data: GeckoTerminal（CoinGecko API の onchain エンドポイント経由。DEX の流動性・プール・安全性の値）／過去7日に払われた率：Binance・Bybit の公開 API
 
@@ -90,7 +114,7 @@ In English: *Data: CoinGecko (https://www.coingecko.com) — funding rates and o
 
 ### Screenshots
 
-Rendered from the demo output `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
+Rendered from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
 
 **1. Summary** — attribution, settings and counts (candidate / watch / exclude).
 
@@ -110,17 +134,21 @@ Rendered from the demo output `out/memo-2026-12-10T180634.md` and `out/agent-pro
 
 ## Limits
 
-- Funding is a snapshot plus a 7-day history; it can flip sign.
-- Slippage uses a constant-product approximation; concentrated-liquidity pools are only flagged.
+- Funding is a snapshot plus a 7-day history; it can change or flip sign at any time.
+- Slippage uses a constant-product approximation; concentrated-liquidity pools are only flagged. The pool type of the candidates' largest pools (Raydium, Orca) was not confirmed.
 - Fees for exchanges other than Bybit and Hyperliquid use the 0.05% fallback unless you set them.
-- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The memo counts them and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked).
+- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). The demo run above was made before this was added, so its memo does not show that line.
+- Transfer costs between the DEX and the exchange, margin requirements and liquidation risk on the short leg are not modeled.
+- The 50% pool price limit is a fixed value; a small pool with a correct price can be dropped, which errs toward showing less liquidity.
 - Nothing here is financial advice.
 
 ## Repository layout
 
-- `scout/` — the tool (`step1_funding.py`, `step1b_intervals.py`, `step2_universe.py`, `judge.py`, `costs.py`, `config.py`, `history.py`, `memo.py`, `agent.py`, `sources.py`)
-- `tests/` — unit tests (judge, costs, history, config, attribution)
+- `scout/` — the tool: `step1_funding.py`, `step1b_intervals.py`, `step2_universe.py` (fetching), `sources.py` (API access), `intervals.py` (payment intervals), `history.py` (7-day history), `pools.py` (pool sanity check), `judge.py` (classification), `costs.py`, `config.py`, `memo.py`, `agent.py`
+- `tests/` — unit tests (judge, costs, history, config, pools, attribution, agent prompt order); 51 tests, no network
 - `data/` — fetched snapshots used to build the memo (`data/raw/` is not committed)
 - `out/` — generated memos and agent prompts
 - `docs/src/` — excerpts of the API docs and fee pages we relied on
+- `docs/screenshots/` — README images and the script that renders them
+- `docs/demo-script.md` — script for the demo video
 - `NOTES.md` — working notes (Japanese): what was checked, how, and what is still unverified

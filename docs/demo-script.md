@@ -1,23 +1,41 @@
-# Demo video script (draft, under 3 minutes)
+# Demo video script (under 3 minutes)
 
-Draft written by the hourly run on 2026-12-10 (14時台), numbers updated in the 18時台 run. Every number below is copied from
-`out/memo-2026-12-10T180634.md` (fetched 2026-12-10 18:06 JST with a CoinGecko Pro key).
+Every number below is copied from `out/memo-2026-12-10T180634.md` (fetched 2026-12-10 18:06 JST with a CoinGecko Pro key) — the same run as the README screenshots.
 If the demo is re-recorded with a newer run, replace the numbers from that run's memo — do not edit numbers by hand.
-Not advice to trade. The video should say so at the start and the end.
+Not advice to trade. The video says so at the start and at the end.
 
-日本語メモ：台本は英語（提出の審査が英語の見込み【推測】）。読み上げの目安は1分あたり約130語【推測：一般的な目安で、確かめていない】。
+日本語メモ：台本は英語（提出の審査が英語の見込み【推測】）。読み上げの速さは1分あたり約130語を目安にした【推測：一般的な目安で、確かめていない】。メモの画面は日本語なので、映すときは下の「On-screen labels」の英訳を字幕にするとよい。
 
-| Time | Screen | Narration (approx.) |
+| Time | Screen | Narration |
 |---|---|---|
-| 0:00–0:20 | README top | "Funding Carry Scout finds Solana tokens where a funding-rate carry might be worth a closer look: buy the token on a Solana DEX, short its perpetual on one exchange, and collect funding. It never trades and never claims profit. It shows the numbers, the costs, and the risks, with sources." |
-| 0:20–0:50 | Terminal: `step2_universe.py` running | "Step 1: CoinGecko's `/derivatives` gives funding rates and open interest across exchanges. One thing we had to verify: CoinGecko's funding rate is a percent per payment, and many smaller tokens on Binance pay every 4 hours, not 8. Treating them as 8-hour rates halves the annual figure, so we convert with each exchange's real interval. Step 2: for 60 Solana tokens with perpetuals, GeckoTerminal data via the CoinGecko onchain API gives DEX liquidity, pools, and safety flags." |
-| 0:50–1:20 | `out/memo-…md` top: attribution, settings, counts | "The memo classifies each token. This run: 5 candidates, 31 to watch, 24 excluded. The settings line shows the thresholds — 15% annual, $1M DEX liquidity in the top 3 pools — and every one of them can be changed with environment variables." |
-| 1:20–2:05 | Candidate section: ZEREBRO | "Example: ZEREBRO. Binance actually paid +34.3% annualized over the last 7 days, positive in all 42 payments; Bybit paid only +11.0%. The trade is built on one exchange, so the classification uses the best one. Costs: with $10,000, the round trip costs about 2.54% and takes about 27 days to break even, if that rate continues. The assumptions are printed next to it: 0.25% DEX fee, 0.05% futures fee as a default because Binance's fee page could not be read, and an x*y=k slippage model for a Raydium pool whose type we did not confirm." |
-| 2:05–2:30 | Table: watch rows (FARTCOIN, PNUT) | "Most tokens are not candidates. PNUT's funding works out to only +4.2% a year, below the 15% line. FARTCOIN's is negative, -13.5% a year, and a negative rate cannot be collected with spot bought on a DEX." |
-| 2:30–2:50 | `out/agent-prompt-…md` | "Optionally, Claude writes a short note per token. It is only called with `--run` and an API key; the prompt allows only the numbers in the data, requires a source for each claim, and forbids trade advice." |
-| 2:50–3:00 | Attribution line | "Data: CoinGecko, and on-chain data from GeckoTerminal. This is research, not financial advice." |
+| 0:00–0:20 | README top | "Funding Carry Scout is a read-only research tool. It looks for Solana tokens where a funding-rate carry might be worth a closer look: buy spot on a Solana DEX, short the perpetual on one exchange. It never trades, and this is not financial advice." |
+| 0:20–1:00 | Terminal: `python3 scout/step2_universe.py` running | "CoinGecko's derivatives endpoint gives funding rates and open interest per exchange. We checked the units against exchange APIs: the rate is a percent per payment, and many smaller tokens on Binance pay every 4 hours, not 8. Treating them as 8-hourly would halve the annual figure, so we use each exchange's real interval. For the 60 Solana tokens with the most perpetual open interest, GeckoTerminal data through the CoinGecko onchain API adds DEX liquidity, pools and safety flags." |
+| 1:00–1:20 | `out/memo-2026-12-10T180634.md` top: attribution, settings, counts (screenshot 1) | "The memo opens with its data sources and settings: 15% a year, and $1 million of DEX liquidity in the top 3 pools. Both can be changed with environment variables. This run: 5 candidates, 31 to watch, 24 excluded." |
+| 1:20–1:40 | Same memo, section "流動性から外したプール", VIRTUAL lines | "Checking the numbers matters. One VIRTUAL pool showed $99 million of liquidity, with zero volume in 24 hours, and priced VIRTUAL at $1.30 against CoinGecko's $0.27. Pools more than 50% off CoinGecko's price are now dropped and listed in the memo." |
+| 1:40–2:20 | Same memo, ZEREBRO section (screenshot 3) | "Example candidate: ZEREBRO. Over the last 7 days Binance paid +34.3% annualized, positive in all 42 payments; Bybit paid only +11.0%. The trade sits on one exchange, so the tool uses the best one. With $10,000, the round trip costs about 2.54% and breaks even in about 27 days, if that rate continues. The assumptions are printed next to it: a 0.25% DEX fee, a 0.05% fallback futures fee, and a constant-product slippage model for a Raydium pool whose type we did not confirm." |
+| 2:20–2:35 | Same memo, table rows PNUT and FARTCOIN | "Most tokens are not candidates. PNUT's conservative annual funding is only +4.2%. FARTCOIN's is negative, -13.5%, and negative funding cannot be collected with spot bought on a DEX." |
+| 2:35–2:50 | `out/agent-prompt-2026-12-10T180634.md` (screenshot 4) | "Claude is optional: it runs only with --run and an API key, using only these numbers, citing a source for each claim, and never giving trade advice." |
+| 2:50–3:00 | Attribution line | "Data: CoinGecko, and on-chain data from GeckoTerminal. Research only, not financial advice." |
+
+## On-screen labels (the memo is in Japanese)
+
+| Memo | English |
+|---|---|
+| 候補 / 様子見 / 除外 | candidate / watch / exclude |
+| 年率 建玉加重 / 年率 中央値 | annualized funding, OI-weighted / median |
+| 過去7日の年率（実際に払われた率） | 7-day annualized funding actually paid |
+| 費用の見込み・往復・元が取れるまで約 N 日 | cost estimate, round trip, about N days to break even |
+| 前提 | assumptions |
+| 流動性から外したプール | pools dropped from liquidity |
 
 ## Checks before recording
-- Re-read each number against the memo used in the video (ZEREBRO +34.3% / +11.0% / 42 payments / 2.54% / 27 days; counts 5 / 31 / 24; PNUT +4.2%; FARTCOIN -13.5%).
+
+- Re-read each number against the memo shown in the video:
+  - counts 5 / 31 / 24 (memo line 8)
+  - thresholds 15% and $1,000,000 (memo line 10)
+  - VIRTUAL: KAI / VIRTUAL pool $99.18M, pool price $1.303 vs CoinGecko $0.27, 24h volume $0 (memo line 206)
+  - ZEREBRO: Binance +34.3% (42 payments, 100% positive), Bybit +11.0%, $10,000 round trip 2.54%, about 27 days, DEX 0.250%, futures 0.050% (fallback), raydium (memo lines 276–277)
+  - PNUT +4.2% (memo line 37), FARTCOIN -13.5% (memo line 44)
 - Keep the attribution line visible on any frame that shows CoinGecko / GeckoTerminal numbers.
-- Narration length: 352 words in the table above (counted with a script, split on spaces), so about 2.5–3 minutes at 120–140 words per minute【推測：話す速さは一般的な目安】. Time it once out loud; cut the 2:05–2:30 row first if it runs long.
+- Narration length: 353 words in the table above (counted with a script, split on spaces), at most 132 words per minute in any row; about 2:45 of speech at 130 words per minute. Time it once out loud; if it runs long, cut the 2:20–2:35 row first.
+- `out/` and the screenshots are from the 18:06 run. The code now also prints a "negative funding" count line in the memo; that line is not in this run's memo, so do not mention it in the video unless `out/` is regenerated.
