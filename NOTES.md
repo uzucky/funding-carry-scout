@@ -9,27 +9,28 @@
 
 提出物（規定）: 公開GitHubリポジトリ／3分以内のデモ動画／README（使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚）／CoinGeckoのデータを出す所すべてに出典表示。キーのコミットと結果のでっち上げは失格。締切は12/16 8:59 JST。
 
-## 朝に読む要点（2026-12-10 10時台の毎時の回の後）
+## 朝に読む要点（2026-12-10 11時台の毎時の回の後）
 
-- **できたこと：** 資金調達率の取得（CoinGecko）→ Solana の DEX の流動性・安全性 → 判定（候補／様子見／除外）→ 出典つきのメモ → 費用の見込み → Claude に渡す指示文、まで一通り動く。ローカルだけ（GitHub へは送っていない）。テスト38本が通る。
+- **できたこと：** 資金調達率の取得（CoinGecko）→ Solana の DEX の流動性・安全性 → 判定（候補／様子見／除外）→ 出典つきのメモ → 費用の見込み → Claude に渡す指示文、まで一通り動く。ローカルだけ（GitHub へは送っていない）。テスト42本が通る。
 - **決定1・2は入った：** しきい値と手数料は環境変数（SCOUT_*）で変えられる。メモの冒頭に使った設定と変えた項目、各銘柄の費用の横に前提（DEX の手数料、先物の手数料とその出どころ〔公開ページで確かめた値／設定で変えた値／分からないときの0.05%〕、往復）が出る（10時台）。
+- **出典表示（規定）は、メモとエージェントの指示文に入った（11時台）：** CoinGecko（資金調達率・建玉・銘柄の一覧）と GeckoTerminal（DEX の流動性・プール・安全性）を分けて書く。README は次の項で入れる。
 - **結果：** out/memo-2026-12-09T223232.md（12/9 夜の版。前提の行が入る前）。60銘柄で候補5（ZEREBRO・BAN・ARC・STONK・JELLYJELLY）。**売買の勧めではない。**
 - **一番の学び：** CoinGecko の資金調達率は「その取引所の1回分の %」。Binance の小さめの銘柄は4時間ごとなので、8時間と見なすと年率が半分に出る。
 - **鍵：** ~/.zshenv の鍵は Pro の鍵。値は表示・記録・コミットしていない（ファイル全体を鍵の文字列で探して0件）。
 
 ## 次にやること（毎時の予約が上から1つずつ進める。済んだら消して、下の作業メモに結果を書く。上の「決定」に合わせる）
 
-1. 出典表示（規定）：CoinGecko のデータを出す所すべて（out/ のメモ、エージェントへの指示文、README の表・画面写真）に出典（例："Data: CoinGecko"）を付ける。GeckoTerminal の値も出典を分けて書く。あわせて、エージェントへの指示文に費用の見込みと前提の行が届いているかを確かめる（10時台の回の残り）。
-2. README の英語版（規定）：使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚（docs/screenshots/ に置く場所を作り、撮る画面の候補を書く）。Claude API は任意（ANTHROPIC_API_KEY があるときだけ）と書く。部門は Trading & Financial Markets、利益の主張ではなく数字とリスクを見せる道具だと書く。売買しないこと。
-3. キーなしで README どおりに動くかを確かめる（決定3）：COINGECKO_API_KEY・ANTHROPIC_API_KEY を外した環境（env -i など）で README の手順を通し、詰まる所を直す。
-4. デモの出力（out/ の今の版は前提の行・設定の行が入る前の物。作り直すと入る）：step2_universe.py → memo.py → agent.py（API は呼ばない）を1回通し、out/ に最新を置き、3分以内の動画の台本の下書きを docs/demo-script.md に書く（数字は出力の実物から写す。でっち上げは失格）。
-5. 公開前の確かめ（決定4、12/14夜の前まで）：履歴全体（git log -p --all）に鍵の文字列が無いかを確かめ、結果を書く。push・公開はしない（Dai が行う）。
-6. 弱点の残り（作業メモの「分かった弱点」）から1つ。
+1. README の英語版（規定）：使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚（docs/screenshots/ に置く場所を作り、撮る画面の候補を書く）。Claude API は任意（ANTHROPIC_API_KEY があるときだけ）と書く。出典表示は memo.py の ATTRIBUTION と同じ文を README の表・画面写真の近くにも付ける。部門は Trading & Financial Markets、利益の主張ではなく数字とリスクを見せる道具だと書く。売買しないこと。
+2. キーなしで README どおりに動くかを確かめる（決定3）：COINGECKO_API_KEY・ANTHROPIC_API_KEY を外した環境（env -i など）で README の手順を通し、詰まる所を直す。
+3. デモの出力（out/ の今の版は前提の行・設定の行が入る前の物。作り直すと入る）：step2_universe.py → memo.py → agent.py（API は呼ばない）を1回通し、out/ に最新を置き、3分以内の動画の台本の下書きを docs/demo-script.md に書く（数字は出力の実物から写す。でっち上げは失格）。
+4. 公開前の確かめ（決定4、12/14夜の前まで）：履歴全体（git log -p --all）に鍵の文字列が無いかを確かめ、結果を書く。push・公開はしない（Dai が行う）。
+5. 弱点の残り（作業メモの「分かった弱点」）から1つ。
 
 ## 朝に確かめてほしいこと（私が仮に決めた所）
 
 （12/10 の前の6項目は、上の「決定」で決まった。新しく迷った所だけをここに足す）
 
+- 出典表示の書き方を「Data: CoinGecko（https://www.coingecko.com …）」と「On-chain data: GeckoTerminal（CoinGecko API の onchain 経由）」にした。CoinGecko の公式の出典表示の決まり（文言・ロゴ・リンクの要否）は読んでいない【未確認】。規定どおりか、提出の前に一度見てください（12/10 11時台）。
 - 設定の置き場を環境変数（SCOUT_*、.env に書く）にした。設定ファイル（JSON など）の方がよければ言ってください（12/10 9時台）。
 
 ## 2026-12-09 夜 第1段：資金調達率の取得と、単位・間隔の確かめ
@@ -133,3 +134,12 @@
 - 写しのフォルダ（scratchpad）で確かめた：SCOUT_CEX_TAKER_BY_VENUE="bybit=0.11"・SCOUT_CEX_TAKER_PCT=0.07 で、冒頭に変えた2項目が出て、bybit の行は「SCOUT_CEX_TAKER_BY_VENUE で変えた値」、binance の行は「SCOUT_CEX_TAKER_PCT で変えた」と分かれて出た。out/ の版は替えていない。
 - テスト：tests/test_costs.py に4本（出どころの既定・上書き、前提の文、メモの設定の行）。合わせて38本が通る。
 - 前提は、費用を出す所（メモの銘柄ごとの節）に付けた。上の一覧の表には費用の列が無いので付けていない。エージェントへの指示文に費用と前提が届くかは、次の「出典表示」の項で指示文を見るときに合わせて確かめる。
+
+## 2026-12-10 11時台（毎時の回）：出典表示（規定）
+
+### 結果
+- scout/memo.py に出典の文（ATTRIBUTION）を足し、メモの冒頭・一覧の表の下・末尾に付けた。CoinGecko（/derivatives・/coins/markets・/coins/list）と GeckoTerminal（CoinGecko API の onchain 経由：流動性・プール・安全性）と、取引所の公開 API（過去7日の率）を分けて書く。銘柄ごとの節の Solana の住所・一番大きいプール・安全性の行に「GeckoTerminal」、過去7日の行に「取引所の公開 API」と付けた。
+- **エージェントの指示文に費用は届いていなかった**（10時台の回の残りの確かめ）。費用の計算を cost_summary にまとめてメモと共用し、指示文の各銘柄に cost_estimate（往復の費用・元が取れるまでの日数・前提）を入れた。指示文の先頭に attribution を置き、system に「費用を言うときは前提も言う」「出典を CoinGecko と GeckoTerminal で分ける」「最後に attribution の行をそのまま書く」を足した。
+- 写しのフォルダ（scratchpad）で 12/9 のデータから作り直して確かめた：候補5・様子見33・除外22 は前と同じ。ARC の費用の行（$10,000 の往復 2.27%・約22日、前提の行）も前と同じ。指示文は38銘柄で、各銘柄に cost_estimate が入った。API は呼んでいない。out/ の版は替えていない（作り直しは「デモの出力」の項で行う）。
+- テスト：tests/test_attribution.py の4本（出典の文、費用の要約、費用の行の形、指示文に費用と出典が届くか）。合わせて42本が通る（test_judge・test_costs・test_history・test_config・test_attribution）。
+- README の出典表示は、次の「README の英語版」の項で入れる。CoinGecko の公式の出典表示の決まりは読んでいない【未確認】。
