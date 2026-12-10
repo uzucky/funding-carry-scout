@@ -9,6 +9,23 @@
 
 提出物（規定）: 公開GitHubリポジトリ／3分以内のデモ動画／README（使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚）／CoinGeckoのデータを出す所すべてに出典表示。キーのコミットと結果のでっち上げは失格。締切は12/16 8:59 JST。
 
+## 公式の規定（2026-12-11 朝、秘書が Superteam Earn の Trading トラックのページを読んだ）
+
+出どころ：https://superteam.fun/earn/listing/long-tail-trading-and-financial-markets-with-coingecko-data （以下は要約。原文はそのページ）
+- 提出物：動くアプリかデモへのリンク（UI が無ければリポジトリ）／公開 GitHub リポジトリ／3分以内のデモ動画（YouTube・Loom・X、リンクで誰でも見られる）／README（手順・.env.example〔本物の鍵なし〕・"How Coingecko API is used"・"How Solana is used"・画面写真か GIF 2〜4枚）／CoinGecko のデータを出す所すべてに、attribution guide に沿った出典表示。
+- 審査：役に立つか（来週使うか）／CoinGecko のデータが働いているか／README から審査員が最後まで動かせるか／Solana の使い方／UX と3分の話の分かりやすさ。このトラックの見方は「数字が正しいか、リスクが扱われているか」。利益は見せなくてよい。
+- 失格・対象外：鍵の漏れ・結果のでっち上げ・1作を複数トラックに出す・Builder Kit の型の見た目替え・API を本気で使わない物。
+- 1 Dec 以降に作った物であること。Solana のオンチェーンのデータを使えば「Solana を使う」に当たる。
+- 締切：ページの残り時間の表示（12/11 朝に「5d:0h:1m」）と、12/16 8:59 JST（＝12/15 23:59 UTC）が合う。
+- 出典表示の書き方は attribution guide（https://brand.coingecko.com/resources/attribution-guide）の承認済みの文にした（12/11）。
+
+## 2026-12-11 朝（秘書、Claude Code の会話。オーナーから任された分）
+- out/・画面写真を 18:06 のデータから作り直した（負の資金調達率の件数の行が入った。数は変わらない）。
+- out/ の古い版（223232・140628）を外した。
+- 出典表示を attribution guide の承認済みの文（Data provided by CoinGecko／On-chain data provided by GeckoTerminal、リンク付き）にした。メモ・指示文・画面写真・README・台本。
+- README.ja.md に、正は英語版と書いた。
+- 毎時の予約は止めた（12/11 朝）。
+
 ## 朝に読む要点（2026-12-11 6時台の毎時の回〔最後の回〕の後）
 
 - **できたこと：** 資金調達率の取得（CoinGecko）→ Solana の DEX の流動性・安全性 → 判定（候補／様子見／除外）→ 出典つきのメモ → 費用の見込み → Claude に渡す指示文、まで一通り動く。ローカルだけ（GitHub へは送っていない）。テスト51本が通る（19時台）。
