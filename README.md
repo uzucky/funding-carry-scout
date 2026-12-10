@@ -113,7 +113,7 @@ Rendered from the demo output `out/memo-2026-12-10T180634.md` and `out/agent-pro
 - Funding is a snapshot plus a 7-day history; it can flip sign.
 - Slippage uses a constant-product approximation; concentrated-liquidity pools are only flagged.
 - Fees for exchanges other than Bybit and Hyperliquid use the 0.05% fallback unless you set them.
-- Borrowing spot for negative funding is not modeled; those tokens stay on watch.
+- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The memo counts them and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked).
 - Nothing here is financial advice.
 
 ## Repository layout

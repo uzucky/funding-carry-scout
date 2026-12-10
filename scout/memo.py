@@ -94,11 +94,13 @@ def main():
         return min(a, b) if a is not None and b is not None else -999
     rows.sort(key=lambda r: (ORDER[r[0][0]], -_cons(r[1]["funding"])))
     count = {k: sum(1 for (kk, _), _ in rows if kk == k) for k in ORDER}
+    n_neg = sum(1 for (kk, why), _ in rows if kk == "様子見" and any(judge_mod.NEG_MARK in w for w in why))
     L = [f"# Funding Carry Scout メモ（{d['fetched_at']}）", "",
          "> 売買の勧めではありません。調べる順番を決めるための仕分けです。資金調達率は取引所の払いの率で、変わります。", "",
          f"> {ATTRIBUTION}", "",
          f"- 対象：{len(rows)} 銘柄（Solana の DEX に現物があり、無期限先物もある物。無期限の建玉の大きい順）",
          f"- 結果：候補 {count['候補']}・様子見 {count['様子見']}・除外 {count['除外']}",
+         f"- 負の資金調達率：様子見のうち {n_neg} 銘柄（払いを受けるのは無期限を買う側。逆向きは現物を借りる必要があり、このツールでは扱わない）",
          f"- 鍵：{d['key']}",
          settings_line(),
          f"- 出典：資金調達率＝{d['sources']['funding']}（単位は %/回。取引所ごとの間隔で年率に直した。間隔が分からない市場は年率から外した。NOTES.md）、"

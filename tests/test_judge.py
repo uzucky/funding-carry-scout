@@ -25,6 +25,30 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(k, "様子見")
         self.assertIn("負", why[0])
 
+    def test_negative_note_mirror_apr(self):
+        # 強く負のとき：逆向きの年率の目安を添え、借りる費用は見ていないと書く
+        k, why = judge(item(rate=-0.05))
+        self.assertEqual(k, "様子見")
+        self.assertIn("無期限を買う側", why[0])
+        self.assertIn("逆向きなら年率", why[0])
+
+    def test_negative_note_small_no_mirror(self):
+        k, why = judge(item(rate=-0.005))
+        self.assertIn("無期限を買う側", why[0])
+        self.assertNotIn("逆向きなら年率", why[0])
+
+    def test_negative_history_best_venue(self):
+        it = item()
+        it["history"] = {"days": 7, "binance": {"apr_pct": -20.0, "positive_share": 0.1, "n": 42}}
+        k, why = judge(it)
+        self.assertEqual(k, "様子見")
+        self.assertIn("負なので", why[0])
+        self.assertIn("逆向きなら年率 20.0%", why[0])
+
+    def test_positive_low_has_no_negative_note(self):
+        k, why = judge(item(rate=0.005))
+        self.assertNotIn("負なので", why[0])
+
     def test_mint_authority_excluded(self):
         self.assertEqual(judge(item(mint_authority="yes"))[0], "除外")
 

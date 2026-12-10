@@ -24,6 +24,20 @@ def annualized_pct(rate_pct_per_period, interval_h=INTERVAL_H_DEFAULT):
     return rate_pct_per_period * (24 / interval_h) * 365
 
 
+NEG_MARK = "負なので"  # メモが「負の資金調達率」の銘柄を数えるときの目印
+
+
+def negative_note(apr):
+    """年率が負のときに理由へ足す文。負なら払いを受けるのは無期限を買う側で、DEX の現物だけでは組めない。
+    逆向き（現物を借りて売り、無期限を買う）は借りる費用・借りられる量を見ていないので扱わない（12/10 弱点3）。"""
+    if apr is None or apr >= 0:
+        return ""
+    s = f"。{NEG_MARK}、払いを受けるのは無期限を買う側。逆向き（現物を借りて売る）は DEX の現物では組めず、扱わない"
+    if -apr >= MIN_APR_PCT:
+        s += f"（逆向きなら年率 {-apr:.1f}% 相当だが、借りる費用と借りられる量は見ていない）"
+    return s
+
+
 def judge(item):
     """item は step2 の1件。戻り値は (区分, 理由の一覧)。"""
     f = item.get("funding") or {}
@@ -59,7 +73,7 @@ def judge(item):
         venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
         apr = best["apr_pct"]
         if apr < MIN_APR_PCT:
-            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT:g}% 未満")
+            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + negative_note(apr))
         elif (best.get("positive_share") or 0) < MIN_POSITIVE_SHARE:
             soft.append(f"{venue} の過去{hist.get('days')}日で、正だった回が {best['positive_share']:.0%}（{MIN_POSITIVE_SHARE:.0%} 未満）")
     elif "apr_oi_weighted_known_pct" in f:
@@ -70,13 +84,13 @@ def judge(item):
         else:
             apr = min(a1, a2)
             if apr < MIN_APR_PCT:
-                soft.append(f"年率（控えめな方）{apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + ("。負なので DEX の現物では組めない" if apr < 0 else ""))
+                soft.append(f"年率（控えめな方）{apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + negative_note(apr))
     else:  # 間隔の情報が無い古いデータ：8時間と仮定
         rate = min(f["median_pct"], f["oi_weighted_pct"]) if f.get("oi_weighted_pct") is not None else f["median_pct"]
         apr = annualized_pct(rate)
         if rate < MIN_CARRY_PCT_PER_8H:
             soft.append(f"資金調達率（中央値と建玉加重の小さい方）{rate:+.4f}%/8h（年 {apr:+.1f}%）が {MIN_CARRY_PCT_PER_8H}% 未満" +
-                        ("。負なので DEX の現物では組めない" if rate < 0 else ""))
+                        negative_note(apr))
     if (o.get("liquidity_top3_usd") or 0) < MIN_LIQ_TOP3_USD:
         soft.append(f"DEX の流動性（上位3）が ${MIN_LIQ_TOP3_USD:,.0f} 未満")
     if f.get("n_exchanges", 0) < MIN_EXCHANGES:
