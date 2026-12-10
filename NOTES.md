@@ -9,29 +9,29 @@
 
 提出物（規定）: 公開GitHubリポジトリ／3分以内のデモ動画／README（使い方、.env.example、"How Coingecko API is used"、"How Solana is used"、画面写真2〜4枚）／CoinGeckoのデータを出す所すべてに出典表示。キーのコミットと結果のでっち上げは失格。締切は12/16 8:59 JST。
 
-## 朝に読む要点（2026-12-10 12時台の毎時の回の後）
+## 朝に読む要点（2026-12-10 13時台の毎時の回の後）
 
 - **できたこと：** 資金調達率の取得（CoinGecko）→ Solana の DEX の流動性・安全性 → 判定（候補／様子見／除外）→ 出典つきのメモ → 費用の見込み → Claude に渡す指示文、まで一通り動く。ローカルだけ（GitHub へは送っていない）。テスト42本が通る。
 - **決定1・2は入った：** しきい値と手数料は環境変数（SCOUT_*）で変えられる。メモの冒頭に使った設定と変えた項目、各銘柄の費用の横に前提（DEX の手数料、先物の手数料とその出どころ〔公開ページで確かめた値／設定で変えた値／分からないときの0.05%〕、往復）が出る（10時台）。
 - **出典表示（規定）は、メモとエージェントの指示文に入った（11時台）：** CoinGecko（資金調達率・建玉・銘柄の一覧）と GeckoTerminal（DEX の流動性・プール・安全性）を分けて書く。
 - **README の英語版ができた（12時台）：** 提出用の README.md は英語。日本語版は README.ja.md。画面写真はまだ（置き場と撮る候補だけ docs/screenshots/）。
+- **鍵なしで README どおりに全部通る（13時台）：** 鍵を外した環境で step1 → step2 → memo → agent → テストが通った。step2 は鍵なしで約30分（README に書いた）。
 - **結果：** out/memo-2026-12-09T223232.md（12/9 夜の版。前提の行が入る前）。60銘柄で候補5（ZEREBRO・BAN・ARC・STONK・JELLYJELLY）。**売買の勧めではない。**
 - **一番の学び：** CoinGecko の資金調達率は「その取引所の1回分の %」。Binance の小さめの銘柄は4時間ごとなので、8時間と見なすと年率が半分に出る。
 - **鍵：** ~/.zshenv の鍵は Pro の鍵。値は表示・記録・コミットしていない（ファイル全体を鍵の文字列で探して0件）。
 
 ## 次にやること（毎時の予約が上から1つずつ進める。済んだら消して、下の作業メモに結果を書く。上の「決定」に合わせる）
 
-1. キーなしで README どおりに動くかを確かめる（決定3）：COINGECKO_API_KEY・ANTHROPIC_API_KEY を外した環境（env -i など）で README（英語版）の手順を通し、詰まる所を直す。.env.example に COINGECKO_PLAN・ANTHROPIC_API_KEY・SCOUT_MODEL の行があるかも確かめる（README の表に載せたが、.env.example は私の読み取りの決まりで開けず、照らしていない）。
-2. デモの出力（out/ の今の版は前提の行・設定の行が入る前の物。作り直すと入る）：step2_universe.py → memo.py → agent.py（API は呼ばない）を1回通し、out/ に最新を置き、3分以内の動画の台本の下書きを docs/demo-script.md に書く（数字は出力の実物から写す。でっち上げは失格）。画面写真2〜4枚を docs/screenshots/README.md の候補どおりに撮り、README の印（<!-- screenshots -->）の所に貼る。
-3. 公開前の確かめ（決定4、12/14夜の前まで）：履歴全体（git log -p --all）に鍵の文字列が無いかを確かめ、結果を書く。push・公開はしない（Dai が行う）。
-4. 弱点の残り（作業メモの「分かった弱点」）から1つ。
+1. デモの出力（out/ の今の版は前提の行・設定の行が入る前の物。作り直すと入る）：step2_universe.py → memo.py → agent.py（API は呼ばない）を1回通し、out/ に最新を置き、3分以内の動画の台本の下書きを docs/demo-script.md に書く（数字は出力の実物から写す。でっち上げは失格）。画面写真2〜4枚を docs/screenshots/README.md の候補どおりに撮り、README の印（<!-- screenshots -->）の所に貼る。
+2. 公開前の確かめ（決定4、12/14夜の前まで）：履歴全体（git log -p --all）に鍵の文字列が無いかを確かめ、結果を書く。push・公開はしない（Dai が行う）。
+3. 弱点の残り（作業メモの「分かった弱点」）から1つ。
 
 ## 朝に確かめてほしいこと（私が仮に決めた所）
 
 （12/10 の前の6項目は、上の「決定」で決まった。新しく迷った所だけをここに足す）
 
 - 出典表示の書き方を「Data: CoinGecko（https://www.coingecko.com …）」と「On-chain data: GeckoTerminal（CoinGecko API の onchain 経由）」にした。CoinGecko の公式の出典表示の決まり（文言・ロゴ・リンクの要否）は読んでいない【未確認】。規定どおりか、提出の前に一度見てください（12/10 11時台）。
-- .env.example は、この Mac の Claude の設定（.env を含む名前のファイルを読まない決まり）で私には開けない。README の設定の表と合っているかを、提出の前に一度目で見てください（12/10 12時台）。
+- .env.example は、この Mac の Claude の設定（.env を含む名前のファイルを読まない決まり）で私には開けない。README の設定の表と合っているか（特に COINGECKO_PLAN・ANTHROPIC_API_KEY・SCOUT_MODEL の行があるか）を、提出の前に一度目で見てください（12/10 12時台。13時台も grep が止められ、照らせなかった）。
 - README は、英語版を README.md（提出の顔）にし、元の日本語版を README.ja.md に移した。日本語版を残さない・逆にする方がよければ言ってください（12/10 12時台）。
 - README の出典表示は、メモの日本語の文をそのまま載せ、その下に英訳を添えた。提出の審査は英語の見込みなので、メモの出典の文そのものを英語にする方がよいかもしれません【推測】（12/10 12時台）。
 - 設定の置き場を環境変数（SCOUT_*、.env に書く）にした。設定ファイル（JSON など）の方がよければ言ってください（12/10 9時台）。
@@ -159,3 +159,17 @@
 - テストの走らせ方を README で `python3 -m unittest discover -s tests` にした（42本が通るのを確かめた）。
 - .env.example の中身は、私の読み取りの決まりで開けず、README の設定の表と照らしていない【未確認】。表は scout/config.py・sources.py・agent.py の実物から作った。「キーなしで動くか」の項で確かめる。
 - 鍵の文字列の検索：0件。
+
+## 2026-12-10 13時台（毎時の回）：鍵なしで README どおりに動くか（決定3）
+
+### 結果
+- リポジトリを写しのフォルダ（scratchpad）に clone し、`env -i`（HOME と PATH だけ。COINGECKO_API_KEY・ANTHROPIC_API_KEY なし）で README の Quick start を順に走らせた。step1_funding → step1b_intervals → step2_universe → memo → agent → `unittest discover -s tests` が、どれもエラーなく通った（テスト42本）。
+  - step2：鍵の状態は「なし（鍵なしの公開 API で動かす）」。候補201・/derivatives 2621行・無期限がある銘柄101・onchain を取った60銘柄で取得の失敗0・過去7日の履歴28銘柄。
+  - memo：候補5・様子見34・除外21（この写しの中の版。out/ の版は替えていない。売買の勧めではない）。
+  - agent：指示文を作り「API は呼んでいない」と出た（--run なし）。agent.py は --run があっても ANTHROPIC_API_KEY が無ければ呼ばない作り（コードで確かめた。--run 付きは走らせていない）。
+- **詰まった所：** step2 は鍵なしで約29分かかった（取得の開始 13:06:36、終わりを見たのが 13:35 ごろ）。その間、出力をファイルへ回すと何も出ず、止まって見えた（Python が出力をためるため）。
+  - 直し：step2 の出力を1行ずつ出すようにした（sys.stdout.reconfigure(line_buffering=True)）。
+  - README（英・日）に鍵なしの所要時間（約30分）と「鍵なしで全部通る」を書いた。
+- README の `cp .env.example .env; . ./.env` の行は試していない（.env を含む名前のファイルは、この Mac の Claude の設定で読めない）。鍵なしの道は .env 無しでも動くことを確かめた。
+- .env.example の中身（COINGECKO_PLAN・ANTHROPIC_API_KEY・SCOUT_MODEL の行の有無）は、grep も設定で止められ、照らせなかった（朝に確かめてほしいことに残した）。
+- コミット：a982b07
