@@ -14,9 +14,13 @@ from scout.config import CONFIG  # noqa: E402
 ORDER = {"候補": 0, "様子見": 1, "除外": 2}
 
 
-ATTRIBUTION = ("Data: CoinGecko（https://www.coingecko.com 。資金調達率・建玉＝CoinGecko API /derivatives、"
-               "銘柄の一覧＝/coins/markets・/coins/list）／On-chain data: GeckoTerminal（CoinGecko API の onchain "
-               "エンドポイント経由。DEX の流動性・プール・安全性の値）／過去7日に払われた率：Binance・Bybit の公開 API")
+CG = "Data provided by [CoinGecko](https://www.coingecko.com)"
+GT = "On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)"
+# 出典表示の文言は CoinGecko の公式の attribution guide の承認済みの書き方に合わせた
+# （https://brand.coingecko.com/resources/attribution-guide 、2026-12-11 に読んだ）。
+ATTRIBUTION = (f"{CG}（資金調達率・建玉＝CoinGecko API /derivatives、銘柄の一覧＝/coins/markets・/coins/list）／"
+               f"{GT}（CoinGecko API の onchain エンドポイント経由。DEX の流動性・プール・安全性の値）／"
+               "過去7日に払われた率：Binance・Bybit の公開 API")
 
 
 def cost_summary(it):
@@ -108,8 +112,7 @@ def main():
          f"- 外れ値：|funding_rate| ≥ {d['outlier_abs_pct']}% の行は除いた", "",
          "| 区分 | 銘柄 | 年率 建玉加重 | 年率 中央値 | 間隔が分かった建玉の割合 | 取引所 | 建玉 | DEX 流動性（上位3） | GT 点数 | 理由 |",
          "|---|---|---|---|---|---|---|---|---|---|"]
-    table_note = ("出典：年率・取引所・建玉＝CoinGecko（/derivatives）／DEX 流動性・GT 点数＝GeckoTerminal"
-                  "（CoinGecko API の onchain 経由）")
+    table_note = (f"{CG}（年率・取引所・建玉＝/derivatives）／{GT}（DEX 流動性・GT 点数。CoinGecko API の onchain 経由）")
     for (k, why), it in rows:
         f, o = it["funding"], it["onchain"]
         fa = lambda v: "" if v is None else f"{v:+.1f}%"  # noqa: E731

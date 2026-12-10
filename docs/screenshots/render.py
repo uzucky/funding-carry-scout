@@ -40,6 +40,8 @@ def inline(text: str) -> str:
     t = html.escape(text)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    # Markdown links (the attribution lines): show the link text underlined, as a reader of the .md would see it
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
     return t
 
 
@@ -120,7 +122,7 @@ def shots() -> list[tuple[str, str]]:
         t_end += 1
     n_rows = t_end - t0 - 2
     keep = 12
-    note = find_line(memo, r"^_出典", t_end)
+    note = find_line(memo, r"^_Data provided by", t_end)
 
     z0 = find_line(memo, r"^### ZEREBRO")
     z1 = find_line(memo, r"^### ", z0 + 1)

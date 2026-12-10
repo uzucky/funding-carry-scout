@@ -15,7 +15,7 @@ Not advice to trade. The video says so at the start and at the end.
 | 1:40–2:20 | Same memo, ZEREBRO section (screenshot 3) | "Example candidate: ZEREBRO. Over the last 7 days Binance paid +34.3% annualized, positive in all 42 payments; Bybit paid only +11.0%. The trade sits on one exchange, so the tool uses the best one. With $10,000, the round trip costs about 2.54% and breaks even in about 27 days, if that rate continues. The assumptions are printed next to it: a 0.25% DEX fee, a 0.05% fallback futures fee, and a constant-product slippage model for a Raydium pool whose type we did not confirm." |
 | 2:20–2:35 | Same memo, table rows PNUT and FARTCOIN | "Most tokens are not candidates. PNUT's conservative annual funding is only +4.2%. FARTCOIN's is negative, -13.5%, and negative funding cannot be collected with spot bought on a DEX." |
 | 2:35–2:50 | `out/agent-prompt-2026-12-10T180634.md` (screenshot 4) | "Claude is optional: it runs only with --run and an API key, using only these numbers, citing a source for each claim, and never giving trade advice." |
-| 2:50–3:00 | Attribution line | "Data: CoinGecko, and on-chain data from GeckoTerminal. Research only, not financial advice." |
+| 2:50–3:00 | Attribution line | "Data provided by CoinGecko. On-chain data provided by GeckoTerminal. Research only, not financial advice." |
 
 ## On-screen labels (the memo is in Japanese)
 
@@ -37,5 +37,5 @@ Not advice to trade. The video says so at the start and at the end.
   - ZEREBRO: Binance +34.3% (42 payments, 100% positive), Bybit +11.0%, $10,000 round trip 2.54%, about 27 days, DEX 0.250%, futures 0.050% (fallback), raydium (memo lines 276–277)
   - PNUT +4.2% (memo line 37), FARTCOIN -13.5% (memo line 44)
 - Keep the attribution line visible on any frame that shows CoinGecko / GeckoTerminal numbers.
-- Narration length: 353 words in the table above (counted with a script, split on spaces), at most 132 words per minute in any row; about 2:45 of speech at 130 words per minute. Time it once out loud; if it runs long, cut the 2:20–2:35 row first.
+- Narration length: 355 words in the table above (counted with a script, split on spaces), at most 132 words per minute in any row; about 2:45 of speech at 130 words per minute. Time it once out loud; if it runs long, cut the 2:20–2:35 row first.
 - `out/` and the screenshots are from the 18:06 snapshot. On 2026-12-11 the memo, prompt and screenshots were regenerated from that same snapshot, so the memo now has the "negative funding: 13 of the watch tokens" line; all other numbers are unchanged.

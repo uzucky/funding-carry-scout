@@ -20,8 +20,9 @@ ITEM = {"symbol": "TST", "name": "Test", "coin_id": "test", "solana_address": "S
 
 class AttributionTest(unittest.TestCase):
     def test_attribution_names_both_sources(self):
-        self.assertIn("Data: CoinGecko", memo.ATTRIBUTION)
-        self.assertIn("GeckoTerminal", memo.ATTRIBUTION)
+        # CoinGecko の attribution guide の承認済みの書き方（リンク付き）
+        self.assertIn("Data provided by [CoinGecko](https://www.coingecko.com)", memo.ATTRIBUTION)
+        self.assertIn("On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)", memo.ATTRIBUTION)
 
     def test_cost_summary_has_assumptions(self):
         cs = memo.cost_summary(ITEM)
