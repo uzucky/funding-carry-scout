@@ -14,21 +14,27 @@ from scout.config import CONFIG  # noqa: E402
 ORDER = {"候補": 0, "様子見": 1, "除外": 2}
 
 
-def _cost_line(it, why):
-    """候補・様子見の銘柄に、往復の費用と、元が取れるまでの日数の見込みを書く（scout/costs.py）。
-    12/10：一番良い取引所の手数料（公開ページで確かめた物）と、一番大きいプールの形を入れた。"""
+ATTRIBUTION = ("Data: CoinGecko（https://www.coingecko.com 。資金調達率・建玉＝CoinGecko API /derivatives、"
+               "銘柄の一覧＝/coins/markets・/coins/list）／On-chain data: GeckoTerminal（CoinGecko API の onchain "
+               "エンドポイント経由。DEX の流動性・プール・安全性の値）／過去7日に払われた率：Binance・Bybit の公開 API")
+
+
+def cost_summary(it):
+    """往復の費用と元が取れるまでの日数の見込み、その前提を辞書で返す（メモとエージェントの指示文で共用）。
+    履歴の年率か流動性が無ければ None。"""
     hv = {k: v for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None}
     o = it.get("onchain") or {}
     liq = o.get("liquidity_top_pool_usd")
     if not hv or not liq:
-        return "- 費用の見込み：年率の履歴か流動性が無く、出していない"
+        return None
     venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
     apr = best["apr_pct"]
-    parts = []
+    sizes = []
     for n in (1_000, 10_000):
         c = costs.round_trip_cost_frac(n, liq, venue)
         d = costs.breakeven_days(n, liq, apr, venue)
-        parts.append(f"${n:,}：往復 {c*100:.2f}%・元が取れるまで約 {d:.0f} 日" if d else f"${n:,}：往復 {c*100:.2f}%")
+        sizes.append({"notional_usd": n, "round_trip_pct": round(c * 100, 2),
+                      "breakeven_days": None if d is None else round(d)})
     notes = [costs.assumptions_text(venue)]
     iv = best.get("interval_h_observed")
     if iv:
@@ -41,8 +47,19 @@ def _cost_line(it, why):
         notes.append(f"一番大きいプール（{dex}）の形は確かめておらず、滑りは x*y=k と見なした")
     else:
         notes.append("プールの形は分からず（古いデータ）、滑りは x*y=k と見なした")
-    return (f"- 費用の見込み（{venue} の過去7日の年率 {apr:+.1f}% が続くと仮定）：" + "／".join(parts) +
-            "。" + "。".join(notes))
+    return {"venue": venue, "apr_7d_pct": round(apr, 1), "sizes": sizes, "assumptions": notes,
+            "source": "fees: exchange fee pages / settings; slippage: GeckoTerminal pool reserve (via CoinGecko API onchain)"}
+
+
+def _cost_line(it, why=None):
+    """候補・様子見の銘柄に、往復の費用と、元が取れるまでの日数の見込みを書く（scout/costs.py）。"""
+    cs = cost_summary(it)
+    if cs is None:
+        return "- 費用の見込み：年率の履歴か流動性が無く、出していない"
+    parts = [f"${z['notional_usd']:,}：往復 {z['round_trip_pct']:.2f}%・元が取れるまで約 {z['breakeven_days']} 日"
+             if z["breakeven_days"] else f"${z['notional_usd']:,}：往復 {z['round_trip_pct']:.2f}%" for z in cs["sizes"]]
+    return (f"- 費用の見込み（{cs['venue']} の過去7日の年率 {cs['apr_7d_pct']:+.1f}% が続くと仮定）：" + "／".join(parts) +
+            "。" + "。".join(cs["assumptions"]))
 
 
 def settings_line(cfg=None):
@@ -66,6 +83,7 @@ def main():
     count = {k: sum(1 for (kk, _), _ in rows if kk == k) for k in ORDER}
     L = [f"# Funding Carry Scout メモ（{d['fetched_at']}）", "",
          "> 売買の勧めではありません。調べる順番を決めるための仕分けです。資金調達率は取引所の払いの率で、変わります。", "",
+         f"> {ATTRIBUTION}", "",
          f"- 対象：{len(rows)} 銘柄（Solana の DEX に現物があり、無期限先物もある物。無期限の建玉の大きい順）",
          f"- 結果：候補 {count['候補']}・様子見 {count['様子見']}・除外 {count['除外']}",
          f"- 鍵：{d['key']}",
@@ -75,24 +93,27 @@ def main():
          f"- 外れ値：|funding_rate| ≥ {d['outlier_abs_pct']}% の行は除いた", "",
          "| 区分 | 銘柄 | 年率 建玉加重 | 年率 中央値 | 間隔が分かった建玉の割合 | 取引所 | 建玉 | DEX 流動性（上位3） | GT 点数 | 理由 |",
          "|---|---|---|---|---|---|---|---|---|---|"]
+    table_note = ("出典：年率・取引所・建玉＝CoinGecko（/derivatives）／DEX 流動性・GT 点数＝GeckoTerminal"
+                  "（CoinGecko API の onchain 経由）")
     for (k, why), it in rows:
         f, o = it["funding"], it["onchain"]
         fa = lambda v: "" if v is None else f"{v:+.1f}%"  # noqa: E731
         L.append(f"| {k} | {it['symbol']} | {fa(f.get('apr_oi_weighted_known_pct'))} | {fa(f.get('apr_median_known_pct'))} | {f.get('apr_coverage_oi_share', 0):.0%} | "
                  f"{f['n_exchanges']} | ${f['total_oi_usd']/1e6:,.0f}M | ${(o.get('liquidity_top3_usd') or 0)/1e6:,.2f}M | "
                  f"{'' if o.get('gt_score') is None else round(o['gt_score'])} | {'／'.join(why)} |")
-    L += ["", "## 銘柄ごとの出典", ""]
+    L += ["", f"_{table_note}_", "", "## 銘柄ごとの出典", ""]
     for (k, why), it in rows:
         if k == "除外":
             continue
         f, o = it["funding"], it["onchain"]
         L += [f"### {it['symbol']}（{it['name']}）— {k}",
               f"- 資金調達率：CoinGecko /derivatives?coin_ids={it['coin_id']}。建玉が最大の {f['top_oi_market']} {f['top_oi_symbol']} は {f['top_oi_rate_pct']:+.4f}%",
-              f"- Solana の住所：{it['solana_address']}（{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info）",
-              f"- 一番大きいプール：{o.get('top_pool')}／プール数 {o.get('n_pools')}／DEX の24時間出来高 ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
-              "- 過去7日の年率（実際に払われた率）：" + ("・".join(f"{k} {v['apr_pct']:+.1f}%（{v['n']}回、正 {v['positive_share']:.0%}）" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "見ていない"),
+              f"- Solana の住所：{it['solana_address']}（GeckoTerminal：{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info）",
+              f"- 一番大きいプール（GeckoTerminal）：{o.get('top_pool')}／プール数 {o.get('n_pools')}／DEX の24時間出来高 ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
+              "- 過去7日の年率（実際に払われた率。取引所の公開 API）：" + ("・".join(f"{k} {v['apr_pct']:+.1f}%（{v['n']}回、正 {v['positive_share']:.0%}）" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "見ていない"),
               _cost_line(it, why),
-              f"- 安全性：mint {o.get('mint_authority')}・freeze {o.get('freeze_authority')}・honeypot {o.get('is_honeypot')}・上位10の保有 {o.get('top10_pct')}%", ""]
+              f"- 安全性（GeckoTerminal）：mint {o.get('mint_authority')}・freeze {o.get('freeze_authority')}・honeypot {o.get('is_honeypot')}・上位10の保有 {o.get('top10_pct')}%", ""]
+    L += ["---", "", ATTRIBUTION, ""]
     os.makedirs("out", exist_ok=True)
     out = "out/memo-" + os.path.basename(path).replace("step2-", "").replace(".json", ".md")
     open(out, "w").write("\n".join(L))

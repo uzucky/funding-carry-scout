@@ -10,6 +10,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scout.judge import judge  # noqa: E402
+from scout.memo import ATTRIBUTION, cost_summary  # noqa: E402
 
 MODEL = os.environ.get("SCOUT_MODEL", "claude-sonnet-5-5")
 
@@ -17,7 +18,10 @@ SYSTEM = """You are Funding Carry Scout, a research assistant. You explain, for 
 candidate / watch / exclude for a funding-rate carry (buy spot on a Solana DEX, short the perpetual on one exchange).
 Rules: use ONLY numbers present in the JSON you are given; after each claim, cite the source field in brackets
 (e.g. [CoinGecko /derivatives], [CoinGecko onchain token info], [Binance fundingRate history]); never recommend
-buying or selling; say what would change the classification; if data is missing, say it is missing."""
+buying or selling; say what would change the classification; if data is missing, say it is missing.
+Costs: each token has "cost_estimate" (round-trip cost and breakeven days, with "assumptions"); when you mention cost,
+also state its assumptions. Attribution: cite CoinGecko for funding / open interest / token list, and GeckoTerminal
+(via CoinGecko API onchain) for DEX liquidity, pools and safety; end the whole answer with the "attribution" line verbatim."""
 
 
 def build_payload(path):
@@ -32,7 +36,8 @@ def build_payload(path):
         f = {x: it["funding"].get(x) for x in ("n_exchanges", "total_oi_usd", "apr_oi_weighted_known_pct",
                                                 "apr_median_known_pct", "apr_coverage_oi_share")}
         rows.append({"symbol": it["symbol"], "class": k, "reasons": why, "funding": f,
-                     "history_7d": it.get("history"), "onchain": it["onchain"], "other_chains": it.get("other_chains")})
+                     "history_7d": it.get("history"), "onchain": it["onchain"], "other_chains": it.get("other_chains"),
+                     "cost_estimate": cost_summary(it)})
     return d["fetched_at"], rows
 
 
@@ -40,7 +45,7 @@ def main():
     path = sorted(glob.glob("data/step2-*.json"))[-1]
     at, rows = build_payload(path)
     user = f"Data fetched at {at}. Write a short note per token (Japanese, 3-5 sentences each), candidates first.\n\n" + \
-        json.dumps(rows, ensure_ascii=False, indent=1)
+        json.dumps({"attribution": ATTRIBUTION, "tokens": rows}, ensure_ascii=False, indent=1)
     os.makedirs("out", exist_ok=True)
     stem = os.path.basename(path).replace("step2-", "").replace(".json", "")
     open(f"out/agent-prompt-{stem}.md", "w").write(f"# system\n\n{SYSTEM}\n\n# user\n\n{user}\n")
