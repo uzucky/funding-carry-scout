@@ -9,13 +9,16 @@
   集中流動性（CLMM・DLMM）のプールでは、同じ流動性でも今の値の近くに厚く置かれていれば滑りはもっと小さく、
   値が置かれた幅の外へ出れば大きい。向きも大きさも x*y=k からは分からないので、そう印を付けて出す。"""
 
-DEX_FEE = 0.0025
-CEX_TAKER = 0.0005  # 取引所が分からないときの仮の値
-CEX_TAKER_BY_VENUE = {
-    "bybit": 0.00055,        # docs/src/fee-bybit.md
-    "hyperliquid": 0.00045,  # docs/src/fee-hyperliquid.md
-    # "binance": 未確認。仮の CEX_TAKER を使う
-}
+from scout.config import CONFIG, DEFAULTS
+
+# 値は scout/config.py の環境変数で変えられる（決定2）。既定：DEX 0.25%、取引所が分からないときの先物 0.05%、
+# 取引所ごとの先物は Bybit 0.055%（docs/src/fee-bybit.md）・Hyperliquid 0.045%（docs/src/fee-hyperliquid.md）。
+# Binance は未確認なので取引所ごとの表に入れず、分からないときの値を使う
+DEX_FEE = CONFIG["dex_fee_pct"] / 100
+CEX_TAKER = CONFIG["cex_taker_pct"] / 100
+CEX_TAKER_BY_VENUE = {k: v / 100 for k, v in CONFIG["cex_taker_by_venue_pct"].items()}
+# 公開ページで確かめた値（既定のまま変えていない取引所だけ「確かめた」と出す）
+_VERIFIED = {k: v / 100 for k, v in DEFAULTS["cex_taker_by_venue_pct"].items()}
 
 # GeckoTerminal の DEX の id（/networks/solana/dexes で 2026-12-10 に確かめた id）→ プールの形
 CONCENTRATED = {"raydium-clmm", "pancakeswap-v3-solana", "saros-dlmm", "meteora-dlmm-pro"}  # 名前に CLMM・V3・DLMM が入る
@@ -30,9 +33,10 @@ def pool_kind(dex_id):
 
 
 def cex_taker(venue=None):
-    """(率, 公開ページで確かめたか)"""
+    """(率, 公開ページで確かめたか)。設定で変えた値は「確かめた」に入れない。"""
     if venue in CEX_TAKER_BY_VENUE:
-        return CEX_TAKER_BY_VENUE[venue], True
+        v = CEX_TAKER_BY_VENUE[venue]
+        return v, _VERIFIED.get(venue) == v
     return CEX_TAKER, False
 
 

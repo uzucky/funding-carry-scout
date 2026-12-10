@@ -7,11 +7,13 @@
 
 INTERVAL_H_DEFAULT = 8  # 12/9 に主な5取引所で8時間と確かめた。取引所ごとの間隔はまだ使っていない
 MIN_CARRY_PCT_PER_8H = 0.01   # 0.01%/8h ≒ 年 10.95%
-MIN_APR_PCT = 15.0            # 年率の下限。0.01%/8h（年 10.95%）は多くの取引所の「金利の部分」の既定値で、
+from scout.config import CONFIG  # noqa: E402
+
+MIN_APR_PCT = CONFIG["min_apr_pct"]  # 年率の下限（既定15%、SCOUT_MIN_APR_PCT で変えられる）。0.01%/8h（年 10.95%）は多くの取引所の「金利の部分」の既定値で、
                               # 12/9 は多くの銘柄がちょうどこの値だった。既定値を超える分を見るため、上に余白を取った（仮の値）
 MIN_POSITIVE_SHARE = 0.7      # 過去7日で、正だった回の割合の下限
 MIN_COVERAGE = 0.3            # 間隔の分かる市場が建玉に占める割合の下限
-MIN_LIQ_TOP3_USD = 1_000_000  # DEX の上位3プールの流動性の合計
+MIN_LIQ_TOP3_USD = CONFIG["min_liq_usd"]  # DEX の上位3プールの流動性の合計（既定 $1M、SCOUT_MIN_LIQ_USD）
 HARD_MIN_LIQ_USD = 100_000
 MIN_EXCHANGES = 3
 MIN_GT_SCORE = 50
@@ -57,7 +59,7 @@ def judge(item):
         venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
         apr = best["apr_pct"]
         if apr < MIN_APR_PCT:
-            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT}% 未満")
+            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT:g}% 未満")
         elif (best.get("positive_share") or 0) < MIN_POSITIVE_SHARE:
             soft.append(f"{venue} の過去{hist.get('days')}日で、正だった回が {best['positive_share']:.0%}（{MIN_POSITIVE_SHARE:.0%} 未満）")
     elif "apr_oi_weighted_known_pct" in f:
@@ -68,7 +70,7 @@ def judge(item):
         else:
             apr = min(a1, a2)
             if apr < MIN_APR_PCT:
-                soft.append(f"年率（控えめな方）{apr:+.1f}% が {MIN_APR_PCT}% 未満" + ("。負なので DEX の現物では組めない" if apr < 0 else ""))
+                soft.append(f"年率（控えめな方）{apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + ("。負なので DEX の現物では組めない" if apr < 0 else ""))
     else:  # 間隔の情報が無い古いデータ：8時間と仮定
         rate = min(f["median_pct"], f["oi_weighted_pct"]) if f.get("oi_weighted_pct") is not None else f["median_pct"]
         apr = annualized_pct(rate)
@@ -76,7 +78,7 @@ def judge(item):
             soft.append(f"資金調達率（中央値と建玉加重の小さい方）{rate:+.4f}%/8h（年 {apr:+.1f}%）が {MIN_CARRY_PCT_PER_8H}% 未満" +
                         ("。負なので DEX の現物では組めない" if rate < 0 else ""))
     if (o.get("liquidity_top3_usd") or 0) < MIN_LIQ_TOP3_USD:
-        soft.append(f"DEX の流動性（上位3）が ${MIN_LIQ_TOP3_USD:,} 未満")
+        soft.append(f"DEX の流動性（上位3）が ${MIN_LIQ_TOP3_USD:,.0f} 未満")
     if f.get("n_exchanges", 0) < MIN_EXCHANGES:
         soft.append(f"無期限のある取引所が {MIN_EXCHANGES} か所未満")
     if o.get("top10_pct") and o["top10_pct"] > MAX_TOP10_PCT:
