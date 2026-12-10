@@ -90,9 +90,23 @@ In English: *Data: CoinGecko (https://www.coingecko.com) — funding rates and o
 
 ### Screenshots
 
-Screenshots go in [`docs/screenshots/`](docs/screenshots/) (2–4 images; see the list of planned shots there). Each one shows CoinGecko data, so the attribution above applies to all of them.
+Rendered from the demo output `out/memo-2026-12-10T140628.md` and `out/agent-prompt-2026-12-10T140628.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
 
-<!-- screenshots: add images here, e.g. ![memo summary](docs/screenshots/01-memo-summary.png) -->
+**1. Summary** — attribution, settings and counts (candidate / watch / exclude).
+
+![Memo summary: attribution, settings, counts](docs/screenshots/01-memo-summary.png)
+
+**2. Classification table** — first 12 of 60 rows, with the source note under the table.
+
+![Classification table](docs/screenshots/02-memo-table.png)
+
+**3. One candidate** — funding source, Solana address (GeckoTerminal), 7-day paid funding, cost estimate with its assumptions, safety.
+
+![Token section for ZEREBRO](docs/screenshots/03-token-section.png)
+
+**4. Agent prompt** — the rules given to Claude (only given numbers, cite sources, no trade advice). The Claude API is not called by default.
+
+![Agent prompt](docs/screenshots/04-agent-prompt.png)
 
 ## Limits
 
