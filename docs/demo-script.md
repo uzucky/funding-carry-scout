@@ -38,4 +38,4 @@ Not advice to trade. The video says so at the start and at the end.
   - PNUT +4.2% (memo line 37), FARTCOIN -13.5% (memo line 44)
 - Keep the attribution line visible on any frame that shows CoinGecko / GeckoTerminal numbers.
 - Narration length: 353 words in the table above (counted with a script, split on spaces), at most 132 words per minute in any row; about 2:45 of speech at 130 words per minute. Time it once out loud; if it runs long, cut the 2:20–2:35 row first.
-- `out/` and the screenshots are from the 18:06 run. The code now also prints a "negative funding" count line in the memo; that line is not in this run's memo, so do not mention it in the video unless `out/` is regenerated.
+- `out/` and the screenshots are from the 18:06 snapshot. On 2026-12-11 the memo, prompt and screenshots were regenerated from that same snapshot, so the memo now has the "negative funding: 13 of the watch tokens" line; all other numbers are unchanged.

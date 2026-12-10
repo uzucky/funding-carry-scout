@@ -137,7 +137,7 @@ Rendered from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T1
 - Funding is a snapshot plus a 7-day history; it can change or flip sign at any time.
 - Slippage uses a constant-product approximation; concentrated-liquidity pools are only flagged. The pool type of the candidates' largest pools (Raydium, Orca) was not confirmed.
 - Fees for exchanges other than Bybit and Hyperliquid use the 0.05% fallback unless you set them.
-- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). The demo run above was made before this was added, so its memo does not show that line.
+- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). In the demo run, 13 of the 31 watch tokens have negative funding (memo summary line); the memo and prompt were regenerated from the same 18:06 snapshot on 2026-12-11, so every number is unchanged.
 - Transfer costs between the DEX and the exchange, margin requirements and liquidation risk on the short leg are not modeled.
 - The 50% pool price limit is a fixed value; a small pool with a correct price can be dropped, which errs toward showing less liquidity.
 - Nothing here is financial advice.
