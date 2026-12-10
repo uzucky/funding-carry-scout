@@ -38,6 +38,9 @@ def build_payload(path):
         rows.append({"symbol": it["symbol"], "class": k, "reasons": why, "funding": f,
                      "history_7d": it.get("history"), "onchain": it["onchain"], "other_chains": it.get("other_chains"),
                      "cost_estimate": cost_summary(it)})
+    # 指示文は「候補を先に」と頼むので、並びもそれに合わせる（同じ分類の中は step2 の並びのまま）
+    order = {"候補": 0, "様子見": 1}
+    rows.sort(key=lambda r: order.get(r["class"], 2))
     return d["fetched_at"], rows
 
 
