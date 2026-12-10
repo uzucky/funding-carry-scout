@@ -90,7 +90,7 @@ In English: *Data: CoinGecko (https://www.coingecko.com) — funding rates and o
 
 ### Screenshots
 
-Rendered from the demo output `out/memo-2026-12-10T140628.md` and `out/agent-prompt-2026-12-10T140628.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
+Rendered from the demo output `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
 
 **1. Summary** — attribution, settings and counts (candidate / watch / exclude).
 

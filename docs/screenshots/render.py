@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-STAMP = "2026-12-10T140628"
+STAMP = "2026-12-10T180634"
 MEMO = ROOT / "out" / f"memo-{STAMP}.md"
 PROMPT = ROOT / "out" / f"agent-prompt-{STAMP}.md"
 WIDTH = 1400
