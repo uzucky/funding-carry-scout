@@ -47,7 +47,7 @@ Built-in taker fees were read from the exchanges' public fee pages (Bybit perpet
 
 1. **Universe** — CoinGecko `/coins/markets` (`category=solana-ecosystem`, top 250 by market cap), keeping tokens that have a Solana mint address in `/coins/list` and are not stablecoins.
 2. **Funding rates** — CoinGecko `/derivatives` (one row per exchange and contract). Rows with |rate| ≥ 0.3% are dropped as outliers. The 60 tokens with the largest perpetual open interest go to the next steps.
-3. **Payment interval** — CoinGecko does not give the interval, so it is read from the exchanges' public APIs (Binance, Bybit, Gate, OKX, MEXC; Hyperliquid is hourly per its docs). Annualized rate = rate per payment × payments per year. Markets with an unknown interval are left out of the annualized figure, and the memo shows the share of open interest whose interval is known.
+3. **Payment interval** — CoinGecko does not give the interval, so it is read from the exchanges' public APIs (Binance, Bybit, Gate, OKX, MEXC; Hyperliquid is hourly per its docs). Annualized rate = rate per payment × payments per year. Binance markets missing from its `fundingInfo` endpoint (which lists only symbols with an adjusted interval) are assumed to be 8-hourly, Binance's usual default — an unverified assumption. Markets on other exchanges whose interval cannot be read are left out of the annualized figure, and the memo shows the share of open interest whose interval is known.
 4. **Solana side** — for each token: GeckoTerminal token info (mint/freeze authority, honeypot flag, GT score, top-10 holder share) and top pools (liquidity, 24h volume, DEX id).
 5. **Pool sanity check** — a pool whose price for the token is more than 50% away from the CoinGecko price is dropped from the liquidity total and listed in the memo. (Example: a stale VIRTUAL pool reported $99.18M of liquidity while pricing VIRTUAL at $1.303 against CoinGecko's $0.27.)
 6. **7-day history** — for tokens whose annualized funding is 10% or more, the funding actually paid over the past 7 days, from the Binance and Bybit public APIs. The interval is also checked from the payment timestamps.
@@ -106,7 +106,7 @@ Memo labels: 候補 / 様子見 / 除外 = candidate / watch / exclude; 年率 =
 
 ### Data attribution
 
-Printed at the top of the memo, under its table, and at the end (verbatim from `scout/memo.py`):
+Printed at the top and at the end of the memo (verbatim from `scout/memo.py`); a shorter source line is printed under the memo's table:
 
 > Data: CoinGecko（https://www.coingecko.com 。資金調達率・建玉＝CoinGecko API /derivatives、銘柄の一覧＝/coins/markets・/coins/list）／On-chain data: GeckoTerminal（CoinGecko API の onchain エンドポイント経由。DEX の流動性・プール・安全性の値）／過去7日に払われた率：Binance・Bybit の公開 API
 
