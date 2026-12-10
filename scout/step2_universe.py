@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scout import sources  # noqa: E402
 from scout.intervals import Intervals  # noqa: E402
 from scout import history  # noqa: E402
+from scout.pools import split_by_price  # noqa: E402
 
 STABLE_WORDS = ("usd", "dollar", "eur", "gold", "treasury", "yield", "fund")
 OUTLIER_ABS_PCT = 0.3  # |funding_rate| がこの % 以上の行は外れ値として除く（12/9 に Globe が -0.333% を出していた）
@@ -87,11 +88,14 @@ def summarize_funding(rows, iv=None):
             "volume_24h_usd": sum(x.get("volume_24h") or 0 for x in ok)}
 
 
-def onchain(addr):
+def onchain(addr, ref_price=None):
     info = sources.onchain(f"/networks/solana/tokens/{addr}/info")["data"]["attributes"]
     nap(2.2)
     pools = sources.onchain(f"/networks/solana/tokens/{addr}/pools", {"page": 1})["data"]
     nap(2.2)
+    # 12/10 17時台：プールの中の値段が CoinGecko の値段から50%超ずれたプールは外す（VIRTUAL の $100M の件。scout/pools.py）
+    n_all = len(pools)
+    pools, dropped = split_by_price(pools, addr, ref_price)
     p = [x["attributes"] for x in pools]
     # 12/10：一番大きいプールの DEX の id も残す（費用の見込みで、プールの形を見分けるため）
     big = max(pools, key=lambda x: float(x["attributes"].get("reserve_in_usd") or 0)) if pools else None
@@ -103,7 +107,7 @@ def onchain(addr):
             "is_honeypot": info.get("is_honeypot"),
             "holders_count": h.get("count"),
             "top10_pct": float((h.get("distribution_percentage") or {}).get("top_10") or 0) or None,
-            "n_pools": len(p), "liquidity_top_pool_usd": liq[0] if liq else 0, "liquidity_top3_usd": sum(liq[:3]),
+            "n_pools": len(p), "n_pools_fetched": n_all, "pools_dropped_price": dropped, "liquidity_top_pool_usd": liq[0] if liq else 0, "liquidity_top3_usd": sum(liq[:3]),
             "dex_volume_24h_usd": vol,
             "top_pool": (big["attributes"].get("name") if big else None),
             "top_pool_dex": (((big.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id") if big else None}
@@ -132,7 +136,7 @@ def main(limit=250, max_onchain=60):
     items.sort(key=lambda x: x["funding"]["total_oi_usd"], reverse=True)
     for it in items[:max_onchain]:
         try:
-            it["onchain"] = onchain(it["solana_address"])
+            it["onchain"] = onchain(it["solana_address"], it.get("price"))
         except Exception as e:
             it["onchain"] = {"error": repr(e)[:200]}
         f = it["funding"]

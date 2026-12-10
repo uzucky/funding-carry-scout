@@ -62,6 +62,19 @@ def _cost_line(it, why=None):
             "。" + "。".join(cs["assumptions"]))
 
 
+def dropped_pool_lines(items):
+    """値段のずれで流動性の合計から外したプールの節（scout/pools.py）。無ければ空。"""
+    L = []
+    for it in items:
+        for p in (it.get("onchain") or {}).get("pools_dropped_price") or []:
+            L.append(f"- {it['symbol']}：{p['name']}（{p['dex']}）の reserve ${p['reserve_in_usd']/1e6:,.2f}M を外した。"
+                     f"プールの中の値段 ${p['price_in_pool_usd']:.4g} が CoinGecko の ${p['ref_price_usd']:.4g} から {p['price_dev_pct']:.0f}% ずれ、"
+                     f"24時間出来高 ${p['volume_24h_usd']:,.0f}")
+    if not L:
+        return []
+    return ["## 流動性から外したプール（値段のずれが50%超。GeckoTerminal の値を CoinGecko の値段と照らした）", ""] + L + [""]
+
+
 def settings_line(cfg=None):
     """メモの冒頭に書く、使った設定の1行（決定1・2）。"""
     cfg = CONFIG if cfg is None else cfg
@@ -101,7 +114,9 @@ def main():
         L.append(f"| {k} | {it['symbol']} | {fa(f.get('apr_oi_weighted_known_pct'))} | {fa(f.get('apr_median_known_pct'))} | {f.get('apr_coverage_oi_share', 0):.0%} | "
                  f"{f['n_exchanges']} | ${f['total_oi_usd']/1e6:,.0f}M | ${(o.get('liquidity_top3_usd') or 0)/1e6:,.2f}M | "
                  f"{'' if o.get('gt_score') is None else round(o['gt_score'])} | {'／'.join(why)} |")
-    L += ["", f"_{table_note}_", "", "## 銘柄ごとの出典", ""]
+    L += ["", f"_{table_note}_", ""]
+    L += dropped_pool_lines([it for _, it in rows])
+    L += ["## 銘柄ごとの出典", ""]
     for (k, why), it in rows:
         if k == "除外":
             continue
