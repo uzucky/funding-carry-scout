@@ -8,6 +8,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scout.judge import annualized_pct, judge  # noqa: E402
 from scout import costs  # noqa: E402
+from scout import judge as judge_mod  # noqa: E402
+from scout.config import CONFIG  # noqa: E402
 
 ORDER = {"候補": 0, "様子見": 1, "除外": 2}
 
@@ -22,13 +24,12 @@ def _cost_line(it, why):
         return "- 費用の見込み：年率の履歴か流動性が無く、出していない"
     venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
     apr = best["apr_pct"]
-    fee, checked = costs.cex_taker(venue)
     parts = []
     for n in (1_000, 10_000):
         c = costs.round_trip_cost_frac(n, liq, venue)
         d = costs.breakeven_days(n, liq, apr, venue)
         parts.append(f"${n:,}：往復 {c*100:.2f}%・元が取れるまで約 {d:.0f} 日" if d else f"${n:,}：往復 {c*100:.2f}%")
-    notes = [f"先物の手数料 {fee*100:.3f}%（{venue}、" + ("公開ページで確かめた" if checked else "仮の値・未確認") + "）"]
+    notes = [costs.assumptions_text(venue)]
     iv = best.get("interval_h_observed")
     if iv:
         notes.append(f"払いの間隔は履歴で {iv} 時間ごと")
@@ -42,6 +43,16 @@ def _cost_line(it, why):
         notes.append("プールの形は分からず（古いデータ）、滑りは x*y=k と見なした")
     return (f"- 費用の見込み（{venue} の過去7日の年率 {apr:+.1f}% が続くと仮定）：" + "／".join(parts) +
             "。" + "。".join(notes))
+
+
+def settings_line(cfg=None):
+    """メモの冒頭に書く、使った設定の1行（決定1・2）。"""
+    cfg = CONFIG if cfg is None else cfg
+    venues = "・".join(f"{k} {v*100:.3f}%" for k, v in sorted(costs.CEX_TAKER_BY_VENUE.items()))
+    ov = "、".join(cfg.get("overridden") or []) or "なし（すべて既定）"
+    return (f"- 設定：年率の下限 {judge_mod.MIN_APR_PCT:g}%・DEX 流動性（上位3）の下限 ${judge_mod.MIN_LIQ_TOP3_USD:,.0f}・"
+            f"DEX の手数料 {costs.DEX_FEE*100:.3f}%・先物の手数料 {venues}（ほかの取引所は {costs.CEX_TAKER*100:.3f}%）。"
+            f"環境変数で変えた項目：{ov}")
 
 
 def main():
@@ -58,6 +69,7 @@ def main():
          f"- 対象：{len(rows)} 銘柄（Solana の DEX に現物があり、無期限先物もある物。無期限の建玉の大きい順）",
          f"- 結果：候補 {count['候補']}・様子見 {count['様子見']}・除外 {count['除外']}",
          f"- 鍵：{d['key']}",
+         settings_line(),
          f"- 出典：資金調達率＝{d['sources']['funding']}（単位は %/回。取引所ごとの間隔で年率に直した。間隔が分からない市場は年率から外した。NOTES.md）、"
          f"候補の銘柄＝{d['sources']['candidates']}、Solana 側＝{d['sources']['onchain']}（token info・top pools）",
          f"- 外れ値：|funding_rate| ≥ {d['outlier_abs_pct']}% の行は除いた", "",

@@ -32,12 +32,42 @@ def pool_kind(dex_id):
     return "分からない"
 
 
-def cex_taker(venue=None):
-    """(率, 公開ページで確かめたか)。設定で変えた値は「確かめた」に入れない。"""
+# 先物の手数料の出どころ（決定2：各結果の横に前提を出す）
+SOURCE_LABEL = {
+    "verified": "取引所の実際の値・公開ページで確かめた",
+    "override": "SCOUT_CEX_TAKER_BY_VENUE で変えた値",
+    "fallback": "取引所の値が分からないときの既定",
+    "fallback_override": "取引所の値が分からないときの値・SCOUT_CEX_TAKER_PCT で変えた",
+}
+
+
+def cex_taker_source(venue=None):
+    """(率, 出どころ)。出どころは SOURCE_LABEL の鍵。"""
     if venue in CEX_TAKER_BY_VENUE:
         v = CEX_TAKER_BY_VENUE[venue]
-        return v, _VERIFIED.get(venue) == v
-    return CEX_TAKER, False
+        return v, ("verified" if _VERIFIED.get(venue) == v else "override")
+    default = DEFAULTS["cex_taker_pct"] / 100
+    return CEX_TAKER, ("fallback" if abs(CEX_TAKER - default) < 1e-12 else "fallback_override")
+
+
+def cex_taker(venue=None):
+    """(率, 公開ページで確かめたか)。設定で変えた値は「確かめた」に入れない。"""
+    v, src = cex_taker_source(venue)
+    return v, src == "verified"
+
+
+def dex_fee_source():
+    """(率, 既定のままか)。既定の 0.25% は仮の値（プールごとの手数料は取れていない）。"""
+    return DEX_FEE, abs(DEX_FEE - DEFAULTS["dex_fee_pct"] / 100) < 1e-12
+
+
+def assumptions_text(venue=None):
+    """各結果の横に出す前提の1行（決定2）。"""
+    d, d_default = dex_fee_source()
+    c, src = cex_taker_source(venue)
+    dex_note = "既定・仮の値" if d_default else "SCOUT_DEX_FEE_PCT で変えた値"
+    return (f"前提：DEX {d*100:.3f}%（{dex_note}）×2回、先物 {c*100:.3f}%（{venue or '取引所不明'}、"
+            f"{SOURCE_LABEL[src]}）×2回、入りと出の往復")
 
 
 def round_trip_cost_frac(notional_usd, top_pool_liq_usd, venue=None):
