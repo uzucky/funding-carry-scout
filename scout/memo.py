@@ -79,17 +79,26 @@ def _cost_line(it, why=None):
             ". " + ". ".join(cs["assumptions"]))
 
 
-def dropped_pool_lines(items):
-    """値段のずれで流動性の合計から外したプールの節（scout/pools.py）。無ければ空。"""
+def dropped_pool_items(items):
+    """値段のずれで流動性の合計から外したプールの説明の一覧（各1文、先頭の "- " なし）。メモとウェブのページで共用。"""
     L = []
     for it in items:
         for p in (it.get("onchain") or {}).get("pools_dropped_price") or []:
-            L.append(f"- {it['symbol']}: {p['name']} ({p['dex']}), reserve ${p['reserve_in_usd']/1e6:,.2f}M dropped. "
+            L.append(f"{it['symbol']}: {p['name']} ({p['dex']}), reserve ${p['reserve_in_usd']/1e6:,.2f}M dropped. "
                      f"Price in pool ${p['price_in_pool_usd']:.4g} vs CoinGecko ${p['ref_price_usd']:.4g}, off by {p['price_dev_pct']:.0f}%; "
                      f"24h volume ${p['volume_24h_usd']:,.0f}")
+    return L
+
+
+DROPPED_TITLE = "Pools dropped from liquidity (price off by more than 50%; GeckoTerminal prices checked against CoinGecko)"
+
+
+def dropped_pool_lines(items):
+    """値段のずれで流動性の合計から外したプールの節（scout/pools.py）。無ければ空。"""
+    L = ["- " + x for x in dropped_pool_items(items)]
     if not L:
         return []
-    return ["## Pools dropped from liquidity (price off by more than 50%; GeckoTerminal prices checked against CoinGecko)", ""] + L + [""]
+    return [f"## {DROPPED_TITLE}", ""] + L + [""]
 
 
 def settings_line(cfg=None):
@@ -102,50 +111,87 @@ def settings_line(cfg=None):
             f"Changed via environment variables: {ov}")
 
 
-def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob("data/step2-*.json"))[-1]
+TABLE_HEAD = ["Class", "Token", "APR OI-weighted", "APR median", "OI share with known interval", "Exchanges",
+              "Open interest", "DEX liquidity (top 3)", "GT score", "Reasons"]
+TABLE_NOTE = (f"{CG} (APR, exchanges, open interest: /derivatives) / {GT} (DEX liquidity, GT score; via the CoinGecko API onchain endpoints)")
+
+
+def load(path=None):
+    """step2 の JSON を読み、(データ, 判定して並べた行) を返す。行は ((区分, 理由), 銘柄)。メモとウェブのページで共用。"""
+    path = path or sorted(glob.glob("data/step2-*.json"))[-1]
     d = json.load(open(path))
     rows = [(judge(it), it) for it in d["items"] if "onchain" in it]
+
     def _cons(f):
         a, b = f.get("apr_oi_weighted_known_pct"), f.get("apr_median_known_pct")
         return min(a, b) if a is not None and b is not None else -999
     rows.sort(key=lambda r: (ORDER[r[0][0]], -_cons(r[1]["funding"])))
+    return d, rows
+
+
+def counts(rows):
+    """(区分ごとの数, 様子見のうち負の資金調達率の数)。"""
     count = {k: sum(1 for (kk, _), _ in rows if kk == k) for k in ORDER}
     n_neg = sum(1 for (kk, why), _ in rows if kk == "watch" and any(judge_mod.NEG_MARK in w for w in why))
+    return count, n_neg
+
+
+def summary_lines(d, rows):
+    """メモの冒頭の箇条書き（先頭の "- " なし）。"""
+    count, n_neg = counts(rows)
+    return [f"Universe: {len(rows)} tokens (spot on a Solana DEX and a perpetual future; sorted by perpetual open interest, largest first)",
+            f"Result: candidate {count['candidate']} / watch {count['watch']} / exclude {count['exclude']}",
+            f"Negative funding: {n_neg} of the watch tokens (the perp long side receives the payment; the reverse trade needs borrowed spot and is not covered by this tool)",
+            f"CoinGecko API key: {key_label(d['key'])}",
+            settings_line()[2:],
+            f"Sources: funding rate = {d['sources']['funding']} (unit: % per payment; annualized with each exchange's payment interval; markets with an unknown interval are left out of the APR; see NOTES.md); "
+            f"candidate tokens = {d['sources']['candidates']}; Solana side = {d['sources']['onchain']} (token info, top pools)",
+            f"Outliers: rows with |funding_rate| ≥ {d['outlier_abs_pct']}% were removed"]
+
+
+def table_cells(k, why, it):
+    """表の1行のセル（TABLE_HEAD の順）。"""
+    f, o = it["funding"], it["onchain"]
+    fa = lambda v: "" if v is None else f"{v:+.1f}%"  # noqa: E731
+    return [k, it["symbol"], fa(f.get("apr_oi_weighted_known_pct")), fa(f.get("apr_median_known_pct")),
+            f"{f.get('apr_coverage_oi_share', 0):.0%}", f"{f['n_exchanges']}", f"${f['total_oi_usd']/1e6:,.0f}M",
+            f"${(o.get('liquidity_top3_usd') or 0)/1e6:,.2f}M",
+            f"{'' if o.get('gt_score') is None else round(o['gt_score'])}", " / ".join(why)]
+
+
+def gt_info_url(d, it):
+    return f"{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info"
+
+
+def token_lines(d, k, why, it):
+    """銘柄ごとの出典の箇条書き（先頭の "- " なし）。"""
+    f, o = it["funding"], it["onchain"]
+    return [f"Funding rate: CoinGecko /derivatives?coin_ids={it['coin_id']}. Largest-OI market {f['top_oi_market']} {f['top_oi_symbol']}: {f['top_oi_rate_pct']:+.4f}%",
+            f"Solana address: {it['solana_address']} (GeckoTerminal: {gt_info_url(d, it)})",
+            f"Largest pool (GeckoTerminal): {o.get('top_pool')} / pools: {o.get('n_pools')} / DEX 24h volume ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
+            "Past-7-day APR (rates actually paid; exchange public APIs): " + (", ".join(f"{k} {v['apr_pct']:+.1f}% ({v['n']} payments, {v['positive_share']:.0%} positive)" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "not checked"),
+            _cost_line(it, why)[2:],
+            f"Safety (GeckoTerminal): mint {o.get('mint_authority')}, freeze {o.get('freeze_authority')}, honeypot {o.get('is_honeypot')}, top 10 holders {o.get('top10_pct')}%"]
+
+
+def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob("data/step2-*.json"))[-1]
+    d, rows = load(path)
+    count, _ = counts(rows)
     L = [f"# Funding Carry Scout memo ({d['fetched_at']})", "",
          "> Not trade advice. This is a triage to decide what to research first. Funding rates are what exchanges pay, and they change.", "",
-         f"> {ATTRIBUTION}", "",
-         f"- Universe: {len(rows)} tokens (spot on a Solana DEX and a perpetual future; sorted by perpetual open interest, largest first)",
-         f"- Result: candidate {count['candidate']} / watch {count['watch']} / exclude {count['exclude']}",
-         f"- Negative funding: {n_neg} of the watch tokens (the perp long side receives the payment; the reverse trade needs borrowed spot and is not covered by this tool)",
-         f"- CoinGecko API key: {key_label(d['key'])}",
-         settings_line(),
-         f"- Sources: funding rate = {d['sources']['funding']} (unit: % per payment; annualized with each exchange's payment interval; markets with an unknown interval are left out of the APR; see NOTES.md); "
-         f"candidate tokens = {d['sources']['candidates']}; Solana side = {d['sources']['onchain']} (token info, top pools)",
-         f"- Outliers: rows with |funding_rate| ≥ {d['outlier_abs_pct']}% were removed", "",
-         "| Class | Token | APR OI-weighted | APR median | OI share with known interval | Exchanges | Open interest | DEX liquidity (top 3) | GT score | Reasons |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
-    table_note = (f"{CG} (APR, exchanges, open interest: /derivatives) / {GT} (DEX liquidity, GT score; via the CoinGecko API onchain endpoints)")
+         f"> {ATTRIBUTION}", ""]
+    L += ["- " + x for x in summary_lines(d, rows)]
+    L += ["", "| " + " | ".join(TABLE_HEAD) + " |", "|" + "---|" * len(TABLE_HEAD)]
     for (k, why), it in rows:
-        f, o = it["funding"], it["onchain"]
-        fa = lambda v: "" if v is None else f"{v:+.1f}%"  # noqa: E731
-        L.append(f"| {k} | {it['symbol']} | {fa(f.get('apr_oi_weighted_known_pct'))} | {fa(f.get('apr_median_known_pct'))} | {f.get('apr_coverage_oi_share', 0):.0%} | "
-                 f"{f['n_exchanges']} | ${f['total_oi_usd']/1e6:,.0f}M | ${(o.get('liquidity_top3_usd') or 0)/1e6:,.2f}M | "
-                 f"{'' if o.get('gt_score') is None else round(o['gt_score'])} | {' / '.join(why)} |")
-    L += ["", f"_{table_note}_", ""]
+        L.append("| " + " | ".join(table_cells(k, why, it)) + " |")
+    L += ["", f"_{TABLE_NOTE}_", ""]
     L += dropped_pool_lines([it for _, it in rows])
     L += ["## Sources per token", ""]
     for (k, why), it in rows:
         if k == "exclude":
             continue
-        f, o = it["funding"], it["onchain"]
-        L += [f"### {it['symbol']} ({it['name']}) — {k}",
-              f"- Funding rate: CoinGecko /derivatives?coin_ids={it['coin_id']}. Largest-OI market {f['top_oi_market']} {f['top_oi_symbol']}: {f['top_oi_rate_pct']:+.4f}%",
-              f"- Solana address: {it['solana_address']} (GeckoTerminal: {d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info)",
-              f"- Largest pool (GeckoTerminal): {o.get('top_pool')} / pools: {o.get('n_pools')} / DEX 24h volume ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
-              "- Past-7-day APR (rates actually paid; exchange public APIs): " + (", ".join(f"{k} {v['apr_pct']:+.1f}% ({v['n']} payments, {v['positive_share']:.0%} positive)" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "not checked"),
-              _cost_line(it, why),
-              f"- Safety (GeckoTerminal): mint {o.get('mint_authority')}, freeze {o.get('freeze_authority')}, honeypot {o.get('is_honeypot')}, top 10 holders {o.get('top10_pct')}%", ""]
+        L += [f"### {it['symbol']} ({it['name']}) — {k}"] + ["- " + x for x in token_lines(d, k, why, it)] + [""]
     L += ["---", "", ATTRIBUTION, ""]
     os.makedirs("out", exist_ok=True)
     out = "out/memo-" + os.path.basename(path).replace("step2-", "").replace(".json", ".md")

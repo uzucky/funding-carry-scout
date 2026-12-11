@@ -7,5 +7,6 @@ Shots:
 2. `02-memo-table.png` — the classification table with the source note under it.
 3. `03-token-section.png` — one candidate's section: funding source, Solana address (GeckoTerminal), 7-day history, cost estimate with its assumptions line.
 4. `04-agent-prompt.png` (optional) — `out/agent-prompt-*.md` showing the system rules (only given numbers, cite sources, no trade advice).
+5. `05-web-view.png` — the HTML view `out/memo-*.html` (made by `python3 scout/html_view.py`), taken with `python3 docs/screenshots/render_web.py`: header, counts, settings, the sortable table with class badges, and the CoinGecko / GeckoTerminal attribution (above the table and in the fixed bar at the bottom).
 
 All of these show CoinGecko / GeckoTerminal data. Keep the attribution line visible in the shot, or keep the attribution text from the main README next to the images.
