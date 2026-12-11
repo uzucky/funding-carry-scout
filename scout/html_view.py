@@ -66,6 +66,10 @@ def detail_html(d, k, why, it):
             rest += "."
             assumptions = f'<div class="assume">Assumptions: {linkify(a)}</div>'
         items.append(f'<dt>{html.escape(label)}</dt><dd>{qual}{linkify(rest)}{assumptions}</dd>')
+    addr = it.get("solana_address")
+    if addr:  # 公開の GeckoTerminal のページ（鍵なしで開ける。API の URL は鍵が要る）
+        pub = f"https://www.geckoterminal.com/solana/tokens/{addr}"
+        items.append(f'<dt>View on GeckoTerminal</dt><dd><a href="{html.escape(pub)}">{html.escape(pub)}</a></dd>')
     reasons = "".join(f"<li>{html.escape(w)}</li>" for w in why)
     note = ("" if k != "exclude" else
             '<p class="muted">The Markdown memo has no source section for excluded tokens; these lines use the same functions.</p>')
