@@ -83,7 +83,7 @@ def build(path=None):
              ("watch", count["watch"], "Watch", "no hard exclusion, but at least one check fell short (see Reasons); also bridged tokens with a low GT score or mint authority, and tokens with no Solana-side data"),
              ("exclude", count["exclude"], "Exclude", "failed a safety check, GT score, or DEX liquidity under $100,000"),
              ("neg", n_neg, "Negative funding", "of the watch tokens; the reverse trade is not covered"),
-             ("plain", len(rows), "Universe", "top 60 by perpetual open interest among Solana tokens with DEX spot and a perpetual future")]
+             ("plain", len(rows), "Universe", f"top {len(rows)} by perpetual open interest among Solana tokens with DEX spot and a perpetual future")]
     cards_html = "".join(
         f'<div class="card {c}" data-count="{c}"><div class="n">{n}</div><div class="t">{html.escape(t)}</div>'
         f'<div class="s">{html.escape(s)}</div></div>' for c, n, t, s in cards)

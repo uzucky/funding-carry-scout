@@ -106,8 +106,10 @@ def settings_line(cfg=None):
     cfg = CONFIG if cfg is None else cfg
     venues = ", ".join(f"{k} {v*100:.3f}%" for k, v in sorted(costs.CEX_TAKER_BY_VENUE.items()))
     ov = ", ".join(cfg.get("overridden") or []) or "none (all defaults)"
+    inn = (f", Bybit Innovation Zone {costs.BYBIT_INNOVATION_TAKER*100:.3f}%" if costs.cex_taker_source("bybit", "")[1] == "verified" and costs.BYBIT_INNOVATION is not None
+           else ", Bybit Innovation Zone not applied" if "bybit" in costs.CEX_TAKER_BY_VENUE else "")
     return (f"- Settings: min APR {judge_mod.MIN_APR_PCT:g}%; min DEX liquidity (top 3) ${judge_mod.MIN_LIQ_TOP3_USD:,.0f}; "
-            f"DEX fee {costs.DEX_FEE*100:.3f}%; perp taker fee {venues}, Bybit Innovation Zone {costs.BYBIT_INNOVATION_TAKER*100:.3f}% (other exchanges {costs.CEX_TAKER*100:.3f}%). "
+            f"DEX fee {costs.DEX_FEE*100:.3f}%; perp taker fee {venues}{inn} (other exchanges {costs.CEX_TAKER*100:.3f}%). "
             f"Changed via environment variables: {ov}")
 
 
