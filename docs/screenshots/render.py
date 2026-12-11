@@ -92,7 +92,7 @@ body{font-family:-apple-system,'Hiragino Sans','Helvetica Neue',sans-serif;margi
 h1{font-size:24px;margin:0 0 14px} h2{font-size:20px;border-bottom:1px solid #d0d7de;padding-bottom:4px}
 h3{font-size:17px;margin:4px 0 8px}
 blockquote{margin:8px 0;padding:6px 14px;border-left:4px solid #d0d7de;color:#57606a;background:#f6f8fa}
-ul{margin:8px 0;padding-left:22px} li{margin:3px 0;word-break:break-all}
+ul{margin:8px 0;padding-left:22px} li{margin:3px 0;overflow-wrap:anywhere}
 table{border-collapse:collapse;font-size:12.5px;margin:6px 0}
 th,td{border:1px solid #d0d7de;padding:4px 7px;vertical-align:top} th{background:#f6f8fa;white-space:nowrap}
 tr.cand td:first-child{background:#dafbe1;font-weight:600} tr.watch td:first-child{background:#fff8c5}
