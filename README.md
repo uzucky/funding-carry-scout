@@ -6,6 +6,17 @@ A read-only research tool for the **Trading & Financial Markets** track. It comb
 
 日本語の説明：[README.ja.md](README.ja.md)
 
+## Try it in 10 seconds (no key, no network)
+
+The repo includes the snapshot used for the demo (`data/step2-2026-12-10T180634.json`, fetched 2026-12-10 18:06 JST). Rebuild the memo from it:
+
+```
+python3 scout/memo.py data/step2-2026-12-10T180634.json   # → out/memo-2026-12-10T180634.md (candidate 5 / watch 31 / exclude 24)
+python3 -m unittest discover -s tests
+```
+
+The memo step runs offline in well under a second in our test. To fetch fresh data instead, follow the Quick start below (about 30 minutes without a key, about 2 minutes with a Pro key).
+
 ## Quick start
 
 Python 3, standard library only (no `pip install`).
