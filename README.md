@@ -88,7 +88,7 @@ The tool only reads data. It does not connect a wallet or send transactions.
 
 ## Example output
 
-Demo run: `out/memo-2026-12-10T180634.md` (fetched 2026-12-10 18:06 JST with a CoinGecko Pro key, default settings). 60 tokens: **5 candidate, 31 watch, 24 exclude.** The memo is written in Japanese; the labels are translated below.
+Demo run: `out/memo-2026-12-10T180634.md` (fetched 2026-12-10 18:06 JST with a CoinGecko Pro key, default settings). 60 tokens: **5 candidate, 31 watch, 24 exclude.**
 
 The five candidates, copied from that memo. "Candidate" means "worth a closer look", not "trade this". All five have only about $2–4M of DEX liquidity, and the cost estimate assumes the 7-day rate continues, which it may not.
 
@@ -102,15 +102,11 @@ The five candidates, copied from that memo. "Candidate" means "worth a closer lo
 
 Data provided by [CoinGecko](https://www.coingecko.com) (funding, open interest). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) via CoinGecko API (DEX liquidity). 7-day paid funding: Binance / Bybit public APIs. DEX fee 0.25% per side in every row.
 
-Memo labels: 候補 / 様子見 / 除外 = candidate / watch / exclude; 年率 = annualized; 建玉加重 = OI-weighted; 中央値 = median; 過去7日の年率（実際に払われた率）= 7-day APR actually paid; 費用の見込み = cost estimate; 往復 = round trip; 元が取れるまで = to break even; 前提 = assumptions; 流動性から外したプール = pools dropped from liquidity.
-
 ### Data attribution
 
 Printed at the top and at the end of the memo (verbatim from `scout/memo.py`); a shorter source line is printed under the memo's table:
 
-> Data provided by [CoinGecko](https://www.coingecko.com)（資金調達率・建玉＝CoinGecko API /derivatives、銘柄の一覧＝/coins/markets・/coins/list）／On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)（CoinGecko API の onchain エンドポイント経由。DEX の流動性・プール・安全性の値）／過去7日に払われた率：Binance・Bybit の公開 API
-
-In English: *Data provided by [CoinGecko](https://www.coingecko.com) — funding rates and open interest from CoinGecko API `/derivatives`, token list from `/coins/markets` and `/coins/list`. On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) — via CoinGecko API onchain endpoints: DEX liquidity, pools and safety. 7-day paid funding: Binance and Bybit public APIs.*
+> Data provided by [CoinGecko](https://www.coingecko.com) (funding rates and open interest: CoinGecko API /derivatives; token list: /coins/markets, /coins/list) / On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) (via the CoinGecko API onchain endpoints: DEX liquidity, pools, safety values) / Rates actually paid over the past 7 days: Binance and Bybit public APIs
 
 The wording follows the approved phrases in CoinGecko's [attribution guide](https://brand.coingecko.com/resources/attribution-guide) (read 2026-12-11), placed directly above and below the data.
 
