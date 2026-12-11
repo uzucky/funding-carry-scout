@@ -24,7 +24,7 @@ def annualized_pct(rate_pct_per_period, interval_h=INTERVAL_H_DEFAULT):
     return rate_pct_per_period * (24 / interval_h) * 365
 
 
-NEG_MARK = "負なので"  # メモが「負の資金調達率」の銘柄を数えるときの目印
+NEG_MARK = "Negative funding"  # メモが「負の資金調達率」の銘柄を数えるときの目印
 
 
 def negative_note(apr):
@@ -32,9 +32,9 @@ def negative_note(apr):
     逆向き（現物を借りて売り、無期限を買う）は借りる費用・借りられる量を見ていないので扱わない（12/10 弱点3）。"""
     if apr is None or apr >= 0:
         return ""
-    s = f"。{NEG_MARK}、払いを受けるのは無期限を買う側。逆向き（現物を借りて売る）は DEX の現物では組めず、扱わない"
+    s = f". {NEG_MARK}: the perp long side receives the payment. The reverse trade (borrow and sell spot) cannot be built with DEX spot and is not covered"
     if -apr >= MIN_APR_PCT:
-        s += f"（逆向きなら年率 {-apr:.1f}% 相当だが、借りる費用と借りられる量は見ていない）"
+        s += f" (the reverse trade would be {-apr:.1f}% APR, but borrow cost and borrowable size are not checked)"
     return s
 
 
@@ -44,23 +44,23 @@ def judge(item):
     o = item.get("onchain") or {}
     reasons = []
     if not f:
-        return "除外", ["無期限の資金調達率が無い"]
+        return "exclude", ["no perpetual funding rate"]
     if not o or "error" in o:
-        return "様子見", ["Solana 側のデータが取れなかった"]
+        return "watch", ["could not fetch Solana-side data"]
     # 除外：安全性
     bridged = bool(item.get("other_chains"))
     if o.get("mint_authority") == "yes" and not bridged:
-        reasons.append("発行の権限（mint authority）が残っている")
+        reasons.append("mint authority still enabled")
     if o.get("freeze_authority") == "yes":
-        reasons.append("凍結の権限（freeze authority）が残っている")
+        reasons.append("freeze authority still enabled")
     if o.get("is_honeypot") == "yes":
-        reasons.append("売れない罠（honeypot）の判定")
+        reasons.append("flagged as a honeypot (cannot sell)")
     if (o.get("liquidity_top3_usd") or 0) < HARD_MIN_LIQ_USD:
-        reasons.append(f"DEX の流動性が ${HARD_MIN_LIQ_USD:,} 未満")
+        reasons.append(f"DEX liquidity below ${HARD_MIN_LIQ_USD:,}")
     if o.get("gt_score") is not None and o["gt_score"] < MIN_GT_SCORE and not bridged:
-        reasons.append(f"GeckoTerminal の点数が {MIN_GT_SCORE} 未満")
+        reasons.append(f"GeckoTerminal score below {MIN_GT_SCORE}")
     if reasons:
-        return "除外", reasons
+        return "exclude", reasons
     # 12/9 の取得で、中央値が多くの銘柄でちょうど +0.0050% にそろっていた。Binance などが4時間ごとに
     # 払う銘柄で、8時間と見なすと年率が半分に出ていた（NOTES.md）
     soft = []
@@ -73,36 +73,36 @@ def judge(item):
         venue, best = max(hv.items(), key=lambda kv: kv[1]["apr_pct"])
         apr = best["apr_pct"]
         if apr < MIN_APR_PCT:
-            soft.append(f"一番良い取引所（{venue}）でも過去{hist.get('days')}日の年率 {apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + negative_note(apr))
+            soft.append(f"best venue ({venue}): past-{hist.get('days')}-day APR {apr:+.1f}% is below {MIN_APR_PCT:g}%" + negative_note(apr))
         elif (best.get("positive_share") or 0) < MIN_POSITIVE_SHARE:
-            soft.append(f"{venue} の過去{hist.get('days')}日で、正だった回が {best['positive_share']:.0%}（{MIN_POSITIVE_SHARE:.0%} 未満）")
+            soft.append(f"{venue}, past {hist.get('days')} days: positive payments {best['positive_share']:.0%} (below {MIN_POSITIVE_SHARE:.0%})")
     elif "apr_oi_weighted_known_pct" in f:
         # 履歴が無いとき：取引所ごとの間隔で年率に直し、建玉加重と中央値の小さい方（控えめな方）で判定する
         a1, a2 = f.get("apr_oi_weighted_known_pct"), f.get("apr_median_known_pct")
         if a1 is None or a2 is None or f.get("apr_coverage_oi_share", 0) < MIN_COVERAGE:
-            soft.append(f"間隔の分かる市場が建玉の {MIN_COVERAGE:.0%} 未満（{f.get('apr_coverage_oi_share', 0):.0%}）で年率を出せない")
+            soft.append(f"markets with a known payment interval are below {MIN_COVERAGE:.0%} of open interest ({f.get('apr_coverage_oi_share', 0):.0%}), so no APR")
         else:
             apr = min(a1, a2)
             if apr < MIN_APR_PCT:
-                soft.append(f"年率（控えめな方）{apr:+.1f}% が {MIN_APR_PCT:g}% 未満" + negative_note(apr))
+                soft.append(f"APR (conservative) {apr:+.1f}% is below {MIN_APR_PCT:g}%" + negative_note(apr))
     else:  # 間隔の情報が無い古いデータ：8時間と仮定
         rate = min(f["median_pct"], f["oi_weighted_pct"]) if f.get("oi_weighted_pct") is not None else f["median_pct"]
         apr = annualized_pct(rate)
         if rate < MIN_CARRY_PCT_PER_8H:
-            soft.append(f"資金調達率（中央値と建玉加重の小さい方）{rate:+.4f}%/8h（年 {apr:+.1f}%）が {MIN_CARRY_PCT_PER_8H}% 未満" +
+            soft.append(f"funding rate (lower of median and OI-weighted) {rate:+.4f}%/8h ({apr:+.1f}% APR) is below {MIN_CARRY_PCT_PER_8H}%" +
                         negative_note(apr))
     if (o.get("liquidity_top3_usd") or 0) < MIN_LIQ_TOP3_USD:
-        soft.append(f"DEX の流動性（上位3）が ${MIN_LIQ_TOP3_USD:,.0f} 未満")
+        soft.append(f"DEX liquidity (top 3) below ${MIN_LIQ_TOP3_USD:,.0f}")
     if f.get("n_exchanges", 0) < MIN_EXCHANGES:
-        soft.append(f"無期限のある取引所が {MIN_EXCHANGES} か所未満")
+        soft.append(f"fewer than {MIN_EXCHANGES} exchanges list the perpetual")
     if o.get("top10_pct") and o["top10_pct"] > MAX_TOP10_PCT:
-        soft.append(f"上位10の保有が {MAX_TOP10_PCT}% 超")
+        soft.append(f"top 10 holders own over {MAX_TOP10_PCT}%")
     if bridged and (o.get("mint_authority") == "yes" or (o.get("gt_score") or 100) < MIN_GT_SCORE):
-        soft.append(f"橋渡しの銘柄（ほかに {', '.join(item['other_chains'][:3])} にも住所）。発行の権限・点数は橋の仕組みの物として除外にしない")
+        soft.append(f"bridged token (also has addresses on {', '.join(item['other_chains'][:3])}); mint authority and score belong to the bridge, so not excluded")
     if soft:
-        return "様子見", soft
-    head = (f"{venue} の過去{hist.get('days')}日の年率 {apr:+.1f}%（実際に払われた率、正の回 {hv[venue]['positive_share']:.0%}）" if venue
-            else f"年率（取引所ごとの間隔で直した、建玉加重と中央値の小さい方）{apr:+.1f}%" if rate is None
-            else f"資金調達率（中央値と建玉加重の小さい方）{rate:+.4f}%/8h（年 {apr:+.1f}%、8時間ごとと仮定）")
-    return "候補", [head,
-                   f"DEX 流動性（上位3）${o['liquidity_top3_usd']/1e6:.1f}M", f"取引所 {f['n_exchanges']} か所"]
+        return "watch", soft
+    head = (f"{venue} past-{hist.get('days')}-day APR {apr:+.1f}% (actually paid, {hv[venue]['positive_share']:.0%} of payments positive)" if venue
+            else f"APR (annualized with each exchange's interval, lower of OI-weighted and median) {apr:+.1f}%" if rate is None
+            else f"funding rate (lower of median and OI-weighted) {rate:+.4f}%/8h ({apr:+.1f}% APR, assuming every 8 hours)")
+    return "candidate", [head,
+                        f"DEX liquidity (top 3) ${o['liquidity_top3_usd']/1e6:.1f}M", f"{f['n_exchanges']} exchanges"]

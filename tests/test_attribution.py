@@ -33,8 +33,8 @@ class AttributionTest(unittest.TestCase):
 
     def test_cost_line_unchanged_shape(self):
         line = memo._cost_line(ITEM)
-        self.assertTrue(line.startswith("- 費用の見込み（bybit の過去7日の年率 +30.0% が続くと仮定）"))
-        self.assertIn("前提", line)
+        self.assertTrue(line.startswith("- Cost estimate (assuming bybit's past-7-day APR of +30.0% continues)"))
+        self.assertIn("Assumptions", line)
 
     def test_agent_payload_carries_cost_and_attribution(self):
         with tempfile.TemporaryDirectory() as tmp:

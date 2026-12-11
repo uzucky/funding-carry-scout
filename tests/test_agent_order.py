@@ -18,13 +18,13 @@ class AgentOrderTest(unittest.TestCase):
         for p in paths:
             _, rows = build_payload(p)
             classes = [r["class"] for r in rows]
-            self.assertNotIn("除外", classes)
+            self.assertNotIn("exclude", classes)
             seen_watch = False
             for c in classes:
-                if c == "様子見":
+                if c == "watch":
                     seen_watch = True
-                elif c == "候補":
-                    self.assertFalse(seen_watch, f"{os.path.basename(p)}: 様子見の後に候補がある")
+                elif c == "candidate":
+                    self.assertFalse(seen_watch, f"{os.path.basename(p)}: candidate after watch")
 
 
 if __name__ == "__main__":

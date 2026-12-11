@@ -48,11 +48,11 @@ class ConfigWiringTest(unittest.TestCase):
               "history": {"days": 7, "bybit": {"apr_pct": 21.9, "positive_share": 1.0}}}
         old = (j.MIN_APR_PCT, j.MIN_LIQ_TOP3_USD)
         try:
-            self.assertEqual(j.judge(it)[0], "様子見")  # 既定の $1M に届かない
+            self.assertEqual(j.judge(it)[0], "watch")  # 既定の $1M に届かない
             j.MIN_LIQ_TOP3_USD = 500_000
-            self.assertEqual(j.judge(it)[0], "候補")
+            self.assertEqual(j.judge(it)[0], "candidate")
             j.MIN_APR_PCT = 25.0
-            self.assertEqual(j.judge(it)[0], "様子見")
+            self.assertEqual(j.judge(it)[0], "watch")
         finally:
             j.MIN_APR_PCT, j.MIN_LIQ_TOP3_USD = old
 

@@ -117,12 +117,12 @@ def main(limit=250, max_onchain=60):
     # 12/10：ファイルやパイプへ出すときも進み具合が1行ずつ見えるように（鍵なしでは10分以上かかり、何も出ないと止まって見えた）
     sys.stdout.reconfigure(line_buffering=True)
     at = sources.now_iso()
-    print(f"取得時刻 {at} / COINGECKO_API_KEY：{sources.key_status()}")
+    print(f"Fetched at {at} / COINGECKO_API_KEY: {sources.key_status()}")
     cands = solana_candidates(limit)
-    print(f"Solana の住所がある候補：{len(cands)}")
+    print(f"Tokens with a Solana address: {len(cands)}")
     nap(3)
     rows = perps_for([c["coin_id"] for c in cands])
-    print(f"/derivatives：{len(rows)} 行")
+    print(f"/derivatives: {len(rows)} rows")
     by = {}
     for r in rows:
         by.setdefault(r["coin_id"], []).append(r)
@@ -132,7 +132,7 @@ def main(limit=250, max_onchain=60):
         f = summarize_funding(by.get(c["coin_id"], []), iv)
         if f:
             items.append({**c, "funding": f})
-    print(f"無期限がある銘柄：{len(items)}")
+    print(f"Tokens with a perpetual: {len(items)}")
     items.sort(key=lambda x: x["funding"]["total_oi_usd"], reverse=True)
     for it in items[:max_onchain]:
         try:
@@ -143,15 +143,15 @@ def main(limit=250, max_onchain=60):
         a1, a2 = f.get("apr_oi_weighted_known_pct"), f.get("apr_median_known_pct")
         if a1 is not None and a2 is not None and max(a1, a2) >= 10:  # 年率が高めの物だけ履歴を見る
             it["history"] = history.for_item(it, iv)
-        print(f"  {it['symbol']:8} funding中央 {it['funding']['median_pct']:+.4f}% 取引所 {it['funding']['n_exchanges']:3}"
-              f" DEX流動性上位3 ${it['onchain'].get('liquidity_top3_usd', 0)/1e6:8.2f}M gt_score {it['onchain'].get('gt_score')}")
+        print(f"  {it['symbol']:8} funding median {it['funding']['median_pct']:+.4f}% exchanges {it['funding']['n_exchanges']:3}"
+              f" DEX liquidity top3 ${it['onchain'].get('liquidity_top3_usd', 0)/1e6:8.2f}M gt_score {it['onchain'].get('gt_score')}")
     os.makedirs("data", exist_ok=True)
     path = f"data/step2-{at[:19].replace(':', '')}.json"
     json.dump({"fetched_at": at, "key": sources.key_status(), "outlier_abs_pct": OUTLIER_ABS_PCT,
                "sources": {"candidates": "CoinGecko /coins/markets category=solana-ecosystem + /coins/list include_platform",
                            "funding": "CoinGecko /derivatives", "onchain": sources.onchain_base()},
                "items": items}, open(path, "w"), ensure_ascii=False, indent=1)
-    print(f"保存：{path}")
+    print(f"Saved: {path}")
 
 
 if __name__ == "__main__":

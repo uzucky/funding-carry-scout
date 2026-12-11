@@ -31,7 +31,7 @@ def build_payload(path):
         if "onchain" not in it:
             continue
         k, why = judge(it)
-        if k == "除外":
+        if k == "exclude":
             continue
         f = {x: it["funding"].get(x) for x in ("n_exchanges", "total_oi_usd", "apr_oi_weighted_known_pct",
                                                 "apr_median_known_pct", "apr_coverage_oi_share")}
@@ -39,7 +39,7 @@ def build_payload(path):
                      "history_7d": it.get("history"), "onchain": it["onchain"], "other_chains": it.get("other_chains"),
                      "cost_estimate": cost_summary(it)})
     # 指示文は「候補を先に」と頼むので、並びもそれに合わせる（同じ分類の中は step2 の並びのまま）
-    order = {"候補": 0, "様子見": 1}
+    order = {"candidate": 0, "watch": 1}
     rows.sort(key=lambda r: order.get(r["class"], 2))
     return d["fetched_at"], rows
 
@@ -47,18 +47,18 @@ def build_payload(path):
 def main():
     path = sorted(glob.glob("data/step2-*.json"))[-1]
     at, rows = build_payload(path)
-    user = f"Data fetched at {at}. Write a short note per token (Japanese, 3-5 sentences each), candidates first.\n\n" + \
+    user = f"Data fetched at {at}. Write a short note per token (English, 3-5 sentences each), candidates first.\n\n" + \
         json.dumps({"attribution": ATTRIBUTION, "tokens": rows}, ensure_ascii=False, indent=1)
     os.makedirs("out", exist_ok=True)
     stem = os.path.basename(path).replace("step2-", "").replace(".json", "")
     open(f"out/agent-prompt-{stem}.md", "w").write(f"# system\n\n{SYSTEM}\n\n# user\n\n{user}\n")
-    print(f"指示文：out/agent-prompt-{stem}.md（{len(rows)} 銘柄）")
+    print(f"Prompt: out/agent-prompt-{stem}.md ({len(rows)} tokens)")
     if "--run" not in sys.argv:
-        print("API は呼んでいない（--run を付けると呼ぶ）")
+        print("The API was not called (add --run to call it)")
         return
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
-        print("ANTHROPIC_API_KEY が無いので呼ばない")
+        print("ANTHROPIC_API_KEY is not set, so the API is not called")
         return
     body = json.dumps({"model": MODEL, "max_tokens": 4000, "system": SYSTEM,
                        "messages": [{"role": "user", "content": user}]}).encode()
@@ -68,7 +68,7 @@ def main():
         res = json.loads(r.read().decode())
     text = "".join(c.get("text", "") for c in res.get("content", []))
     open(f"out/agent-notes-{stem}.md", "w").write(text)
-    print(f"説明：out/agent-notes-{stem}.md")
+    print(f"Notes: out/agent-notes-{stem}.md")
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ def _parse_venues(raw):
                 raise ValueError
             out[name.strip().lower()] = v
         except ValueError:
-            _warn(f"SCOUT_CEX_TAKER_BY_VENUE の「{part}」が読めないので飛ばす")
+            _warn(f"SCOUT_CEX_TAKER_BY_VENUE: cannot read \"{part}\", skipped")
     return out
 
 
@@ -69,7 +69,7 @@ def load(env=None):
             if v < 0:
                 raise ValueError
         except ValueError:
-            _warn(f"{name}={raw!r} が読めないので既定 {DEFAULTS[key]} を使う")
+            _warn(f"{name}={raw!r} cannot be read; using the default {DEFAULTS[key]}")
             continue
         cfg[key] = v
         cfg["overridden"].append(name)

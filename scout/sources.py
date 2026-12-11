@@ -69,10 +69,10 @@ def key_status():
     """鍵の有無だけを返す（値は出さない）。"""
     raw = os.environ.get("COINGECKO_API_KEY", "").strip()
     if not raw:
-        return "なし（鍵なしの公開 API で動かす）"
+        return "none (runs on the public API without a key)"
     if not _valid_key():
-        return "あるが鍵の形ではない（仮の文字の見込み。鍵なしの公開 API で動かす）"
-    return f"あり（{_plan()}）"
+        return "present but not key-shaped (likely a placeholder; runs on the public API without a key)"
+    return f"set ({_plan()})"
 
 
 def mexc_funding(symbol):

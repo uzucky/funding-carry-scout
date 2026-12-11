@@ -45,8 +45,8 @@ class TestPools(unittest.TestCase):
     def test_memo_lines(self):
         _, dropped = split_by_price([pool("KAI / V", "quote", 1.30, 99_182_802, 0, "virtuals-solana")], ADDR, 0.2719)
         L = dropped_pool_lines([{"symbol": "VIRTUAL", "onchain": {"pools_dropped_price": dropped}}])
-        self.assertTrue(L[0].startswith("## 流動性から外したプール"))
-        self.assertIn("VIRTUAL：KAI / V（virtuals-solana）", L[2])
+        self.assertTrue(L[0].startswith("## Pools dropped from liquidity"))
+        self.assertIn("VIRTUAL: KAI / V (virtuals-solana)", L[2])
         self.assertEqual(dropped_pool_lines([{"symbol": "X", "onchain": {}}]), [])
 
 

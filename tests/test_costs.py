@@ -33,10 +33,10 @@ class CostsTest(unittest.TestCase):
         self.assertAlmostEqual(breakeven_days(10_000, 2_000_000, 26.1, "bybit"), 36.5)
 
     def test_pool_kind(self):
-        self.assertEqual(pool_kind("raydium-clmm"), "集中流動性")
-        self.assertEqual(pool_kind("meteora-dlmm-pro"), "集中流動性")
-        self.assertEqual(pool_kind("raydium"), "分からない")
-        self.assertEqual(pool_kind("orca"), "分からない")
+        self.assertEqual(pool_kind("raydium-clmm"), "concentrated")
+        self.assertEqual(pool_kind("meteora-dlmm-pro"), "concentrated")
+        self.assertEqual(pool_kind("raydium"), "unknown")
+        self.assertEqual(pool_kind("orca"), "unknown")
 
 class SourceTest(unittest.TestCase):
     """先物の手数料の出どころを、確かめた値・設定で変えた値・分からないときの値で分けて出す（決定2）。"""
@@ -64,22 +64,22 @@ class SourceTest(unittest.TestCase):
 
     def test_assumptions_text(self):
         t = costs.assumptions_text("bybit")
-        self.assertIn("DEX 0.250%（既定・仮の値）", t)
-        self.assertIn("先物 0.055%（bybit、取引所の実際の値・公開ページで確かめた）", t)
-        self.assertIn("往復", t)
+        self.assertIn("DEX 0.250% (default, provisional)", t)
+        self.assertIn("perp 0.055% (bybit, exchange's own rate, checked on its public fee page)", t)
+        self.assertIn("round trip", t)
         costs.DEX_FEE = 0.003
         costs.CEX_TAKER_BY_VENUE["bybit"] = 0.0011
         t = costs.assumptions_text("bybit")
         self.assertIn("SCOUT_DEX_FEE_PCT", t)
         self.assertIn("SCOUT_CEX_TAKER_BY_VENUE", t)
-        self.assertNotIn("確かめた", t)
+        self.assertNotIn("checked", t)
 
     def test_memo_settings_line(self):
         from scout import memo
         line = memo.settings_line({"overridden": []})
-        self.assertIn("年率の下限 15%", line)
+        self.assertIn("min APR 15%", line)
         self.assertIn("bybit 0.055%", line)
-        self.assertIn("なし（すべて既定）", line)
+        self.assertIn("none (all defaults)", line)
         self.assertIn("SCOUT_DEX_FEE_PCT", memo.settings_line({"overridden": ["SCOUT_DEX_FEE_PCT"]}))
 
 

@@ -28,16 +28,16 @@ CONCENTRATED = {"raydium-clmm", "pancakeswap-v3-solana", "saros-dlmm", "meteora-
 
 def pool_kind(dex_id):
     if dex_id in CONCENTRATED:
-        return "集中流動性"
-    return "分からない"
+        return "concentrated"
+    return "unknown"
 
 
 # 先物の手数料の出どころ（決定2：各結果の横に前提を出す）
 SOURCE_LABEL = {
-    "verified": "取引所の実際の値・公開ページで確かめた",
-    "override": "SCOUT_CEX_TAKER_BY_VENUE で変えた値",
-    "fallback": "取引所の値が分からないときの既定",
-    "fallback_override": "取引所の値が分からないときの値・SCOUT_CEX_TAKER_PCT で変えた",
+    "verified": "exchange's own rate, checked on its public fee page",
+    "override": "value set via SCOUT_CEX_TAKER_BY_VENUE",
+    "fallback": "default used when the exchange's rate is unknown",
+    "fallback_override": "value used when the exchange's rate is unknown, set via SCOUT_CEX_TAKER_PCT",
 }
 
 
@@ -65,9 +65,9 @@ def assumptions_text(venue=None):
     """各結果の横に出す前提の1行（決定2）。"""
     d, d_default = dex_fee_source()
     c, src = cex_taker_source(venue)
-    dex_note = "既定・仮の値" if d_default else "SCOUT_DEX_FEE_PCT で変えた値"
-    return (f"前提：DEX {d*100:.3f}%（{dex_note}）×2回、先物 {c*100:.3f}%（{venue or '取引所不明'}、"
-            f"{SOURCE_LABEL[src]}）×2回、入りと出の往復")
+    dex_note = "default, provisional" if d_default else "value set via SCOUT_DEX_FEE_PCT"
+    return (f"Assumptions: DEX {d*100:.3f}% ({dex_note}) x2, perp {c*100:.3f}% ({venue or 'exchange unknown'}, "
+            f"{SOURCE_LABEL[src]}) x2, round trip (entry and exit)")
 
 
 def round_trip_cost_frac(notional_usd, top_pool_liq_usd, venue=None):
