@@ -66,10 +66,6 @@ def detail_html(d, k, why, it):
             rest += "."
             assumptions = f'<div class="assume">Assumptions: {linkify(a)}</div>'
         items.append(f'<dt>{html.escape(label)}</dt><dd>{qual}{linkify(rest)}{assumptions}</dd>')
-    addr = it.get("solana_address")
-    if addr:  # 公開の GeckoTerminal のページ（鍵なしで開ける。API の URL は鍵が要る）
-        pub = f"https://www.geckoterminal.com/solana/tokens/{addr}"
-        items.append(f'<dt>View on GeckoTerminal</dt><dd><a href="{html.escape(pub)}">{html.escape(pub)}</a></dd>')
     reasons = "".join(f"<li>{html.escape(w)}</li>" for w in why)
     note = ("" if k != "exclude" else
             '<p class="muted">The Markdown memo has no source section for excluded tokens; these lines use the same functions.</p>')
@@ -83,11 +79,11 @@ def build(path=None):
     summary = memo.summary_lines(d, rows)
     run_info = [s for s in summary if s.split(":")[0] in ("Settings", "Sources", "Outliers")]
 
-    cards = [("candidate", count["candidate"], "Candidate", "passed every check: APR actually paid, liquidity, exchanges, holders, safety"),
-             ("watch", count["watch"], "Watch", "passed safety; at least one other check fell short (see Reasons)"),
+    cards = [("candidate", count["candidate"], "Candidate", "passed every check: APR, liquidity, exchanges, holders; no safety red flag found (unknown safety values are not counted as failures)"),
+             ("watch", count["watch"], "Watch", "no hard exclusion, but at least one check fell short (see Reasons); also bridged tokens with a low GT score or mint authority, and tokens with no Solana-side data"),
              ("exclude", count["exclude"], "Exclude", "failed a safety check, GT score, or DEX liquidity under $100,000"),
              ("neg", n_neg, "Negative funding", "of the watch tokens; the reverse trade is not covered"),
-             ("plain", len(rows), "Universe", "tokens with Solana DEX spot and a perpetual future")]
+             ("plain", len(rows), "Universe", "top 60 by perpetual open interest among Solana tokens with DEX spot and a perpetual future")]
     cards_html = "".join(
         f'<div class="card {c}" data-count="{c}"><div class="n">{n}</div><div class="t">{html.escape(t)}</div>'
         f'<div class="s">{html.escape(s)}</div></div>' for c, n, t, s in cards)
@@ -215,7 +211,7 @@ dt{font-weight:600;color:#3b4352} dd{margin:0;overflow-wrap:anywhere}
 section h2{font-size:19px;margin:26px 0 8px}
 .dropped{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 30px;margin:0}
 .dropped li{margin:2px 0} .src{font-size:13.5px}
-footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:0 40px;
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 12px rgba(0,0,0,.06);border-top:1px solid var(--line);padding:0 40px;
  box-shadow:0 -2px 8px rgba(20,30,50,.05)}
 footer .attr{margin:9px 0} footer .na{font-weight:600;color:#9a5a12}
 @media (max-width:900px){body{padding:16px 14px 90px}.cards{grid-template-columns:repeat(2,1fr)}

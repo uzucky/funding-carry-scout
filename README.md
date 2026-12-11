@@ -4,6 +4,8 @@ A read-only research tool for the **Trading & Financial Markets** track. It comb
 
 **What it is not:** it does not trade, place orders, log in to exchanges, or connect a wallet. It does not recommend buying or selling, and it does not claim profits. Its goal is to get the numbers right and make the risks visible: fees, slippage, thin liquidity, unstable or negative funding, and unknown payment intervals. **Nothing here is financial advice.**
 
+**Demo video (2:48):** _link added at submission_ — the same file is in the repo at [`docs/video/demo-draft.mp4`](docs/video/demo-draft.mp4).
+
 日本語の説明：[README.ja.md](README.ja.md)
 
 ## Try it in 10 seconds (no key, no network)
@@ -29,11 +31,12 @@ python3 scout/step1_funding.py     # BTC / ETH / SOL funding rates (CoinGecko) +
 python3 scout/step1b_intervals.py  # funding payment interval per exchange (exchange public APIs)
 python3 scout/step2_universe.py    # Solana tokens x perpetuals x DEX liquidity/safety
 python3 scout/memo.py              # classify and write out/memo-*.md
+python3 scout/html_view.py         # same memo as one offline web page: out/memo-*.html
 python3 scout/agent.py             # write the Claude prompt to out/agent-prompt-*.md (no API call)
 python3 -m unittest discover -s tests
 ```
 
-- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our tests on 2026-12-10 and again on 2026-12-11 (fresh clone, all steps, 51 tests passing). It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
+- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our tests on 2026-12-10 and again on 2026-12-11 (fresh clone, all steps; the suite had 51 tests then and has 61 now, all passing on 2026-12-11). It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
 - **With a key:** `COINGECKO_PLAN=auto` (default) calls `/ping` on the Pro endpoint and picks Pro or Demo.
 - **Claude API is optional.** `scout/agent.py` only writes a prompt by default. It calls the Anthropic API only when you pass `--run` **and** `ANTHROPIC_API_KEY` is set.
 
@@ -110,7 +113,7 @@ The five candidates, copied from that memo. "Candidate" means "worth a closer lo
 | BAN | Binance +29.2% | $2.05M | 2.62% | about 33 | 0.050% (fallback) |
 | ARC | Bybit +43.0% | $2.36M | 2.33% | about 20 | 0.055% (Bybit public page) |
 | ZEREBRO | Binance +34.3% | $2.08M | 2.54% | about 27 | 0.050% (fallback) |
-| STONK | Bybit +19.9% | $2.43M | 4.63% | about 85 | 0.055% (Bybit public page) |
+| STONK | Bybit +19.9% | $2.43M | 4.74% | about 87 | 0.110% (Bybit Innovation Zone, public page) |
 
 Data provided by [CoinGecko](https://www.coingecko.com) (funding, open interest). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) via CoinGecko API (DEX liquidity). 7-day paid funding: Binance / Bybit public APIs. DEX fee 0.25% per side in every row.
 
@@ -126,13 +129,15 @@ The wording follows the approved phrases in CoinGecko's [attribution guide](http
 
 Each image shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them (the web view also prints it above and below the table and in a fixed footer). Not trade advice. No numbers were typed by hand: images 2 and 3 are cut from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py); image 1 is the web view rendered by [`docs/screenshots/render_web.py`](docs/screenshots/render_web.py).
 
-**1. Web view** — `python3 scout/html_view.py` writes `out/memo-<stamp>.html`: one offline page, no external assets. Count cards, settings, the classification table (click a header to sort, filter by class, click a token for its sources, 7-day history, cost estimate and safety). It uses the same functions as the Markdown memo, and `tests/test_html_view.py` checks that every number matches. Open it with `open out/memo-2026-12-10T180634.html` (macOS) or any browser.
+**1. Web view** — `python3 scout/html_view.py` writes `out/memo-<stamp>.html`: one offline page, no external assets. Count cards, settings, the classification table (click a header to sort, filter by class, click a token for its sources, 7-day history, cost estimate and safety). It uses the same functions as the Markdown memo, and `tests/test_html_view.py` checks that the counts and every number in the table match. Open it with `open out/memo-2026-12-10T180634.html` (macOS) or any browser.
 
 ![Web view: counts, settings, classification table](docs/screenshots/05-web-view.png)
 
 **2. One candidate** — funding source, Solana address (GeckoTerminal), 7-day paid funding, cost estimate with its assumptions, safety.
 
 ![Token section for ZEREBRO](docs/screenshots/03-token-section.png)
+
+_Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)_
 
 **3. Agent prompt** — the rules given to Claude (only given numbers, cite sources, no trade advice). The Claude API is not called by default.
 
@@ -143,6 +148,8 @@ Each image shows CoinGecko / GeckoTerminal data, so the attribution above applie
 - Funding is a snapshot plus a 7-day history; it can change or flip sign at any time.
 - Slippage uses a constant-product approximation; concentrated-liquidity pools are only flagged. The pool type of the candidates' largest pools (Raydium, Orca) was not confirmed.
 - Fees for exchanges other than Bybit and Hyperliquid use the 0.05% fallback unless you set them.
+- Bybit perpetuals in its Innovation Zone pay a higher taker fee (0.110% at VIP 0, public fee page). Which tokens are in it comes from Bybit's instruments API (`data/bybit-innovation.json`, written by `step1b_intervals.py`). The demo list was fetched on 2026-12-11, a day after the 2026-12-10 snapshot; STONK is in it.
+- Safety values that GeckoTerminal does not report (honeypot, mint or freeze authority shown as `unknown`, top-10 holder share missing) are not treated as failures. All five demo candidates show `honeypot unknown`. "Candidate" means no red flag was found, not that the token was proven safe.
 - Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). In the demo run, 13 of the 31 watch tokens have negative funding (memo summary line); the memo and prompt were regenerated from the same 18:06 snapshot on 2026-12-11, so every number is unchanged.
 - Transfer costs between the DEX and the exchange, margin requirements and liquidation risk on the short leg are not modeled.
 - The 50% pool price limit is a fixed value; a small pool with a correct price can be dropped, which errs toward showing less liquidity.
@@ -151,7 +158,7 @@ Each image shows CoinGecko / GeckoTerminal data, so the attribution above applie
 ## Repository layout
 
 - `scout/` — the tool: `step1_funding.py`, `step1b_intervals.py`, `step2_universe.py` (fetching), `sources.py` (API access), `intervals.py` (payment intervals), `history.py` (7-day history), `pools.py` (pool sanity check), `judge.py` (classification), `costs.py`, `config.py`, `memo.py`, `html_view.py` (web view), `agent.py`
-- `tests/` — unit tests (judge, costs, history, config, pools, attribution, agent prompt order, web view matches the memo); 59 tests, no network
+- `tests/` — unit tests (judge, costs, history, config, pools, attribution, agent prompt order, web view matches the memo, Bybit Innovation Zone fee); 61 tests, no network
 - `data/` — fetched snapshots used to build the memo (`data/raw/` is not committed)
 - `out/` — generated memos and agent prompts
 - `docs/src/` — excerpts of the API docs and fee pages we relied on

@@ -48,11 +48,11 @@ def cost_summary(it):
     apr = best["apr_pct"]
     sizes = []
     for n in (1_000, 10_000):
-        c = costs.round_trip_cost_frac(n, liq, venue)
-        d = costs.breakeven_days(n, liq, apr, venue)
+        c = costs.round_trip_cost_frac(n, liq, venue, it.get("symbol"))
+        d = costs.breakeven_days(n, liq, apr, venue, it.get("symbol"))
         sizes.append({"notional_usd": n, "round_trip_pct": round(c * 100, 2),
                       "breakeven_days": None if d is None else round(d)})
-    notes = [costs.assumptions_text(venue)]
+    notes = [costs.assumptions_text(venue, it.get("symbol"))]
     iv = best.get("interval_h_observed")
     if iv:
         notes.append(f"Payment interval in the history: every {iv} hours")
@@ -107,7 +107,7 @@ def settings_line(cfg=None):
     venues = ", ".join(f"{k} {v*100:.3f}%" for k, v in sorted(costs.CEX_TAKER_BY_VENUE.items()))
     ov = ", ".join(cfg.get("overridden") or []) or "none (all defaults)"
     return (f"- Settings: min APR {judge_mod.MIN_APR_PCT:g}%; min DEX liquidity (top 3) ${judge_mod.MIN_LIQ_TOP3_USD:,.0f}; "
-            f"DEX fee {costs.DEX_FEE*100:.3f}%; perp taker fee {venues} (other exchanges {costs.CEX_TAKER*100:.3f}%). "
+            f"DEX fee {costs.DEX_FEE*100:.3f}%; perp taker fee {venues}, Bybit Innovation Zone {costs.BYBIT_INNOVATION_TAKER*100:.3f}% (other exchanges {costs.CEX_TAKER*100:.3f}%). "
             f"Changed via environment variables: {ov}")
 
 
@@ -163,15 +163,19 @@ def gt_info_url(d, it):
     return f"{d['sources']['onchain']}/networks/solana/tokens/{it['solana_address']}/info"
 
 
+def _v(x):
+    return "unknown" if x is None else x
+
+
 def token_lines(d, k, why, it):
     """銘柄ごとの出典の箇条書き（先頭の "- " なし）。"""
     f, o = it["funding"], it["onchain"]
     return [f"Funding rate: CoinGecko /derivatives?coin_ids={it['coin_id']}. Largest-OI market {f['top_oi_market']} {f['top_oi_symbol']}: {f['top_oi_rate_pct']:+.4f}%",
-            f"Solana address: {it['solana_address']} (GeckoTerminal: {gt_info_url(d, it)})",
+            f"Solana address: {it['solana_address']} (GeckoTerminal: https://www.geckoterminal.com/solana/tokens/{it['solana_address']} ; API: {gt_info_url(d, it)})",
             f"Largest pool (GeckoTerminal): {o.get('top_pool')} / pools: {o.get('n_pools')} / DEX 24h volume ${(o.get('dex_volume_24h_usd') or 0)/1e6:,.2f}M",
             "Past-7-day APR (rates actually paid; exchange public APIs): " + (", ".join(f"{k} {v['apr_pct']:+.1f}% ({v['n']} payments, {v['positive_share']:.0%} positive)" for k, v in (it.get("history") or {}).items() if isinstance(v, dict) and v.get("apr_pct") is not None) or "not checked"),
             _cost_line(it, why)[2:],
-            f"Safety (GeckoTerminal): mint {o.get('mint_authority')}, freeze {o.get('freeze_authority')}, honeypot {o.get('is_honeypot')}, top 10 holders {o.get('top10_pct')}%"]
+            f"Safety (GeckoTerminal): mint {_v(o.get('mint_authority'))}, freeze {_v(o.get('freeze_authority'))}, honeypot {_v(o.get('is_honeypot'))}, top 10 holders " + (f"{o.get('top10_pct')}%" if o.get('top10_pct') is not None else "unknown") + " (unknown values are not treated as failures)"]
 
 
 def main():

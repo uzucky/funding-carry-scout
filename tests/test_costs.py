@@ -83,5 +83,26 @@ class SourceTest(unittest.TestCase):
         self.assertIn("SCOUT_DEX_FEE_PCT", memo.settings_line({"overridden": ["SCOUT_DEX_FEE_PCT"]}))
 
 
+
+class InnovationZoneTest(unittest.TestCase):
+    def test_innovation_symbol_uses_higher_fee(self):
+        old = costs.BYBIT_INNOVATION
+        try:
+            costs.BYBIT_INNOVATION = {"STONK"}
+            self.assertEqual(costs.cex_taker_source("bybit", "STONK"), (0.0011, "verified_innovation"))
+            self.assertEqual(costs.cex_taker_source("bybit", "ARC"), (0.00055, "verified"))
+            self.assertEqual(costs.cex_taker_source("binance", "STONK"), (0.0005, "fallback"))
+        finally:
+            costs.BYBIT_INNOVATION = old
+
+    def test_missing_list_is_flagged(self):
+        old = costs.BYBIT_INNOVATION
+        try:
+            costs.BYBIT_INNOVATION = None
+            self.assertEqual(costs.cex_taker_source("bybit", "ARC"), (0.00055, "verified_zone_unknown"))
+            self.assertIn("Innovation Zone (0.110%) not checked", costs.assumptions_text("bybit", "ARC"))
+        finally:
+            costs.BYBIT_INNOVATION = old
+
 if __name__ == "__main__":
     unittest.main()

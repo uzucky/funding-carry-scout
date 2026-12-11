@@ -1,6 +1,6 @@
 # Screenshots (2–4, for the submission README)
 
-Taken 2026-12-10 (retaken 18時台) from `out/*-2026-12-10T180634.md` with `python3 docs/screenshots/render.py` (needs Google Chrome; standard library only). The script cuts line ranges from the generated files, renders them as HTML and screenshots them with headless Chrome, so no numbers are typed by hand. To retake after a new run, change `STAMP` in the script.
+Taken 2026-12-10 (retaken in the evening) from `out/*-2026-12-10T180634.md` with `python3 docs/screenshots/render.py` (needs Google Chrome; standard library only). The script cuts line ranges from the generated files, renders them as HTML and screenshots them with headless Chrome, so no numbers are typed by hand. To retake after a new run, change `STAMP` in the script.
 
 Shots:
 1. `01-memo-summary.png` — top of `out/memo-*.md`: attribution line, settings line, counts (candidate / watch / exclude).

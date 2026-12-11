@@ -20,14 +20,14 @@ def get(url, data=None):
 def binance():
     adj = {x["symbol"]: x["fundingIntervalHours"] for x in get("https://fapi.binance.com/fapi/v1/fundingInfo")}
     # fundingInfo に載っていない銘柄は 8 時間と見なす【未確認：Binance の文書で確かめていない】
-    return {s: (adj.get(f"{s}USDT", 8), "fundingInfo に" + ("あり" if f"{s}USDT" in adj else "無し→既定8h")) for s in SYMS}
+    return {s: (adj.get(f"{s}USDT", 8), "in fundingInfo" if f"{s}USDT" in adj else "not in fundingInfo -> default 8h") for s in SYMS}
 
 
 def bybit():
     out = {}
     for s in SYMS:
         x = get(f"https://api.bybit.com/v5/market/instruments-info?category=linear&symbol={s}USDT")["result"]["list"][0]
-        out[s] = (int(x["fundingInterval"]) / 60, "fundingInterval（分）")
+        out[s] = (int(x["fundingInterval"]) / 60, "fundingInterval (minutes)")
     return out
 
 
@@ -41,11 +41,23 @@ def okx():
 
 def gate():
     return {s: (get(f"https://api.gateio.ws/api/v4/futures/usdt/contracts/{s}_USDT")["funding_interval"] / 3600,
-                "funding_interval（秒）") for s in SYMS}
+                "funding_interval (seconds)") for s in SYMS}
 
 
 def mexc():
-    return {s: (sources.mexc_funding(f"{s}_USDT")["collectCycle"], "collectCycle（時間）") for s in SYMS}
+    return {s: (sources.mexc_funding(f"{s}_USDT")["collectCycle"], "collectCycle (hours)") for s in SYMS}
+
+
+def bybit_innovation():
+    """Bybit USDT perpetuals in the Innovation Zone (symbolType "innovation"); their taker fee is higher
+    (docs/src/fee-bybit.md). Saved to data/bybit-innovation.json and used by scout/costs.py."""
+    coins, cursor = set(), ""
+    while True:
+        r = get("https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000" + (f"&cursor={cursor}" if cursor else ""))["result"]
+        coins |= {x["baseCoin"] for x in r["list"] if x.get("symbolType") == "innovation" and x.get("quoteCoin") == "USDT"}
+        cursor = r.get("nextPageCursor")
+        if not cursor:
+            return sorted(coins)
 
 
 def main():
@@ -58,6 +70,13 @@ def main():
     print(json.dumps(res, ensure_ascii=False, indent=1))
     os.makedirs("data", exist_ok=True)
     json.dump({"fetched_at": sources.now_iso(), "intervals_h": res}, open("data/intervals.json", "w"), ensure_ascii=False, indent=1)
+    try:
+        inn = bybit_innovation()
+        json.dump({"fetched_at": sources.now_iso(), "source": "https://api.bybit.com/v5/market/instruments-info?category=linear (symbolType=innovation)",
+                   "base_coins": inn}, open("data/bybit-innovation.json", "w"), indent=1)
+        print(f"Bybit Innovation Zone: {len(inn)} USDT perpetuals -> data/bybit-innovation.json")
+    except Exception as e:
+        print(f"Bybit Innovation Zone list not fetched: {e!r}"[:200])
 
 
 if __name__ == "__main__":
