@@ -12,6 +12,7 @@ The repo includes the snapshot used for the demo (`data/step2-2026-12-10T180634.
 
 ```
 python3 scout/memo.py data/step2-2026-12-10T180634.json   # → out/memo-2026-12-10T180634.md (candidate 5 / watch 31 / exclude 24)
+python3 scout/html_view.py data/step2-2026-12-10T180634.json   # → out/memo-2026-12-10T180634.html (web view, opens offline)
 python3 -m unittest discover -s tests
 ```
 
@@ -123,21 +124,17 @@ The wording follows the approved phrases in CoinGecko's [attribution guide](http
 
 ### Screenshots
 
-Rendered from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py) (no numbers typed by hand; the caption under each image names the source lines). Each one shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them. Not trade advice.
+Each image shows CoinGecko / GeckoTerminal data, so the attribution above applies to all of them (the web view also prints it above and below the table and in a fixed footer). Not trade advice. No numbers were typed by hand: images 2 and 3 are cut from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T180634.md` by [`docs/screenshots/render.py`](docs/screenshots/render.py); image 1 is the web view rendered by [`docs/screenshots/render_web.py`](docs/screenshots/render_web.py).
 
-**1. Summary** — attribution, settings and counts (candidate / watch / exclude).
+**1. Web view** — `python3 scout/html_view.py` writes `out/memo-<stamp>.html`: one offline page, no external assets. Count cards, settings, the classification table (click a header to sort, filter by class, click a token for its sources, 7-day history, cost estimate and safety). It uses the same functions as the Markdown memo, and `tests/test_html_view.py` checks that every number matches. Open it with `open out/memo-2026-12-10T180634.html` (macOS) or any browser.
 
-![Memo summary: attribution, settings, counts](docs/screenshots/01-memo-summary.png)
+![Web view: counts, settings, classification table](docs/screenshots/05-web-view.png)
 
-**2. Classification table** — first 12 of 60 rows, with the source note under the table.
-
-![Classification table](docs/screenshots/02-memo-table.png)
-
-**3. One candidate** — funding source, Solana address (GeckoTerminal), 7-day paid funding, cost estimate with its assumptions, safety.
+**2. One candidate** — funding source, Solana address (GeckoTerminal), 7-day paid funding, cost estimate with its assumptions, safety.
 
 ![Token section for ZEREBRO](docs/screenshots/03-token-section.png)
 
-**4. Agent prompt** — the rules given to Claude (only given numbers, cite sources, no trade advice). The Claude API is not called by default.
+**3. Agent prompt** — the rules given to Claude (only given numbers, cite sources, no trade advice). The Claude API is not called by default.
 
 ![Agent prompt](docs/screenshots/04-agent-prompt.png)
 
@@ -153,8 +150,8 @@ Rendered from `out/memo-2026-12-10T180634.md` and `out/agent-prompt-2026-12-10T1
 
 ## Repository layout
 
-- `scout/` — the tool: `step1_funding.py`, `step1b_intervals.py`, `step2_universe.py` (fetching), `sources.py` (API access), `intervals.py` (payment intervals), `history.py` (7-day history), `pools.py` (pool sanity check), `judge.py` (classification), `costs.py`, `config.py`, `memo.py`, `agent.py`
-- `tests/` — unit tests (judge, costs, history, config, pools, attribution, agent prompt order); 51 tests, no network
+- `scout/` — the tool: `step1_funding.py`, `step1b_intervals.py`, `step2_universe.py` (fetching), `sources.py` (API access), `intervals.py` (payment intervals), `history.py` (7-day history), `pools.py` (pool sanity check), `judge.py` (classification), `costs.py`, `config.py`, `memo.py`, `html_view.py` (web view), `agent.py`
+- `tests/` — unit tests (judge, costs, history, config, pools, attribution, agent prompt order, web view matches the memo); 59 tests, no network
 - `data/` — fetched snapshots used to build the memo (`data/raw/` is not committed)
 - `out/` — generated memos and agent prompts
 - `docs/src/` — excerpts of the API docs and fee pages we relied on

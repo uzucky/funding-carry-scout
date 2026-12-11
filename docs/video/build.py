@@ -106,9 +106,12 @@ def scenes() -> list[dict]:
         term.append(f'<div{cls}><span class="ps">$</span> {html.escape(ln)}</div>')
     s2 = '<div class="term"><div class="bar"><i></i><i></i><i></i></div>' + "".join(term) + "</div>"
 
-    # 3. Memo top: attribution, settings, counts (everything above the table)
+    # 3. Web view top (docs/screenshots/05-web-view.png, rendered from out/memo-*.html by render_web.py):
+    #    disclaimer, count cards, settings, attribution, first table rows
     t0 = render.find_line(memo, r"^\| Class")
-    s3 = render.md_to_html(memo[:t0])
+    web = ROOT / "docs" / "screenshots" / "05-web-view.png"
+    s3 = (f'<img src="{web.as_uri()}" style="display:block;height:{CONTENT_H - 20}px;width:100%;'
+          f'object-fit:cover;object-position:top center">')
 
     # 4. "Pools dropped from liquidity" heading + the VIRTUAL lines
     p0 = render.find_line(memo, r"^## Pools dropped from liquidity")
@@ -144,8 +147,8 @@ def scenes() -> list[dict]:
          "cap": f"{rm}, lines 1-{r_end + 1} (unedited)"},
         {"name": "02-terminal", "body": s2, "attr": True,
          "cap": f"{rm}, lines {c0 + 1}-{c1} (Quick start commands; run output not shown: no saved log of a run)"},
-        {"name": "03-memo-top", "body": s3, "attr": False,
-         "cap": f"{rmemo}, lines 1-{t0} (unedited)"},
+        {"name": "03-web-view", "body": s3, "attr": True,
+         "cap": "docs/screenshots/05-web-view.png (top), the web view rendered from out/memo-2026-12-10T180634.html"},
         {"name": "04-virtual-pools", "body": s4, "attr": True,
          "cap": f"{rmemo}, lines {p0 + 1} and {v[0] + 1}-{v[-1] + 1} (unedited)"},
         {"name": "05-zerebro", "body": s5, "attr": True,
