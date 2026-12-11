@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:02,933
+Funding Carry Scout is a read-only research tool.
+
+2
+00:00:02,933 --> 00:00:12,467
+It looks for Solana tokens where a funding-rate carry might be worth a closer look: buy spot on a Solana DEX, short the perpetual on one exchange.
+
+3
+00:00:12,467 --> 00:00:16,233
+It never trades, and this is not financial advice.
+
+4
+00:00:16,233 --> 00:00:21,100
+CoinGecko's derivatives endpoint gives funding rates and open interest per exchange.
+
+5
+00:00:21,100 --> 00:00:30,600
+We checked the units against exchange APIs: the rate is a percent per payment, and many smaller tokens on Binance pay every 4 hours, not 8.
+
+6
+00:00:30,600 --> 00:00:36,467
+Treating them as 8-hourly would halve the annual figure, so we use each exchange's real interval.
+
+7
+00:00:36,467 --> 00:00:47,900
+For the 60 Solana tokens with the most perpetual open interest, GeckoTerminal data through the CoinGecko onchain API adds DEX liquidity, pools and safety flags.
+
+8
+00:00:47,900 --> 00:00:56,533
+The memo opens with its data sources and settings: 15% a year, and $1 million of DEX liquidity in the top 3 pools.
+
+9
+00:00:56,533 --> 00:00:59,433
+Both can be changed with environment variables.
+
+10
+00:00:59,433 --> 00:01:05,000
+This run: 5 candidates, 31 to watch, 24 excluded.
+
+11
+00:01:05,000 --> 00:01:06,600
+Checking the numbers matters.
+
+12
+00:01:06,600 --> 00:01:18,500
+One VIRTUAL pool showed $99 million of liquidity, with zero volume in 24 hours, and priced VIRTUAL at $1.30 against CoinGecko's $0.27.
+
+13
+00:01:18,500 --> 00:01:24,133
+Pools more than 50% off CoinGecko's price are now dropped and listed in the memo.
+
+14
+00:01:24,133 --> 00:01:26,400
+Example candidate: ZEREBRO.
+
+15
+00:01:26,400 --> 00:01:38,133
+Over the last 7 days Binance paid +34.3% annualized, positive in all 42 payments; Bybit paid only +11.0%.
+
+16
+00:01:38,133 --> 00:01:42,400
+The trade sits on one exchange, so the tool uses the best one.
+
+17
+00:01:42,400 --> 00:01:51,400
+With $10,000, the round trip costs about 2.54% and breaks even in about 27 days, if that rate continues.
+
+18
+00:01:51,400 --> 00:02:00,167
+The assumptions are printed next to it: a 0.25% DEX fee, a 0.05% fallback futures fee,
+
+19
+00:02:00,167 --> 00:02:05,667
+and a constant-product slippage model for a Raydium pool whose type we did not confirm.
+
+20
+00:02:05,667 --> 00:02:07,733
+Most tokens are not candidates.
+
+21
+00:02:07,733 --> 00:02:12,633
+PNUT's conservative annual funding is only +4.2%.
+
+22
+00:02:12,633 --> 00:02:20,833
+FARTCOIN's is negative, -13.5%, and negative funding cannot be collected with spot bought on a DEX.
+
+23
+00:02:20,833 --> 00:02:31,233
+Claude is optional: it runs only with --run and an API key, using only these numbers, citing a source for each claim, and never giving trade advice.
+
+24
+00:02:31,233 --> 00:02:33,200
+Data provided by CoinGecko.
+
+25
+00:02:33,200 --> 00:02:35,867
+On-chain data provided by GeckoTerminal.
+
+26
+00:02:35,867 --> 00:02:39,067
+Research only, not financial advice.
