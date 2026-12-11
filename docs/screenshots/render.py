@@ -61,7 +61,7 @@ def md_to_html(lines: list[str]) -> str:
             head, body = rows[0], [r for r in rows[1:] if not set("".join(r)) <= set("-: ")]
             out.append("<table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>")
             for r in body:
-                cls = {"候補": "cand", "様子見": "watch", "除外": "excl"}.get(r[0], "")
+                cls = {"candidate": "cand", "watch": "watch", "exclude": "excl"}.get(r[0], "")
                 out.append(f'<tr class="{cls}">' + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
             out.append("</tbody></table>")
             continue
@@ -116,7 +116,7 @@ def shots() -> list[tuple[str, str]]:
     rel_memo = MEMO.relative_to(ROOT)
     rel_prompt = PROMPT.relative_to(ROOT)
 
-    t0 = find_line(memo, r"^\| 区分")
+    t0 = find_line(memo, r"^\| Class")
     t_end = t0
     while t_end < len(memo) and memo[t_end].startswith("|"):
         t_end += 1
