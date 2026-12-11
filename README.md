@@ -21,7 +21,7 @@ python3 scout/agent.py             # write the Claude prompt to out/agent-prompt
 python3 -m unittest discover -s tests
 ```
 
-- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our test on 2026-12-10. It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
+- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our tests on 2026-12-10 and again on 2026-12-11 (fresh clone, all steps, 51 tests passing). It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
 - **With a key:** `COINGECKO_PLAN=auto` (default) calls `/ping` on the Pro endpoint and picks Pro or Demo.
 - **Claude API is optional.** `scout/agent.py` only writes a prompt by default. It calls the Anthropic API only when you pass `--run` **and** `ANTHROPIC_API_KEY` is set.
 
