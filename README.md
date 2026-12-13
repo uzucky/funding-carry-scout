@@ -36,13 +36,13 @@ python3 scout/agent.py             # write the Claude prompt to out/agent-prompt
 python3 -m unittest discover -s tests
 ```
 
-- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. All the `python3` commands above, including the tests, ran without any key in our tests on 2026-12-10 and again on 2026-12-11 (fresh clone, all steps; the suite had 51 tests then and has 61 now, all passing on 2026-12-11). It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
+- **No key needed.** Without a key the tool uses the keyless public CoinGecko API and the public GeckoTerminal API. The full pipeline (`step1_funding.py` → `step1b_intervals.py` → `step2_universe.py` → `memo.py` → `agent.py` → tests) ran without any key on 2026-12-10 and again on 2026-12-11 from a fresh clone (the suite had 42 and 51 tests on those days). `html_view.py` reads only the local snapshot. The current suite of 61 tests passes (checked 2026-12-13). It is slower: `step2_universe.py` took about 30 minutes without a key (it prints one line per token as it goes), and about 2 minutes with a Pro key.
 - **With a key:** `COINGECKO_PLAN=auto` (default) calls `/ping` on the Pro endpoint and picks Pro or Demo.
 - **Claude API is optional.** `scout/agent.py` only writes a prompt by default. It calls the Anthropic API only when you pass `--run` **and** `ANTHROPIC_API_KEY` is set.
 
 ## Configuration (`.env.example`)
 
-All settings are environment variables. Copy `.env.example` to `.env` and edit. In `.env.example` the `SCOUT_*` defaults and the optional Claude lines are commented out; uncomment a line to change it (the memo then lists it under the changed settings). Values are in percent unless noted.
+All settings are environment variables. Copy `.env.example` to `.env` and edit. In `.env.example` the `SCOUT_*` defaults and the optional Claude lines are commented out (except `SCOUT_CEX_TAKER_BY_VENUE=`, left empty, which means "use the defaults"); uncomment a line to change it (the memo then lists it under the changed settings). Values are in percent unless noted.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -60,7 +60,7 @@ Built-in taker fees were read from the exchanges' public fee pages (Bybit perpet
 
 ## How it works
 
-1. **Universe** — CoinGecko `/coins/markets` (`category=solana-ecosystem`, top 250 by market cap), keeping tokens that have a Solana mint address in `/coins/list` and are not stablecoins.
+1. **Universe** — CoinGecko `/coins/markets` (`category=solana-ecosystem`, top 250 by market cap), keeping tokens that have a Solana mint address in `/coins/list` and dropping names that look like stablecoins or fund-like tokens (a word list: usd, dollar, eur, gold, treasury, yield, fund).
 2. **Funding rates** — CoinGecko `/derivatives` (one row per exchange and contract). Rows with |rate| ≥ 0.3% are dropped as outliers. The 60 tokens with the largest perpetual open interest go to the next steps.
 3. **Payment interval** — CoinGecko does not give the interval, so it is read from the exchanges' public APIs (Binance, Bybit, Gate, OKX, MEXC; Hyperliquid is hourly per its docs). Annualized rate = rate per payment × payments per year. Binance markets missing from its `fundingInfo` endpoint (which lists only symbols with an adjusted interval) are assumed to be 8-hourly, Binance's usual default — an unverified assumption. Markets on other exchanges whose interval cannot be read are left out of the annualized figure, and the memo shows the share of open interest whose interval is known.
 4. **Solana side** — for each token: GeckoTerminal token info (mint/freeze authority, honeypot flag, GT score, top-10 holder share) and top pools (liquidity, 24h volume, DEX id).
@@ -150,7 +150,7 @@ _Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provid
 - Fees for exchanges other than Bybit and Hyperliquid use the 0.05% fallback unless you set them.
 - Bybit perpetuals in its Innovation Zone pay a higher taker fee (0.110% at VIP 0, public fee page). Which tokens are in it comes from Bybit's instruments API (`data/bybit-innovation.json`, written by `step1b_intervals.py`). The demo list was fetched on 2026-12-11, a day after the 2026-12-10 snapshot; STONK is in it.
 - Safety values that GeckoTerminal does not report (honeypot, mint or freeze authority shown as `unknown`, top-10 holder share missing) are not treated as failures. All five demo candidates show `honeypot unknown`. "Candidate" means no red flag was found, not that the token was proven safe.
-- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). In the demo run, 13 of the 31 watch tokens have negative funding (memo summary line); the memo and prompt were regenerated from the same 18:06 snapshot on 2026-12-11; the only number that changed is STONK's cost line, after the Bybit Innovation Zone fee (0.110%) was added.
+- Borrowing spot for negative funding is not modeled; those tokens stay on watch. The current code also counts them in the memo and, when the reverse side would clear the APR threshold, notes the mirrored APR (borrow cost and borrowable size are not checked). In the demo run, 13 of the 31 watch tokens have negative funding (memo summary line); the memo and prompt were regenerated from the same 18:06 snapshot on 2026-12-11. That added the negative-funding line and, after the Bybit Innovation Zone fee (0.110%) was added, the fee in the settings line and STONK's cost line ($10,000 round trip 4.63% → 4.74%); no other number changed.
 - Transfer costs between the DEX and the exchange, margin requirements and liquidation risk on the short leg are not modeled.
 - The 50% pool price limit is a fixed value; a small pool with a correct price can be dropped, which errs toward showing less liquidity.
 - Nothing here is financial advice.
