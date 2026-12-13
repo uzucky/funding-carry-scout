@@ -4,7 +4,7 @@ A read-only research tool for the **Trading & Financial Markets** track. It comb
 
 **What it is not:** it does not trade, place orders, log in to exchanges, or connect a wallet. It does not recommend buying or selling, and it does not claim profits. Its goal is to get the numbers right and make the risks visible: fees, slippage, thin liquidity, unstable or negative funding, and unknown payment intervals. **Nothing here is financial advice.**
 
-**Demo video (2:48):** _link added at submission_ — the same file is in the repo at [`docs/video/demo-draft.mp4`](docs/video/demo-draft.mp4).
+**Demo video (2:48):** https://youtu.be/xacPN2p5Gfk — the same file is in the repo at [`docs/video/demo-draft.mp4`](docs/video/demo-draft.mp4).
 
 日本語の説明：[README.ja.md](README.ja.md)
 
